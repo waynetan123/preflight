@@ -354,6 +354,7 @@ def test_pick_and_place_move_only_the_held_object(sim, arm, measure):
 # --- Speed of Measure -------------------------------------------------------------
 
 
+@pytest.mark.timing
 def test_measure_is_fast(sim, arm, measure):
     rollout = sim.rollout(arm, arm.compile(sim.live, "pick", {"object": "hot_cup"}))
     needs = REGISTRY.needs(RULES.params)

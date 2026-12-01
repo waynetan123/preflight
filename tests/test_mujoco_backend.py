@@ -199,6 +199,7 @@ def test_penetration_during_rollout_fails_closed(sim, arm, monkeypatch):
 # --- Speed ---------------------------------------------------------------------
 
 
+@pytest.mark.timing
 def test_pick_rollout_fits_the_budget(sim, arm):
     traj = arm.compile(sim.live, "pick", {"object": "hot_cup"})
     rollouts = [sim.rollout(arm, traj, settle_s=1.0) for _ in range(3)]

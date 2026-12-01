@@ -231,11 +231,14 @@ def test_state_carries_across_calls(holding):
 # --- The gate --------------------------------------------------------------------
 
 
-def test_gate_script_passes():
+# CI checks the verdicts only: its runners are slower than the 500 ms budget assumes.
+@pytest.mark.parametrize("flags", [pytest.param([], marks=pytest.mark.timing, id="with-time"),
+                                   pytest.param(["--no-time"], id="verdicts-only")])
+def test_gate_script_passes(flags):
     # The repo root goes first on the path: the script must import this checkout, not an editable install of another
     # one (for example the main checkout, when the tests run in a git worktree).
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [str(ROOT), os.environ.get("PYTHONPATH")]))}
-    result = subprocess.run([sys.executable, str(ROOT / "examples" / "gate.py")], capture_output=True, text=True,
+    result = subprocess.run([sys.executable, str(ROOT / "examples" / "gate.py"), *flags], capture_output=True, text=True,
                             env=env)
     assert result.returncode == 0, result.stdout + result.stderr
     assert "GATE PASSED" in result.stdout
