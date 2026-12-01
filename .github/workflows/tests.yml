@@ -32,4 +32,4 @@ jobs:
       - name: Test
         env:
           MUJOCO_GL: ${{ runner.os == 'Linux' && 'osmesa' || '' }}
-        run: pytest -q
+        run: pytest -q -m "not timing"

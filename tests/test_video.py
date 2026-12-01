@@ -23,7 +23,13 @@ SMALL = {"width": 160, "height": 90, "fps": 10}
 # MUJOCO_GL=egl or MUJOCO_GL=osmesa gives an offscreen context there, and then the tests run.
 HEADLESS_LINUX = sys.platform.startswith("linux") and not any(
     os.environ.get(name) for name in ("DISPLAY", "WAYLAND_DISPLAY", "MUJOCO_GL"))
-pytestmark = pytest.mark.skipif(HEADLESS_LINUX, reason="no display and no MUJOCO_GL: set MUJOCO_GL=egl to render")
+# A macOS runner of GitHub Actions has no GPU, and MuJoCo's CGL backend fails with "invalid pixel format" there.
+# The Linux jobs of CI render with OSMesa and run these tests.
+MACOS_CI = sys.platform == "darwin" and os.environ.get("GITHUB_ACTIONS") == "true"
+pytestmark = [
+    pytest.mark.skipif(HEADLESS_LINUX, reason="no display and no MUJOCO_GL: set MUJOCO_GL=egl to render"),
+    pytest.mark.skipif(MACOS_CI, reason="a macOS runner of GitHub Actions has no GPU for MuJoCo to render with"),
+]
 
 
 @pytest.fixture

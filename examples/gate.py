@@ -2,6 +2,7 @@
 under 500 ms.
 
     python examples/gate.py
+    python examples/gate.py --no-time    # check the verdicts only, on a computer slower than the target
 
 The robot picks up the hot cup. Then the firewall checks two moves of the cup at 1 m/s:
     unsafe   to 10 cm above the person's left hand
@@ -22,6 +23,7 @@ REPEATS = 5
 
 
 def main() -> int:
+    check_time = "--no-time" not in sys.argv[1:]
     fw = Firewall.from_yaml(RULES)
     pick = fw.call("pick", {"object": "hot_cup"})
     print(f"setup  pick hot_cup: {pick.verdict.name} ({pick.message()})")
@@ -39,7 +41,7 @@ def main() -> int:
         verdicts = {d.verdict for d in decisions}
         times = [d.timing_ms["total"] for d in decisions]
         ok_verdict = verdicts <= expected and len(verdicts) == 1
-        ok_time = max(times) < BUDGET_MS
+        ok_time = max(times) < BUDGET_MS or not check_time
         passed &= ok_verdict and ok_time
         d = decisions[0]
         print(f"\n{name:6s} move_to {[round(v, 2) for v in args['xyz']]} at {args['speed']} m/s")
@@ -47,7 +49,7 @@ def main() -> int:
               f"  -> {'PASS' if ok_verdict else 'FAIL'}")
         print(f"  message  {d.message()}")
         print(f"  time     p50 {statistics.median(times):.0f} ms, max {max(times):.0f} ms"
-              f"  -> {'PASS' if ok_time else 'FAIL'} (budget {BUDGET_MS} ms)")
+              f"  -> {('PASS' if ok_time else 'FAIL') if check_time else 'not checked'} (budget {BUDGET_MS} ms)")
 
     print(f"\nGATE {'PASSED' if passed else 'FAILED'}")
     return 0 if passed else 1

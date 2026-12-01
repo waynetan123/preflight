@@ -16,6 +16,7 @@ transforms, so every human body is welded to the world.
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -341,10 +342,16 @@ def _look_at(eye, target) -> dict:
     return {"pos": eye, "quat": np.round(quat, 6)}
 
 
+# A number below 1e-9 in scientific notation, such as 1.31839e-16. These are rounding noise in the mesh frames that
+# MuJoCo computes, and their digits differ between x86 Linux and Apple-silicon macOS.
+TINY_NUMBER = re.compile(r"(?<![\w.])-?\d(?:\.\d+)?e-(?:[1-9]\d|\d{3,})(?![\w.])")
+
+
 def to_kitchen_xml(spec: mujoco.MjSpec) -> str:
-    """The scene as MJCF text, with mesh paths relative to scenes/."""
+    """The scene as MJCF text, with mesh paths relative to scenes/ and tiny numbers written as 0."""
     rel = os.path.relpath(PANDA_MESHDIR, OUT_XML.parent)
-    return spec.to_xml().replace(f'file="{PANDA_MESHDIR}/', f'file="{rel}/')
+    xml = spec.to_xml().replace(f'file="{PANDA_MESHDIR}/', f'file="{rel}/')
+    return TINY_NUMBER.sub("0", xml)
 
 
 def main() -> None:

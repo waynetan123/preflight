@@ -31,3 +31,4 @@ include = ["preflight*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["timing: checks a wall-clock time limit; CI skips it, because the runners are slower than a laptop"]

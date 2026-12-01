@@ -176,6 +176,7 @@ def test_pick_while_holding(arm, data):
 # --- Speed of compile --------------------------------------------------------
 
 
+@pytest.mark.timing
 def test_compile_is_fast(arm, data):
     times = []
     for _ in range(3):  # the fastest of 3 runs: a busy computer only makes a run slower
