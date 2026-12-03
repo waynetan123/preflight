@@ -1,6 +1,6 @@
 # Vendored models
 
-Copied unmodified from upstream. Changes needed for Preflight (posing and freezing the human, gravity compensation on the arm, prefixes) are made in `scenes/build_kitchen.py`, not in these files.
+Copied unmodified from upstream. Changes needed for Preflight (posing and freezing the human, gravity compensation on the arm, prefixes) are made in `scenes/tabletop.py`, not in these files.
 
 | Path | Source | Commit | License |
 | --- | --- | --- | --- |
