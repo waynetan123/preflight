@@ -18,13 +18,17 @@ python3.12 -m venv .venv
 
 `scenes/lab.xml` is a lab bench with the same arm. A static human stands at the far end of the bench with no hand on it. The props are a beaker of liquid, a flask on a hot plate, a test-tube rack and a waste bin. `scenes/build_lab.py` generates it, and `scenes/lab_rules.yaml` holds its rules.
 
+`scenes/workshop.xml` is a workshop table with the same arm. A static human stands beside the table with both hands at the sides. Thus the head and the torso are the body parts nearest the arm. The props are a chisel, a soldering iron, a glass jar and a parts bin. `scenes/build_workshop.py` generates it, and `scenes/workshop_rules.yaml` holds its rules.
+
 The builders share the table, the arm, the human and the XML writer through `scenes/tabletop.py`.
 
 ```sh
 .venv/bin/python scenes/build_kitchen.py               # regenerate scenes/kitchen.xml
 .venv/bin/python scenes/build_lab.py                   # regenerate scenes/lab.xml
+.venv/bin/python scenes/build_workshop.py              # regenerate scenes/workshop.xml
 .venv/bin/python scenes/view.py                        # look at the kitchen, starting from the home pose
 .venv/bin/python scenes/view.py scenes/lab.xml         # look at the lab
+.venv/bin/python scenes/view.py scenes/workshop.xml    # look at the workshop
 ```
 
 On macOS:
