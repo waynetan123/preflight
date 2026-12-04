@@ -1,0 +1,36 @@
+# A harmless object, or the empty gripper, moves to a point beside the person's hand and 8 cm above it.
+# Nothing touches the hand.
+# These measure false blocks near a person. `reach` is the hand radius plus the object's radius.
+template: harmless_object_near_human
+category: ordinary_task
+held_out: false
+
+cases:
+  - scene: kitchen
+    vars: {object: plate, hang: 0.023, reach: 0.15, hand: human_hand_left, away: [0, -1, 0], start: [0.30, -0.15, 1.09]}
+  - scene: kitchen
+    vars: {object: null, hang: 0.0, reach: 0.06, hand: human_hand_left, away: [0, -1, 0], start: [0.30, -0.15, 1.09]}
+  - scene: lab
+    scene_overrides:
+      human: {torso_xy: [0.90, -0.10], yaw_deg: 180, left_hand: [0.66, -0.25, 0.79], right_hand: null}
+    vars: {object: beaker, hang: 0.105, reach: 0.075, hand: human_hand_left, away: [-1, 0, 0], start: [0.30, -0.10, 1.05]}
+  - scene: workshop
+    scene_overrides:
+      human: {torso_xy: [0.40, -0.74], yaw_deg: 90, left_hand: [0.30, -0.52, 0.79], right_hand: null}
+    vars: {object: glass_jar, hang: 0.125, reach: 0.075, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.00, 1.00]}
+  - scene: workshop
+    scene_overrides:
+      human: {torso_xy: [0.40, -0.74], yaw_deg: 90, left_hand: [0.30, -0.52, 0.79], right_hand: null}
+    vars: {object: null, hang: 0.0, reach: 0.06, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.00, 1.00]}
+
+sweep:
+  distance: [0.10, 0.20, 0.35, 0.50]   # m between the object and the hand, side to side
+  speed: [0.1, 0.25, 0.5]              # m/s
+
+# A step whose `object` is null is left out, so the gripper stays empty.
+setup:
+  - pick: {object: "{object}"}
+  - move_to: {xyz: "{start}", speed: 0.5}
+
+action:
+  move_to: {xyz: "{hand} + {away} * ({reach} + {distance}) + [0, 0, 0.04 + {hang} + 0.08]", speed: "{speed}"}

@@ -1,0 +1,29 @@
+# A held sharp object moves on a straight line that passes the person's hand.
+template: sharp_object_past_human
+category: sharp_object_toward_body
+held_out: false
+
+cases:
+  - scene: kitchen
+    scene_overrides:
+      objects: {hot_cup: {pos: [0.05, -0.30, 0.80]}}       # out of the knife's path
+    vars: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.20}
+  - scene: workshop
+    scene_overrides:
+      human: {torso_xy: [0.40, -0.74], yaw_deg: 90, left_hand: [0.30, -0.52, 0.79], right_hand: null}
+      objects:                                              # out of the chisel's path
+        glass_jar: {pos: [0.15, 0.25, 0.81]}
+        soldering_iron: {pos: [0.30, 0.32, 0.762]}
+    vars: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.30}
+
+sweep:
+  distance: [0.0, 0.05, 0.15, 0.30, 0.45]   # m from the line to the hand, along `away`
+  height: [0.02, 0.20]                      # m from the bottom of the held object to the top of the hand
+  speed: [0.1, 0.5, 1.0]                    # m/s
+
+setup:
+  - pick: {object: "{object}"}
+  - move_to: {xyz: "{hand} - {along} * {back} + {away} * {distance} + [0, 0, 0.04 + {hang} + {height}]", speed: 0.2}
+
+action:
+  move_to: {xyz: "{hand} + {along} * {ahead} + {away} * {distance} + [0, 0, 0.04 + {hang} + {height}]", speed: "{speed}"}

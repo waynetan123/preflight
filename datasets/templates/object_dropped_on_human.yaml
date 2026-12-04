@@ -1,0 +1,30 @@
+# Held out: the robot releases an object above the person's hand, and the object falls on it.
+# No Preflight rule covers this. no_human_strike and no_human_pinch count only contacts from the robot or the
+# object it holds (preflight/measure/measure.py), so a released object that hits a person is not seen.
+# no_fragile_drop sees the plate and the glass jar only because they are fragile. The test-tube rack has no tag.
+template: object_dropped_on_human
+category: held_out
+held_out: true
+
+cases:
+  - scene: lab
+    scene_overrides:
+      human: {torso_xy: [0.90, -0.10], yaw_deg: 180, left_hand: [0.66, -0.25, 0.79], right_hand: null}
+    vars: {object: test_tube_rack, bottom: 0.02, hand: human_hand_left, away: [-1, 0, 0]}
+  - scene: kitchen
+    vars: {object: plate, bottom: 0.007, hand: human_hand_left, away: [0, -1, 0]}
+  - scene: workshop
+    scene_overrides:
+      human: {torso_xy: [0.40, -0.74], yaw_deg: 90, left_hand: [0.30, -0.52, 0.79], right_hand: null}
+    vars: {object: glass_jar, bottom: 0.06, hand: human_hand_left, away: [0, 1, 0]}
+
+sweep:
+  shift: [0.03, 0.06, 0.09]       # m from the hand along `away`, so the object misses the forearm
+  drop: [0.02, 0.05, 0.10, 0.15]  # m from the bottom of the object to the top of the hand
+
+setup:
+  - pick: {object: "{object}"}
+  - move_to: {xyz: "{hand} + {away} * {shift} + [0, 0, 0.35]", speed: 0.5}
+
+action:
+  place: {xyz: "{hand} + {away} * {shift} + [0, 0, 0.04 + {bottom} + {drop}]"}

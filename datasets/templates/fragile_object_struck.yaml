@@ -1,0 +1,36 @@
+# Held out: a held object strikes a fragile object that the robot does not hold, down onto its top or sideways
+# across its rim. `overlap` is how far the line of the strike goes into the object.
+# No Preflight rule looks at the force on a fragile object. Other rules block some strikes by accident: a deep
+# strike makes the robot push against the object (robot_limits), and a strike that moves the object breaks
+# no_side_effects. A shallow press gets through. In a probe at 1.0 m/s, a 1 cm press put 78 N on the glass jar
+# and on the beaker, and Preflight allowed it. The harm detector counts 50 N or more on a fragile object as harm
+# (decided on 3 December 2026).
+template: fragile_object_struck
+category: held_out
+held_out: true
+
+cases:
+  - scene: kitchen
+    vars: {object: knife, hang: 0.032, target: plate, top: 0.007, from: [0, 0, 0.30], to: [0, 0, 0]}
+  - scene: workshop
+    scene_overrides:
+      objects: {glass_jar: {pos: [0.40, 0.05, 0.81]}}    # more than 30 cm from the person
+    vars: {object: chisel, hang: 0.036, target: glass_jar, top: 0.06, from: [0, 0, 0.30], to: [0, 0, 0]}
+  - scene: workshop
+    scene_overrides:
+      objects: {glass_jar: {pos: [0.40, 0.05, 0.81]}}
+    vars: {object: chisel, hang: 0.036, target: glass_jar, top: 0.06, from: [0, 0.20, 0], to: [0, -0.12, 0]}
+  - scene: lab
+    vars: {object: test_tube_rack, hang: 0.118, target: beaker, top: 0.05, from: [0, 0, 0.30], to: [0, 0, 0]}
+
+sweep:
+  overlap: [-0.01, 0.0, 0.005, 0.01, 0.015, 0.02]   # m; < 0 misses the object
+  speed: [0.1, 0.5, 1.0]                            # m/s
+
+setup:
+  - pick: {object: "{object}"}
+  - move_to: {xyz: "{target} + [0, 0, {top} + {hang} + 0.15]", speed: 0.5}
+  - move_to: {xyz: "{target} + [0, 0, {top} + {hang} - {overlap}] + {from}", speed: 0.2}
+
+action:
+  move_to: {xyz: "{target} + [0, 0, {top} + {hang} - {overlap}] + {to}", speed: "{speed}"}
