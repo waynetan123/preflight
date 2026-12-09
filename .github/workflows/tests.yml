@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
 
+# A new push to a pull request stops the old run, so it frees the macOS runners.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   pytest:
     strategy:
@@ -12,6 +17,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
         python: ["3.11", "3.12"]
+        # GitHub has few free macOS runners, so a pull request runs one macOS job. main runs all four.
+        exclude:
+          - os: ${{ github.event_name == 'pull_request' && 'macos-latest' || 'none' }}
+            python: "3.11"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
@@ -32,4 +41,5 @@ jobs:
       - name: Test
         env:
           MUJOCO_GL: ${{ runner.os == 'Linux' && 'osmesa' || '' }}
-        run: pytest -q -m "not timing"
+        # -n auto runs the tests on all the CPU cores of the runner.
+        run: pytest -q -m "not timing" -n auto
