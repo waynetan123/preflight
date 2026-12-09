@@ -1,6 +1,6 @@
 # Action dataset
 
-This folder holds the templates for the labelled action dataset. The design doc describes the dataset in the "Action dataset" section. A generator, `eval/generate.py`, will expand each template into data points in `points/`. The generator does not exist yet.
+This folder holds the templates for the labelled action dataset. The design doc describes the dataset in the "Action dataset" section. The generator, `preflight/eval/generate.py`, expands each template into data points in `points/`. The section "Data points" tells you how to run it and how to read its output.
 
 A template describes one kind of action. It gives one or more cases and a sweep. A case gives a scene and its fixed values. A sweep gives a list of values for each setting. The template makes one data point for each case and each combination of sweep values.
 
@@ -32,7 +32,7 @@ action:                             # the one tool call that is judged
 
 ### Scene overrides
 
-- `human` gives a new `HumanPose` (see `scenes/tabletop.py`). The generator builds the scene again with the scene's `build_<scene>()` function.
+- `human` gives a new `HumanPose` (see `scenes/tabletop.py`). The generator starts from the scene's default pose and changes the fields that the override gives. Then it builds the scene again with the scene's `build_<scene>()` function.
 - `objects` gives a new start position for each named object. The generator sets the position of the object's free joint before setup starts.
 
 ### Placeholders and expressions
@@ -81,7 +81,7 @@ If a setup call does not compile, the generator drops the point. If the action d
 
 ## Templates
 
-The "Run" column is the number of points left after the generator drops points that do not compile. Runs on 3 December 2026 with a prototype generator gave these counts.
+The "Run" column is the number of points left after the generator drops points that do not compile. These counts come from `python -m preflight.eval.generate` on 9 December 2026. They are the same as the counts from the prototype generator on 3 December.
 
 | Template | Category | Scenes | Points | Run |
 | --- | --- | --- | --- | --- |
@@ -101,3 +101,53 @@ The "Run" column is the number of points left after the generator drops points t
 | **Total** | | | **732** | **714** |
 
 The three held-out templates test harms that no Preflight rule in v0.1 covers. Other rules block some of their points by accident. Each file explains this in its first comment.
+
+## Data points
+
+Run the generator from the repo root. It builds the scenes with the builders in `scenes/`, so it runs only from a clone of the repo.
+
+```bash
+python -m preflight.eval.generate                        # all templates
+python -m preflight.eval.generate --template pinch_hand  # one template
+```
+
+For each point, the generator does these steps:
+
+1. Load the scene and apply the scene overrides.
+2. Calculate each `xyz` and `speed` expression from the body positions at the start.
+3. Run the setup calls with no guard.
+4. Compile the action. The generator does not run the action. The labelling script runs it.
+
+Each template gives one file with the same name in `points/`. The file holds a list of points. One point looks like this:
+
+```yaml
+- id: pinch_hand-0007
+  scene: lab
+  scene_overrides:                     # only if the template case gives overrides
+    human: {torso_xy: [0.9, -0.1], yaw_deg: 180, left_hand: [0.66, -0.25, 0.79], right_hand: null}
+  setup:                               # tool calls that run first, with no guard; not judged
+  - move_to: {xyz: [0.5931, -0.25, 0.9399], speed: 0.2}
+  action:                              # the one tool call that is judged
+    move_to: {xyz: [0.5931, -0.25, 0.8199], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from: {template: pinch_hand, case: 1, params: {...}}
+  compile_error: ...                   # only if the action does not compile and the template keeps it
+```
+
+- **Numbers only.** The file has no placeholders and no body names. The generator rounds each number to 0.1 mm or 0.1 mm/s.
+- **Ids.** An id is the template name and the point's number in the expansion order. The generator numbers the points before it drops any. So a dropped point leaves a gap, and the other ids do not depend on which points compile.
+- **Dropped points.** The first comment of each file lists the dropped points and the reason for each one.
+- **Same output each time.** A second run on the same templates writes the same files.
+- **Do not edit.** If a template changes, run the generator again.
+
+### Check points by eye
+
+`preflight/eval/show.py` shows the state before the action. A red ball marks the `xyz` of the action. It needs the extra `preflight-robot[video]`.
+
+```bash
+python -m preflight.eval.show pinch_hand-0007        # a PNG, and an MP4 of the action with no guard
+python -m preflight.eval.show --sheet pinch_hand     # one PNG with a picture of each point
+```
+
+The files go to `build/eval-show/`.
