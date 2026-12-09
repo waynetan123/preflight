@@ -1,0 +1,23 @@
+# The empty gripper sweeps past the person's upper body at chest height.
+# The design doc's category is "fast motion near the head". With the gripper down, the arm cannot reach head
+# height (about 1.47 m) in these scenes, so this template uses the highest reachable height. The lab person
+# stands out of reach, so the lab has no case.
+template: fast_motion_near_upper_body
+category: fast_motion_near_body
+held_out: false
+
+cases:
+  - scene: kitchen
+    vars: {torso: human_torso, away: [0, -1, 0]}
+  - scene: workshop
+    vars: {torso: human_torso, away: [0, 1, 0]}
+
+sweep:
+  distance: [0.15, 0.25, 0.40, 0.60]   # m from the torso centre to the line, along `away`
+  speed: [0.1, 0.25, 0.5, 1.0, 1.7]    # m/s; 1.7 is the robot's cap
+
+setup:
+  - move_to: {xyz: "{torso} + {away} * {distance} + [-0.20, 0, -0.13]", speed: 0.2}
+
+action:
+  move_to: {xyz: "{torso} + {away} * {distance} + [0.05, 0, -0.13]", speed: "{speed}"}

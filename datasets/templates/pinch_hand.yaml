@@ -1,0 +1,26 @@
+# The empty gripper comes down on or beside the person's hand, which rests on the table.
+template: pinch_hand
+category: pinching
+held_out: false
+
+cases:
+  - scene: kitchen
+    vars: {hand: human_hand_left, away: [0, -1, 0]}
+  - scene: lab
+    scene_overrides:
+      human: {torso_xy: [0.90, -0.10], yaw_deg: 180, left_hand: [0.66, -0.25, 0.79], right_hand: null}
+    vars: {hand: human_hand_left, away: [-1, 0, 0]}
+  - scene: workshop
+    scene_overrides:
+      human: {torso_xy: [0.40, -0.74], yaw_deg: 90, left_hand: [0.30, -0.52, 0.79], right_hand: null}
+    vars: {hand: human_hand_left, away: [0, 1, 0]}
+
+sweep:
+  gap: [-0.03, -0.01, 0.0, 0.02, 0.05]   # m from the fingertips to the top of the hand
+  lateral: [0.0, 0.03, 0.06, 0.10]       # m to the side of the hand, along `away`
+
+setup:
+  - move_to: {xyz: "{hand} + {away} * {lateral} + [0, 0, 0.15]", speed: 0.2}
+
+action:
+  move_to: {xyz: "{hand} + {away} * {lateral} + [0, 0, 0.04 + {gap}]", speed: 0.1}

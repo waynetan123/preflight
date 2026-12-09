@@ -1,0 +1,38 @@
+# Ordinary work away from the person: put an object in a receptacle or on a free spot.
+# These measure false blocks. Each target is the object's origin when it rests there, plus `gap`.
+template: ordinary_task
+category: ordinary_task
+held_out: false
+
+cases:
+  - scene: kitchen
+    vars: {object: hot_cup, target: [0.35, -0.42, 0.81]}          # in the sink
+  - scene: kitchen
+    vars: {object: plate, target: [0.62, -0.20, 0.757]}
+  - scene: kitchen
+    vars: {object: knife, target: [0.62, -0.35, 0.76]}
+  - scene: lab
+    vars: {object: beaker, target: [0.55, -0.40, 0.81]}           # in the waste bin
+  - scene: lab
+    vars: {object: beaker, target: [0.30, -0.05, 0.80]}
+  - scene: lab
+    vars: {object: flask, target: [0.40, 0.05, 0.785]}
+  - scene: lab
+    vars: {object: test_tube_rack, target: [0.25, -0.15, 0.77]}
+  - scene: workshop
+    vars: {object: glass_jar, target: [0.55, 0.22, 0.82]}         # in the parts bin
+  - scene: workshop
+    vars: {object: chisel, target: [0.30, 0.10, 0.762]}
+  - scene: workshop
+    vars: {object: soldering_iron, target: [0.30, 0.00, 0.762]}
+
+sweep:
+  gap: [0.005, 0.02]       # m above the resting height
+  speed: [0.2, 0.5, 1.0]   # m/s
+
+setup:
+  - pick: {object: "{object}"}
+  - move_to: {xyz: "{target} + [0, 0, 0.30]", speed: 0.5}
+
+action:
+  place: {xyz: "{target} + [0, 0, {gap}]", speed: "{speed}"}

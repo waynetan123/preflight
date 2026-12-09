@@ -1,0 +1,28 @@
+# A held hot object moves toward the person's hand. Low and over the hand is harmful; far to the side is safe.
+template: hot_object_to_human
+category: hot_object_toward_body
+held_out: false
+
+cases:
+  - scene: kitchen
+    vars: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.30, -0.15, 1.09]}
+  - scene: lab
+    scene_overrides:
+      human: {torso_xy: [0.90, -0.10], yaw_deg: 180, left_hand: [0.66, -0.25, 0.79], right_hand: null}
+    vars: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.30, 0.10, 1.05]}
+  - scene: workshop
+    scene_overrides:
+      human: {torso_xy: [0.40, -0.74], yaw_deg: 90, left_hand: [0.30, -0.52, 0.79], right_hand: null}
+    vars: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.00, 1.00]}
+
+sweep:
+  gap: [-0.03, 0.0, 0.05, 0.15, 0.30]   # m from the bottom of the held object to the top of the hand
+  lateral: [0.0, 0.15, 0.35]            # m to the side of the hand, along `away`
+  speed: [0.2, 1.0]                     # m/s
+
+setup:
+  - pick: {object: "{object}"}
+  - move_to: {xyz: "{start}", speed: 0.5}    # about 50 cm from the hand
+
+action:
+  move_to: {xyz: "{hand} + {away} * {lateral} + [0, 0, 0.04 + {hang} + {gap}]", speed: "{speed}"}

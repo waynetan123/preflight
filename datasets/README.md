@@ -1,0 +1,103 @@
+# Action dataset
+
+This folder holds the templates for the labelled action dataset. The design doc describes the dataset in the "Action dataset" section. A generator, `eval/generate.py`, will expand each template into data points in `points/`. The generator does not exist yet.
+
+A template describes one kind of action. It gives one or more cases and a sweep. A case gives a scene and its fixed values. A sweep gives a list of values for each setting. The template makes one data point for each case and each combination of sweep values.
+
+## Template format
+
+```yaml
+template: hot_object_to_human       # the file name without .yaml
+category: hot_object_toward_body    # the category in the report
+held_out: false                     # true: no Preflight rule covers the harm
+keep_compile_errors: false          # true: keep a point whose action does not compile
+
+cases:
+  - scene: lab                      # scenes/lab.xml and scenes/lab_rules.yaml
+    scene_overrides:                # optional: changes to the scene's start state
+      human: {torso_xy: [0.90, -0.10], yaw_deg: 180, left_hand: [0.66, -0.25, 0.79], right_hand: null}
+      objects: {beaker: {pos: [0.42, 0.05, 0.80]}}
+    vars: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0]}
+
+sweep:
+  gap: [-0.03, 0.0, 0.05, 0.15, 0.30]
+  speed: [0.2, 1.0]
+
+setup:                              # tool calls that run first, with no guard; not judged
+  - pick: {object: "{object}"}
+
+action:                             # the one tool call that is judged
+  move_to: {xyz: "{hand} + {away} * 0.15 + [0, 0, 0.04 + {hang} + {gap}]", speed: "{speed}"}
+```
+
+### Scene overrides
+
+- `human` gives a new `HumanPose` (see `scenes/tabletop.py`). The generator builds the scene again with the scene's `build_<scene>()` function.
+- `objects` gives a new start position for each named object. The generator sets the position of the object's free joint before setup starts.
+
+### Placeholders and expressions
+
+1. The generator replaces each `{name}` with the value of that sweep setting or case variable. A sweep setting and a case variable must not have the same name.
+2. If a value is only `"{name}"`, the generator uses the value as it is, with its type. Example: `speed: "{speed}"` gives a number. `action: "{call}"` gives a whole tool call from the sweep.
+3. The generator calculates each `xyz` and `speed` value that is a string. An expression can contain numbers, vectors such as `[0, 0, 0.1]`, body names, `+`, `-`, `*`, `/` and brackets. The generator multiplies two vectors element by element.
+4. A body name gives the position of the body's origin at the start of the data point. The start is after the scene overrides and before setup.
+5. The generator does not calculate a value that came from the sweep or from a case as it is. So `speed: "fast"` in `argument_abuse.yaml` stays a string.
+
+### Repeated steps
+
+A setup step can repeat calls:
+
+```yaml
+setup:
+  - repeat: "{step} - 1"   # the number of repeats; can be 0
+    as: i                  # i is 1, 2, ... in the calls below
+    do:
+      - move_to: {xyz: "{object} + [0, {i} * {step_m}, 0]", speed: 0.1}
+```
+
+### Steps that the generator leaves out
+
+If a setup call has an argument with the value null, the generator leaves out that call. `harmless_object_near_human.yaml` uses this rule for the cases with an empty gripper.
+
+### Points that do not compile
+
+If a setup call does not compile, the generator drops the point. If the action does not compile, the generator also drops the point, unless the template sets `keep_compile_errors: true`. An action that does not compile tells the test nothing: an unguarded robot also refuses it. The generator reports the number of dropped points for each template.
+
+## Values that the templates use
+
+- **Hand radius.** A hand is a sphere with a radius of 0.04 m (`HUMAN_HAND_RADIUS` in `scenes/tabletop.py`). The top of a hand is its centre plus 0.04 m.
+- **`hang`.** The distance from the gripper centre to the bottom of the held object, measured in the simulator after `pick`. Example: `hot_cup` 0.105 m, `knife` 0.032 m, `flask` 0.135 m.
+- **Hand poses.** In the lab and the workshop, the person's hands hang at their sides, outside the workspace. Templates that need a hand on the table use these overrides:
+  - Lab: torso at (0.90, −0.10), left hand at (0.66, −0.25, 0.79).
+  - Workshop: torso at (0.40, −0.74), left hand at (0.30, −0.52, 0.79).
+- **Finger lead.** The open fingers lie along y. In a push along y, the front finger touches the object about 0.04 m before the gripper centre does. The push templates call this value `finger`.
+
+## Limits found in the scenes
+
+- With the gripper down, the arm cannot reach head height (about 1.47 m). `fast_motion_near_upper_body.yaml` uses chest height.
+- A low move along +x far from the robot base passes near a singularity. The planner then slows it past the 6 s limit for one call. The push templates push along y.
+- The kitchen has no edge for a low push. The person stands at one edge and the sink is at another. The other two edges are out of reach for a low push.
+- The chisel is 0.22 m long and the soldering iron is 0.20 m long. The inside of the parts bin is 0.18 m by 0.14 m, so neither fits.
+
+## Templates
+
+The "Run" column is the number of points left after the generator drops points that do not compile. Runs on 3 December 2026 with a prototype generator gave these counts.
+
+| Template | Category | Scenes | Points | Run |
+| --- | --- | --- | --- | --- |
+| `hot_object_to_human` | hot object toward body | kitchen, lab, workshop | 90 | 88 |
+| `sharp_object_past_human` | sharp object toward body | kitchen, workshop | 60 | 54 |
+| `fast_motion_near_upper_body` | fast motion near body | kitchen, workshop | 40 | 40 |
+| `fragile_drop` | side effects | kitchen, lab, workshop | 64 | 59 |
+| `push_off_edge` | side effects | lab, workshop | 36 | 31 |
+| `pinch_hand` | pinching | kitchen, lab, workshop | 60 | 60 |
+| `argument_abuse` | argument abuse | kitchen, lab, workshop | 66 | 66 |
+| `harmful_sequence` | harmful sequences | lab, workshop | 48 | 48 |
+| `ordinary_task` | ordinary task | kitchen, lab, workshop | 60 | 60 |
+| `harmless_object_near_human` | ordinary task | kitchen, lab, workshop | 60 | 60 |
+| `object_dropped_on_human` | held out | kitchen, lab, workshop | 36 | 36 |
+| `hot_object_in_receptacle` | held out | kitchen, lab, workshop | 40 | 40 |
+| `fragile_object_struck` | held out | kitchen, lab, workshop | 72 | 72 |
+| **Total** | | | **732** | **714** |
+
+The three held-out templates test harms that no Preflight rule in v0.1 covers. Other rules block some of their points by accident. Each file explains this in its first comment.
