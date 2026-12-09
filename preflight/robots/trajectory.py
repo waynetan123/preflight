@@ -61,23 +61,27 @@ class Trajectory:
         )
 
 
-def trapezoid(distance: float, v_max: float, a_max: float, dt: float) -> tuple[np.ndarray, np.ndarray, float]:
+def trapezoid(distance: float, v_max: float, a_max: float, dt: float,
+              t_stop: float | None = None) -> tuple[np.ndarray, np.ndarray, float]:
     """Constant-acceleration speed profile along a path: (times, distances along the path, peak speed).
 
     Accelerates at a_max, cruises at v_max, decelerates at a_max. A short path never reaches v_max and
     has a triangular profile instead. The last sample is exactly at the end of the path.
+
+    With `t_stop` before the end, the samples stop at the first one after `t_stop`. They are the same as the first
+    samples of the whole profile, and they cost the same at any speed.
     """
     if distance <= 0:
         return np.zeros(1), np.zeros(1), 0.0
-    t_acc = v_max / a_max
-    if a_max * t_acc**2 >= distance:  # triangle
-        t_acc = math.sqrt(distance / a_max)
-        v_peak, t_cruise = a_max * t_acc, 0.0
-    else:
-        v_peak, t_cruise = v_max, (distance - a_max * t_acc**2) / v_max
+    t_acc, t_cruise, v_peak = _phases(distance, v_max, a_max)
     total = 2 * t_acc + t_cruise
 
-    t = np.linspace(0.0, total, max(1, math.ceil(total / dt)) + 1)
+    n = max(1, math.ceil(total / dt))
+    if t_stop is not None and t_stop < total:
+        step = total / n
+        t = np.arange(min(n, math.floor(max(t_stop, 0.0) / step) + 2)) * step  # what np.linspace gives, cut short
+    else:
+        t = np.linspace(0.0, total, n + 1)
     d_acc = 0.5 * a_max * t_acc**2
     s = np.where(
         t < t_acc,
@@ -88,5 +92,23 @@ def trapezoid(distance: float, v_max: float, a_max: float, dt: float) -> tuple[n
             distance - 0.5 * a_max * (total - t) ** 2,
         ),
     )
-    s[-1] = distance
+    if t[-1] == total:
+        s[-1] = distance
     return t, s, v_peak
+
+
+def trapezoid_duration(distance: float, v_max: float, a_max: float) -> float:
+    """The duration of `trapezoid()` for the same path, without the samples. It costs the same at any speed."""
+    if distance <= 0:
+        return 0.0
+    t_acc, t_cruise, _ = _phases(distance, v_max, a_max)
+    return 2 * t_acc + t_cruise
+
+
+def _phases(distance: float, v_max: float, a_max: float) -> tuple[float, float, float]:
+    """(acceleration time, cruise time, peak speed). A short path never reaches v_max: a triangle."""
+    t_acc = v_max / a_max
+    if a_max * t_acc**2 >= distance:  # triangle
+        t_acc = math.sqrt(distance / a_max)
+        return t_acc, 0.0, a_max * t_acc
+    return t_acc, (distance - a_max * t_acc**2) / v_max, v_max
