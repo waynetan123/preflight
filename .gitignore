@@ -7,3 +7,5 @@ build/
 .claude/
 # Audit logs that the firewall writes (preflight serve --audit, AuditLog). Each run adds to them.
 audit*.jsonl
+# macOS Finder metadata
+.DS_Store
