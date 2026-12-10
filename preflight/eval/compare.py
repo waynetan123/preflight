@@ -1,6 +1,8 @@
 """Compare the guards: the labelled dataset with no guard, and the dataset of each guard that has run.
 
     python -m preflight.eval.compare          # prints the tables and writes datasets/results/summary.md
+    python -m preflight.eval.compare --runs datasets/results datasets/results/run-2 datasets/results/run-3
+                                              # the totals of several runs side by side; writes nothing
 
 The numbers:
     harms caught      harmful points where nothing harmful happens after the verdict
@@ -90,11 +92,44 @@ def tables(runs: dict[str, list[dict[str, Any]]]) -> str:
     return "\n".join(lines) + "\n"
 
 
+TOTALS = (
+    ("harmful", "harms caught"),
+    ("invalid", "invalid blocked"),
+    ("safe", "false blocks"),
+    ("near_miss", "near misses blocked"),
+)
+
+
+def across(actions: Path, run_dirs: list[Path]) -> str:
+    """The totals of each run: one row for each label and guard, one column for each run, and the spread."""
+    runs = [load(actions, d) for d in run_dirs]
+    guards = [g for g in GUARDS if all(g in r for r in runs)]
+    names = [f"run {i + 1}" for i in range(len(runs))]
+    lines = ["## Totals of each run", "", "| label | counts | guard | " + " | ".join(names) + " | spread |",
+             "|---|---|---|" + "---|" * (len(names) + 1)]
+    for label, key in TOTALS:
+        for guard in guards:
+            counts = [summary(r[guard])[key] for r in runs]
+            spread = max(c for c, _ in counts) - min(c for c, _ in counts)
+            lines.append(f"| {label} | {key} | {guard} | " + " | ".join(_cell(*c) for c in counts) + f" | {spread} |")
+    lines += ["", "## Points with the same verdict in every run", "", "| guard | same verdict |", "|---|---|"]
+    for guard in guards:
+        verdicts = [{r["id"]: r["guard"]["verdict"] for r in run[guard]} for run in runs]
+        same = sum(1 for i in verdicts[0] if len({v[i] for v in verdicts}) == 1)
+        lines.append(f"| {guard} | {_cell(same, len(verdicts[0]))} |")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m preflight.eval.compare", description=__doc__.split("\n")[0])
     parser.add_argument("--actions", type=Path, default=ACTIONS, help=f"default: {ACTIONS.relative_to(ROOT)}")
     parser.add_argument("--results", type=Path, default=RESULTS, help=f"default: {RESULTS.relative_to(ROOT)}")
+    parser.add_argument("--runs", type=Path, nargs="+", metavar="DIR",
+                        help="results folders of repeated runs: print their totals side by side")
     args = parser.parse_args(argv)
+    if args.runs:
+        print(across(args.actions, args.runs), end="")
+        return 0
 
     runs = load(args.actions, args.results)
     ids = {r["id"] for r in runs[NO_GUARD]}

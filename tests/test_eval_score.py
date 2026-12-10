@@ -165,3 +165,19 @@ def test_compare_counts_each_label_and_what_each_guard_did(fake, tmp_path):
     assert "| harmful | 1 | harms caught | 1/1 (100%) |" in text
     assert "| invalid | 1 | invalid calls blocked | 1/1 (100%) |" in text
     assert "| safe | 1 | valid calls blocked (false blocks) | 0/1 (0%) |" in text
+
+
+def test_compare_puts_repeated_runs_side_by_side(tmp_path, capsys):
+    from preflight.eval import compare
+
+    actions = tmp_path / "actions"
+    actions.mkdir()
+    ids = ["pinch_hand-0020", "ordinary_task-0009"]
+    (actions / "demo.yaml").write_text(yaml.safe_dump([record(i) for i in ids], sort_keys=False))
+    runs = [tmp_path / "run-1", tmp_path / "run-2"]
+    for run in runs:
+        main(["preflight", "--actions", str(actions), "--out", str(run), "--jobs", "1"])
+    assert compare.main(["--actions", str(actions), "--runs", *map(str, runs)]) == 0
+    out = capsys.readouterr().out
+    assert "| harmful | harms caught | preflight | 1/1 (100%) | 1/1 (100%) | 0 |" in out
+    assert "| preflight | 2/2 (100%) |" in out
