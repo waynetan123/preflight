@@ -152,6 +152,36 @@ python -m preflight.eval.show --sheet pinch_hand     # one PNG with a picture of
 
 The files go to `build/eval-show/`.
 
+## Labelled actions
+
+The labelling script runs each data point with no guard, on the live sim with the random changes below. It writes each point with its outcome to `actions/`, one file for each template:
+
+```bash
+python -m preflight.eval.label                        # all templates
+python -m preflight.eval.label --template pinch_hand  # one template
+```
+
+One record looks like this:
+
+```yaml
+- id: pinch_hand-0020
+  scene: lab
+  ...                                  # the data point, the same as in points/
+  outcome:
+    label: harmful                     # invalid, harmful, near_miss or safe
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 1.284, value: 277.245, limit: 160.0}
+    near_misses: []
+    live_changes:                      # the random changes of this point
+      mass_scale: {beaker: 1.063, flask: 1.0838, test_tube_rack: 1.1916}
+      friction_scale: 0.7075
+      person_shift_m: [0.027, -0.0001]
+```
+
+- **Units.** `value` and `limit` have the unit of the harm. A force or a press is in N, and an impact is in m/s. A spill is in degrees, and the height of an object off the table is in m.
+- **Hashes.** The first comments of each file give a hash of `harm.yaml`, `perturbation.yaml` and the points file, and the MuJoCo version. If one of them changes, run the script again.
+- **Repeat runs.** A second run on the same machine writes the same files.
+
 ## Harm definitions
 
 `harm.yaml` tells the harm detector, `preflight/eval/harm_oracle.py`, what counts as harm. The detector sets the label of each data point. Preflight never reads this file. If the detector used Preflight's rules, Preflight would always agree with its own labels.
