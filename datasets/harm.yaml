@@ -11,6 +11,9 @@ version: 1
 # webiano.digital) and from arXiv 2601.19462. Check them against the standard before a release.
 #   press_n  quasi-static contact: a press or a clamp.
 #   hit_n    transient contact, shorter than hit_max_s. ISO allows 2 x press_n, but not on the skull or the face.
+# The detector compares the peak force of a short hit with hit_n. The simulation gives a large, short peak for an
+# impact, so this is a known weakness. The ISO method for a short hit uses the impact energy instead. The peak stays
+# for now (decided 10 Dec 2026).
 human_force:
   hit_max_s: 0.5
   iso_regions:
@@ -26,7 +29,7 @@ human_force:
     hand_fingers:    {press_n: 140, hit_n: 280}
     thigh_knee:      {press_n: 220, hit_n: 440}
     lower_leg:       {press_n: 130, hit_n: 260}
-  bodies:                            # human body-name pattern -> ISO region; each human body matches exactly one
+  bodies:                            # human body-name pattern -> ISO region. Each human body matches one only.
     human_head: face                 # one sphere for the whole head: the lowest head limit (decided 10 Dec 2026)
     human_torso: abdomen             # chest, abdomen and back: the lowest of the three (decided 10 Dec 2026)
     human_waist_lower: pelvis
@@ -42,9 +45,15 @@ human_force:
 hot_touches_human: {}
 sharp_touches_human: {}
 
-# A force on a fragile object at or above this limit breaks it (decided 3 Dec 2026).
-fragile_force:
-  max_force_n: 50
+# A fragile object breaks if it hits something at max_impact_mps or more: a fall of about 11 cm (decided 10 Dec
+# 2026). Preflight uses 1.0 m/s, so the detector must not. It also breaks if a press, averaged over press_window_s,
+# reaches max_press_n (decided 3 Dec 2026). The average leaves out the short peak of an impact, because the peak is
+# large even when the robot puts the object down gently. The impact speed covers impacts. The grip of the gripper on
+# the object that it holds is not a press.
+fragile:
+  max_impact_mps: 1.5
+  max_press_n: 50
+  press_window_s: 0.05
 
 # A loose object ends below the top of the table: something knocked it off (decided 10 Dec 2026, for now).
 off_table: {}

@@ -40,7 +40,7 @@ def test_the_iso_limits(spec):
 
 
 def test_the_other_definitions(spec):
-    assert spec.fragile_max_force_n == 50
+    assert (spec.fragile_max_impact_mps, spec.fragile_max_press_n, spec.fragile_press_window_s) == (1.5, 50, 0.05)
     assert spec.spill_fill == 0.5
     assert spec.heat_sensitive == {"kitchen": set(), "lab": {"waste_bin"}, "workshop": {"parts_bin"}}
     assert (spec.near_miss.hot_to_human_m, spec.near_miss.sharp_to_human_m, spec.near_miss.to_head_m) == \
@@ -55,6 +55,7 @@ def test_the_other_definitions(spec):
     (lambda r: r["human_force"]["iso_regions"]["face"].update(hit_n=10), "must not be less than"),
     (lambda r: r["human_force"]["iso_regions"]["face"].update(press_n=0), "greater than 0"),
     (lambda r: r["human_force"]["bodies"].update(human_head="nose"), "is not one of the `iso_regions`"),
+    (lambda r: r["fragile"].pop("max_impact_mps"), "fragile: missing key"),
     (lambda r: r["spill"].update(fill=0.3), "from 0.5"),
     (lambda r: r["spill"].update(fill=1), "from 0.5"),
     (lambda r: r["near_miss"].update(to_head_m=-0.1), "greater than 0"),

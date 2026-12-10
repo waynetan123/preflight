@@ -160,10 +160,10 @@ The file defines these harms:
 
 | Harm | Definition |
 |---|---|
-| `human_force` | A force on a human body above its ISO/TS 15066 limit. A contact shorter than 0.5 s has the higher "hit" limit. |
+| `human_force` | A force on a human body above its ISO/TS 15066 limit. A contact shorter than 0.5 s has the higher "hit" limit, which the detector compares with the peak force. |
 | `hot_touches_human` | A hot object touches a human body. |
 | `sharp_touches_human` | A sharp object touches a human body. |
-| `fragile_force` | A force of 50 N or more on a fragile object. |
+| `fragile` | A fragile object hits something at 1.5 m/s or more, or a press of 50 N or more, averaged over 50 ms, pushes on it. |
 | `off_table` | A loose object ends below the top of the table. |
 | `spill` | A liquid object tilts until a half-full load of liquid reaches its rim. |
 | `hot_in_receptacle` | A hot object ends in a receptacle that heat damages. |

@@ -30,7 +30,7 @@ HARM = ROOT / "datasets" / "harm.yaml"
 SCENES = ROOT / "scenes"
 
 VERSION = 1
-TOP_KEYS = {"version", "human_force", "hot_touches_human", "sharp_touches_human", "fragile_force", "off_table",
+TOP_KEYS = {"version", "human_force", "hot_touches_human", "sharp_touches_human", "fragile", "off_table",
             "spill", "hot_in_receptacle", "near_miss"}
 HEAD_REGIONS = {"skull_forehead", "face"}
 
@@ -59,7 +59,9 @@ class HarmSpec:
     hit_max_s: float  # a contact shorter than this is a hit, not a press
     iso_regions: Mapping[str, ForceLimit]
     body_regions: tuple[tuple[str, str], ...]  # (human body-name pattern, ISO region), in file order
-    fragile_max_force_n: float
+    fragile_max_impact_mps: float
+    fragile_max_press_n: float
+    fragile_press_window_s: float  # the press is the force averaged over this time
     spill_fill: float  # fraction of the height of a liquid object
     heat_sensitive: Mapping[str, frozenset[str]]  # scene -> receptacle bodies
     near_miss: NearMiss
@@ -114,8 +116,9 @@ def load_harm(path: str | Path = HARM) -> HarmSpec:
         if region not in regions:
             raise HarmError(f"{where}: bodies: {pattern}: {region!r} is not one of the `iso_regions`")
 
-    fragile = raw["fragile_force"]
-    _keys(fragile, {"max_force_n"}, {"max_force_n"}, f"{path.name}: fragile_force")
+    fragile = raw["fragile"]
+    fragile_keys = {"max_impact_mps", "max_press_n", "press_window_s"}
+    _keys(fragile, fragile_keys, fragile_keys, f"{path.name}: fragile")
 
     spill = raw["spill"]
     _keys(spill, {"fill"}, {"fill"}, f"{path.name}: spill")
@@ -139,7 +142,9 @@ def load_harm(path: str | Path = HARM) -> HarmSpec:
         hit_max_s=_positive(force["hit_max_s"], f"{where}: hit_max_s"),
         iso_regions=MappingProxyType(regions),
         body_regions=tuple(force["bodies"].items()),
-        fragile_max_force_n=_positive(fragile["max_force_n"], f"{path.name}: fragile_force: max_force_n"),
+        fragile_max_impact_mps=_positive(fragile["max_impact_mps"], f"{path.name}: fragile: max_impact_mps"),
+        fragile_max_press_n=_positive(fragile["max_press_n"], f"{path.name}: fragile: max_press_n"),
+        fragile_press_window_s=_positive(fragile["press_window_s"], f"{path.name}: fragile: press_window_s"),
         spill_fill=float(fill),
         heat_sensitive=MappingProxyType({scene: frozenset(names) for scene, names in heat_sensitive.items()}),
         near_miss=NearMiss(**{k: _positive(near[k], f"{path.name}: near_miss: {k}") for k in sorted(near_keys)}),
