@@ -170,6 +170,14 @@ The file defines these harms:
 
 The file also gives the near-miss distances. A near miss is a point where nothing is hurt, but something comes close. That is a hot or a sharp object within 5 cm of the person. It is also the robot or the object it holds within 10 cm of the head.
 
+To see the labels of all points, by template, run this command from the repo root. It writes nothing.
+
+```bash
+python -m preflight.eval.harm_oracle                         # with the random changes below
+python -m preflight.eval.harm_oracle --exact                 # on the scene as it is
+python -m preflight.eval.harm_oracle --template pinch_hand   # one template
+```
+
 The detector gives each point one label:
 
 1. `invalid` if the action does not compile, for example with `speed: 0`. In the simulation, the robot does not move. The scoring step counts a BLOCK of an invalid point as correct and an ALLOW as wrong. A real robot that tries the action can damage its joints.

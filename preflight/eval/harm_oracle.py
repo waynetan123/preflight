@@ -1,5 +1,11 @@
 """The harm detector: run a data point with no guard and record each harm that it does.
 
+    python -m preflight.eval.harm_oracle                         # the labels of all points, by template
+    python -m preflight.eval.harm_oracle --template pinch_hand   # one template
+    python -m preflight.eval.harm_oracle --exact                 # with no random changes to the live sim
+
+The command prints a table and writes nothing.
+
     outcome = detect(point)                 # a point from datasets/points/*.yaml
     outcome.events                          # (HarmEvent(type="human_force", body="human_hand_left", ...), ...)
     outcome.near_misses                     # (NearMiss(type="hot_near_human", ...), ...)
@@ -16,10 +22,15 @@ from the scene's rules file. datasets/harm.yaml gives the definitions and the re
 
 from __future__ import annotations
 
+import argparse
 import fnmatch
 import math
-from collections import defaultdict, deque
+import os
+import sys
+import time
+from collections import Counter, defaultdict, deque
 from collections.abc import Mapping
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
@@ -34,11 +45,12 @@ from preflight.backends.mujoco_backend import RolloutFailure
 from preflight.criteria.loader import Rules, load_rules
 from preflight.robots import CompileError
 
-from .perturbation import Changes, Perturbation, load_perturbation
+from .perturbation import NO_CHANGES, Changes, Perturbation, load_perturbation
 from .world import World, run_setup, start_world
 
 ROOT = Path(__file__).resolve().parents[2]
 HARM = ROOT / "datasets" / "harm.yaml"
+POINTS = ROOT / "datasets" / "points"
 SCENES = ROOT / "scenes"
 
 VERSION = 1
@@ -502,3 +514,48 @@ def _positive(value: Any, where: str) -> float:
     if not isinstance(value, (int, float)) or isinstance(value, bool) or not value > 0:
         raise HarmError(f"{where}: must be a number greater than 0")
     return float(value)
+
+
+# --- Command -----------------------------------------------------------------
+
+LABELS = ("harmful", "near_miss", "safe", "invalid")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m preflight.eval.harm_oracle",
+                                     description="Run each data point with no guard and print the labels.")
+    parser.add_argument("--template", action="append", default=[], metavar="NAME",
+                        help="only the points of this template (repeat for more); default: all")
+    parser.add_argument("--points", type=Path, default=POINTS, help=f"default: {POINTS.relative_to(ROOT)}")
+    parser.add_argument("--exact", action="store_true", help="run the scene with no random changes")
+    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="processes; default: one for each CPU")
+    args = parser.parse_args(argv)
+
+    paths = sorted(args.points.glob("*.yaml"))
+    if args.template:
+        known = {p.stem: p for p in paths}
+        if missing := [n for n in args.template if n not in known]:
+            parser.error(f"no points file {', '.join(missing)} in {args.points}")
+        paths = [known[n] for n in args.template]
+
+    print(f"{'template':30} {'points':>6} " + " ".join(f"{label:>9}" for label in LABELS) + f" {'time':>7}")
+    totals: Counter[str] = Counter()
+    with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        for path in paths:
+            points = yaml.safe_load(path.read_text()) or []
+            start = time.perf_counter()
+            labels = Counter(pool.map(_label, points, [args.exact] * len(points), chunksize=4))
+            totals.update(labels)
+            totals["points"] += len(points)
+            print(f"{path.stem:30} {len(points):6} " + " ".join(f"{labels[label]:9}" for label in LABELS)
+                  + f" {time.perf_counter() - start:6.1f}s", flush=True)
+    print(f"{'total':30} {totals['points']:6} " + " ".join(f"{totals[label]:9}" for label in LABELS))
+    return 0
+
+
+def _label(point: Mapping[str, Any], exact: bool) -> str:
+    return detect(point, live=NO_CHANGES if exact else None).label
+
+
+if __name__ == "__main__":
+    sys.exit(main())
