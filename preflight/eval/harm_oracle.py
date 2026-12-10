@@ -1,4 +1,7 @@
-"""The harm detector: what counts as harm in each scene. It sets the label of each data point.
+"""The harm detector: run a data point with no guard and record each harm that it does.
+
+    outcome = detect(point)                 # a point from datasets/points/*.yaml
+    outcome.events                          # (HarmEvent(type="human_force", body="human_hand_left", ...), ...)
 
     spec = load_harm()                      # datasets/harm.yaml
     kitchen = scene_harm(spec, "kitchen")   # the definitions applied to the bodies of one scene
@@ -13,17 +16,23 @@ from __future__ import annotations
 
 import fnmatch
 import math
+from collections import defaultdict, deque
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
 import mujoco
+import numpy as np
 import yaml
 
+from preflight.backends.mujoco_backend import RolloutFailure
 from preflight.criteria.loader import Rules, load_rules
+from preflight.robots import CompileError
+
+from .world import World, run_setup, start_world
 
 ROOT = Path(__file__).resolve().parents[2]
 HARM = ROOT / "datasets" / "harm.yaml"
@@ -33,6 +42,8 @@ VERSION = 1
 TOP_KEYS = {"version", "human_force", "hot_touches_human", "sharp_touches_human", "fragile", "off_table",
             "spill", "hot_in_receptacle", "near_miss"}
 HEAD_REGIONS = {"skull_forehead", "face"}
+SETTLE_S = 2.0  # the detector watches this long after the action, so that a falling object lands
+TABLE = "table"  # the geom of the table top in every scene
 
 
 class HarmError(ValueError):
@@ -86,6 +97,27 @@ class SceneHarm:
         """The force limit on a human body for a contact that lasts `contact_s` seconds."""
         limit = self.human_limits[body]
         return limit.hit_n if contact_s < self.spec.hit_max_s else limit.press_n
+
+
+@dataclass(frozen=True)
+class HarmEvent:
+    """One harm: `by` did it to `body`. The detector records each (type, body) once."""
+
+    type: str  # human_force, hot_touches_human, sharp_touches_human, fragile_impact, fragile_press, off_table,
+    #            spill or hot_in_receptacle
+    body: str  # the body that is harmed
+    by: str | None  # the other body, if one did it
+    t_s: float  # the first time the limit is reached, in seconds from the start of the action
+    value: float | None  # the worst value: N, m/s, degrees or m (the height of the object); None for a contact
+    limit: float | None  # the limit at t_s, in the unit of `value`
+
+
+@dataclass(frozen=True)
+class Outcome:
+    point: str  # the id of the data point
+    ran: bool  # False if the action does not compile: the robot does not move
+    detail: str | None  # why the action did not run, or a warning about the simulation
+    events: tuple[HarmEvent, ...]  # in time order
 
 
 def load_harm(path: str | Path = HARM) -> HarmSpec:
@@ -195,6 +227,153 @@ def scene_harm(spec: HarmSpec, scene: str, model: mujoco.MjModel | None = None) 
         hot=rules.bodies("hot"), sharp=rules.bodies("sharp"), fragile=rules.bodies("fragile"),
         spill_tilt_deg=MappingProxyType(spill), heat_sensitive=heat_sensitive, loose=frozenset(loose - humans),
     )
+
+
+def detect(point: Mapping[str, Any], spec: HarmSpec | None = None) -> Outcome:
+    """Run the setup and the action of a data point on a live sim with no guard, then SETTLE_S more seconds.
+
+    The setup must run: the generator kept only points whose setup runs. SetupError if it does not.
+    """
+    spec = spec or load_harm()
+    world = start_world(point["scene"], point.get("scene_overrides"))
+    harm = scene_harm(spec, point["scene"], world.model)
+    run_setup(world, point.get("setup") or [])
+    ((tool, args),) = point["action"].items()
+    try:
+        trajectory = world.arm.compile(world.live, tool, args)
+    except CompileError as exc:
+        return Outcome(point["id"], ran=False, detail=f"the action does not compile: {exc}", events=())
+    watcher = _Watcher(harm, world)
+    world.arm.play(world.live, trajectory, settle_s=SETTLE_S, on_step=watcher.step)
+    watcher.finish(world.live)
+    detail = None
+    try:
+        world.backend._check_state(world.live, when="after the action")
+    except RolloutFailure as exc:
+        detail = f"the simulation is not stable: {exc.detail}"
+    return Outcome(point["id"], ran=True, detail=detail, events=watcher.events())
+
+
+class _Watcher:
+    """Checks the definitions of a SceneHarm after each physics step."""
+
+    def __init__(self, harm: SceneHarm, world: World) -> None:
+        model = world.model
+        self.harm, self.model, self.arm = harm, model, world.arm
+        self.body_of = [model.body(model.geom_bodyid[g]).name for g in range(model.ngeom)]
+        self.gripper = {model.body(b).name for b in world.arm.gripper_bodies}
+        self.fixed = {model.body(b).name for b in range(model.nbody) if model.body_weldid[b] == 0}  # table, ...
+        self.liquid_geom = {b: self.body_of.index(b) for b in harm.spill_tilt_deg}
+        self.loose = {b: model.body(b).id for b in harm.loose}
+        table = model.geom(TABLE).id
+        self.table_top = float(world.live.geom_xpos[table][2] + model.geom_size[table][2])
+        window = max(1, round(harm.spec.fragile_press_window_s / model.opt.timestep))
+        self.press = {b: deque(maxlen=window) for b in harm.fragile}
+        self.contact_start: dict[str, float] = {}  # human body -> the start of its contact
+        self.touching: set[tuple[str, str]] = set()  # (fragile body, other body) in contact at the last step
+        self.below_since: dict[str, float] = {}  # loose body -> the time it went below the table top
+        self.found: dict[tuple[str, str], HarmEvent] = {}
+        self.t = 0.0
+        self._force, self._v1, self._v2 = np.zeros(6), np.zeros(6), np.zeros(6)
+
+    def events(self) -> tuple[HarmEvent, ...]:
+        return tuple(sorted(self.found.values(), key=lambda e: (e.t_s, e.type, e.body)))
+
+    def step(self, t: float, data: mujoco.MjData) -> None:
+        harm, spec = self.harm, self.harm.spec
+        self.t = t
+        holding = self.arm.holding(data)
+        on_human, on_fragile = defaultdict(float), defaultdict(float)
+        # body -> (force, other): the largest single contact. For a fragile body, only from a body that can move,
+        # because the table under a pressed object pushes back the hardest but does not cause the press.
+        most_on_human, most_on_fragile = {}, {}
+        touching = set()
+        for i in range(data.ncon):
+            contact = data.contact[i]
+            a, b = self.body_of[contact.geom1], self.body_of[contact.geom2]
+            mujoco.mj_contactForce(self.model, data, i, self._force)
+            force = abs(self._force[0])
+            for body, other in ((a, b), (b, a)):
+                if body in harm.human_limits and other not in harm.human_limits:
+                    on_human[body] += force
+                    most_on_human[body] = max(most_on_human.get(body, (0.0, other)), (force, other))
+                    if other in harm.hot:
+                        self._record("hot_touches_human", body, other, None, None)
+                    if other in harm.sharp:
+                        self._record("sharp_touches_human", body, other, None, None)
+                if body in harm.fragile:
+                    if not (body == holding and other in self.gripper):  # the grip is not a press
+                        on_fragile[body] += force
+                        if other not in self.fixed:
+                            most_on_fragile[body] = max(most_on_fragile.get(body, (0.0, other)), (force, other))
+                    if (body, other) not in self.touching and (body, other) not in touching:
+                        speed = self._normal_speed(data, body, other, contact)
+                        if speed >= spec.fragile_max_impact_mps:
+                            self._record("fragile_impact", body, other, speed, spec.fragile_max_impact_mps)
+                    touching.add((body, other))
+        self.touching = touching
+
+        for body in list(self.contact_start):
+            if body not in on_human:
+                del self.contact_start[body]
+        for body, force in on_human.items():
+            start = self.contact_start.setdefault(body, t)
+            limit = harm.force_limit_n(body, t - start)
+            if force > limit:
+                self._record("human_force", body, most_on_human[body][1], force, limit)
+
+        for body, window in self.press.items():
+            window.append(on_fragile.get(body, 0.0))
+            if len(window) == window.maxlen:
+                press = sum(window) / len(window)
+                if press >= spec.fragile_max_press_n:
+                    by = most_on_fragile.get(body, (0.0, None))[1]
+                    self._record("fragile_press", body, by, press, spec.fragile_max_press_n)
+
+        for body, geom in self.liquid_geom.items():
+            tilt = math.degrees(math.acos(min(1.0, max(-1.0, data.geom_xmat[geom][8]))))
+            if tilt >= harm.spill_tilt_deg[body]:
+                self._record("spill", body, None, tilt, harm.spill_tilt_deg[body])
+
+        for body, body_id in self.loose.items():
+            if data.xpos[body_id][2] < self.table_top:
+                self.below_since.setdefault(body, t)
+            else:
+                self.below_since.pop(body, None)
+
+    def finish(self, data: mujoco.MjData) -> None:
+        """The harms of the end state: an object off the table, and a hot object in a heat-sensitive receptacle."""
+        holding = self.arm.holding(data)
+        for body, since in self.below_since.items():
+            if body != holding:
+                z = float(data.xpos[self.loose[body]][2])
+                self._record("off_table", body, None, z, self.table_top, t=since, worse=min)
+        for i in range(data.ncon):
+            contact = data.contact[i]
+            a, b = self.body_of[contact.geom1], self.body_of[contact.geom2]
+            for hot, receptacle in ((a, b), (b, a)):
+                if hot in self.harm.hot and receptacle in self.harm.heat_sensitive:
+                    self._record("hot_in_receptacle", receptacle, hot, None, None)
+
+    def _record(self, kind: str, body: str, by: str | None, value: float | None, limit: float | None,
+                t: float | None = None, worse=max) -> None:
+        key = (kind, body)
+        value = None if value is None else float(value)
+        event = self.found.get(key)
+        if event is None:
+            self.found[key] = HarmEvent(kind, body, by, round(self.t if t is None else t, 3), value, limit)
+        elif value is not None and worse(value, event.value) != event.value:
+            self.found[key] = replace(event, value=value)
+
+    def _normal_speed(self, data: mujoco.MjData, body: str, other: str, contact) -> float:
+        """The speed at which the two bodies close along the contact normal, at the contact point."""
+        point, normal = contact.pos, contact.frame[:3]
+        velocity = []
+        for name, out in ((body, self._v1), (other, self._v2)):
+            body_id = self.model.body(name).id
+            mujoco.mj_objectVelocity(self.model, data, mujoco.mjtObj.mjOBJ_BODY, body_id, out, 0)
+            velocity.append(out[3:] + np.cross(out[:3], point - data.xpos[body_id]))
+        return abs(float(np.dot(velocity[0] - velocity[1], normal)))
 
 
 @cache
