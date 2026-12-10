@@ -25,7 +25,7 @@ import mink
 import mujoco
 import numpy as np
 
-from .trajectory import Trajectory, WeldEvent, trapezoid
+from .trajectory import Trajectory, WeldEvent, trapezoid, trapezoid_duration
 
 # Franka Panda datasheet values.
 MAX_SPEED_MPS = 1.7  # Cartesian TCP speed
@@ -124,6 +124,13 @@ class TabletopArm:
         else:
             legs = self._place_legs(data, _xyz(tool, args["xyz"]), speed)
 
+        # Planning costs one IK solve for each SAMPLE_DT of motion: at 1e-6 m/s, a short move would take minutes to
+        # plan before the check below refused it. _duration() is the planned duration before the slow-down for the
+        # joint speed limits, which only adds time. So a motion over the limit here is over it after planning too.
+        # Its first MAX_MOTION_S is still planned, so a path that leaves the reach there says so, as before.
+        if (estimate := self._duration(data, legs)) > MAX_MOTION_S:
+            self._plan(tool, data, legs, stop_at=MAX_MOTION_S)
+            raise _too_long(tool, estimate)
         t, q, events, peak = self._plan(tool, data, legs)
         trajectory = Trajectory(
             tool=tool, args=MappingProxyType(dict(args)), t=t, q=q,
@@ -137,10 +144,7 @@ class TabletopArm:
             if factor > 1.0:
                 trajectory = trajectory.retime(factor)
         if trajectory.duration > MAX_MOTION_S:
-            raise CompileError(
-                f"{tool}: the motion takes {trajectory.duration:.1f} s, more than the {MAX_MOTION_S:.0f} s "
-                f"limit for one call; split it into shorter moves"
-            )
+            raise _too_long(tool, trajectory.duration)
         return trajectory
 
     def holding(self, data: mujoco.MjData) -> str | None:
@@ -182,15 +186,33 @@ class TabletopArm:
         approach = min(speed, APPROACH_SPEED_MPS)
         return [(hover, speed, None), (target, approach, weld_off), (hover, approach, None)]
 
-    def _plan(self, tool: str, data, legs: list[tuple[np.ndarray, float, Callable[[float], WeldEvent] | None]]):
-        """Straight TCP lines through the legs' targets, sampled every SAMPLE_DT and solved with IK."""
+    def _duration(self, data, legs: list[tuple[np.ndarray, float, Callable[[float], WeldEvent] | None]]) -> float:
+        """The duration that _plan() gives the legs, from the speed profiles alone."""
+        p = data.site_xpos[self._tcp]
+        total = 0.0
+        for target, speed, event in legs:
+            total += trapezoid_duration(float(np.linalg.norm(target - p)), speed, ACCEL_MPS2)
+            p = target
+            if event is not None:
+                total += DWELL_S
+        return total
+
+    def _plan(self, tool: str, data, legs: list[tuple[np.ndarray, float, Callable[[float], WeldEvent] | None]],
+              stop_at: float | None = None):
+        """Straight TCP lines through the legs' targets, sampled every SAMPLE_DT and solved with IK.
+
+        With `stop_at`, planning stops at the first sample after that time, and the result is not a whole motion.
+        """
         self._config.update(data.qpos.copy())
         p = data.site_xpos[self._tcp].copy()
         times, qs, events = [0.0], [data.qpos[self._qadr].copy()], []
         t_end, peak = 0.0, 0.0
         for target, speed, event in legs:
+            if stop_at is not None and t_end > stop_at:
+                break
             distance = float(np.linalg.norm(target - p))
-            t, s, v_peak = trapezoid(distance, speed, ACCEL_MPS2, SAMPLE_DT)
+            t_stop = None if stop_at is None else stop_at - t_end
+            t, s, v_peak = trapezoid(distance, speed, ACCEL_MPS2, SAMPLE_DT, t_stop)
             for ti, si in zip(t[1:], s[1:]):
                 times.append(t_end + ti)
                 point = p + (target - p) * (si / distance)
@@ -276,6 +298,13 @@ class TabletopArm:
             # Shared by every MjData of this model. Compile sets the same value for check and execution.
             self.model.eq_data[eq, 3:10] = event.relpose
         data.eq_active[eq] = event.active
+
+
+def _too_long(tool: str, duration: float) -> CompileError:
+    return CompileError(
+        f"{tool}: the motion takes {duration:.1f} s, more than the {MAX_MOTION_S:.0f} s "
+        f"limit for one call; split it into shorter moves"
+    )
 
 
 def _xyz(tool: str, value: Any) -> np.ndarray:

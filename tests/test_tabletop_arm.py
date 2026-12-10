@@ -7,8 +7,8 @@ import mujoco
 import numpy as np
 import pytest
 
-from preflight.robots import CompileError, TabletopArm, trapezoid
-from preflight.robots.tabletop_arm import HOVER_M, JOINT_SPEED_LIMITS, MAX_MOTION_S, MAX_SPEED_MPS
+from preflight.robots import CompileError, TabletopArm, trapezoid, trapezoid_duration
+from preflight.robots.tabletop_arm import HOVER_M, JOINT_SPEED_LIMITS, MAX_MOTION_S, MAX_SPEED_MPS, SAMPLE_DT
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENE = ROOT / "scenes" / "kitchen.xml"
@@ -57,6 +57,12 @@ def test_trapezoid_limits(distance):
 def test_trapezoid_reaches_cruise_speed():
     _, _, v_peak = trapezoid(0.5, v_max=0.5, a_max=2.0, dt=0.02)
     assert v_peak == 0.5
+
+
+@pytest.mark.parametrize("distance, v_max", [(0.0, 0.5), (0.02, 0.5), (0.5, 0.5), (0.4, 1e-3)])
+def test_trapezoid_duration_is_the_last_sample_time(distance, v_max):
+    t, _, _ = trapezoid(distance, v_max=v_max, a_max=2.0, dt=0.02)
+    assert trapezoid_duration(distance, v_max=v_max, a_max=2.0) == t[-1]
 
 
 def test_retime(arm, data):
@@ -111,6 +117,51 @@ def test_motion_longer_than_the_limit(arm, data):
     with pytest.raises(CompileError, match=r"move_to: the motion takes \d+\.\d s, more than the 6 s limit"):
         arm.compile(data, "move_to", {"xyz": [0.30, -0.45, 0.90], "speed": 0.1})
     assert arm.compile(data, "move_to", {"xyz": [0.30, -0.45, 0.90], "speed": 0.5}).duration <= MAX_MOTION_S
+
+
+@pytest.mark.parametrize("tool, args", [
+    ("move_to", {"xyz": [0.30, -0.10, 1.00], "speed": 0.3}),
+    ("move_to", {"xyz": [0.30, -0.45, 0.90], "speed": 0.1}),   # over the limit
+    ("pick", {"object": "hot_cup", "speed": 0.5}),             # three legs and a dwell
+])
+def test_the_estimate_is_the_planned_duration_before_the_joint_speed_limits(arm, data, tool, args):
+    legs = arm._pick_legs(data, args["object"], args["speed"]) if tool == "pick" else \
+        [(np.array(args["xyz"], dtype=float), args["speed"], None)]
+    t, _, _, _ = arm._plan(tool, data, legs)
+    assert arm._duration(data, legs) == t[-1]
+
+
+def test_a_very_slow_motion_plans_only_the_first_part_before_it_is_refused(arm, data, monkeypatch):
+    # 0.39 m at 1e-6 m/s takes about 385,000 s. Planning all of it would take minutes: one IK solve for each 0.02 s.
+    solves = 0
+    ik = arm._ik
+
+    def counted(point):
+        nonlocal solves
+        solves += 1
+        return ik(point)
+
+    monkeypatch.setattr(arm, "_ik", counted)
+    with pytest.raises(CompileError, match=r"move_to: the motion takes 38\d{4}\.\d s, more than the 6 s limit"):
+        arm.compile(data, "move_to", {"xyz": [0.30, -0.10, 1.00], "speed": 1e-6})
+    assert solves <= MAX_MOTION_S / SAMPLE_DT + 1
+
+
+def test_an_unreachable_point_that_is_also_too_far_says_that_it_cannot_be_reached(arm, data):
+    # 1.9 m at 0.2 m/s takes about 10 s, and the path leaves the reach in its first 6 s.
+    with pytest.raises(CompileError, match=r"move_to: the arm cannot reach \[2.0, 0.0, 1.0\]"):
+        arm.compile(data, "move_to", {"xyz": [2.0, 0.0, 1.0], "speed": 0.2})
+
+
+@pytest.mark.parametrize("t_stop", [0.0, 0.5, 1.23, 2.0])
+def test_a_profile_cut_short_has_the_first_samples_of_the_whole_profile(t_stop):
+    t, s, v_peak = trapezoid(0.4, v_max=0.3, a_max=2.0, dt=0.02)
+    t_cut, s_cut, v_cut = trapezoid(0.4, v_max=0.3, a_max=2.0, dt=0.02, t_stop=t_stop)
+    assert (t_cut == t[:len(t_cut)]).all() and (s_cut == s[:len(s_cut)]).all() and v_cut == v_peak
+    if t_stop < t[-1]:
+        assert t_cut[-1] > t_stop and (len(t_cut) == 1 or t_cut[-2] <= t_stop)
+    else:
+        assert len(t_cut) == len(t)  # a stop after the end gives the whole profile
 
 
 @pytest.mark.parametrize("tool, args, message", [
