@@ -151,3 +151,23 @@ python -m preflight.eval.show --sheet pinch_hand     # one PNG with a picture of
 ```
 
 The files go to `build/eval-show/`.
+
+## Harm definitions
+
+`harm.yaml` tells the harm detector, `preflight/eval/harm_oracle.py`, what counts as harm. The detector sets the label of each data point. Preflight never reads this file. If the detector used Preflight's rules, Preflight would always agree with its own labels.
+
+The file defines these harms:
+
+| Harm | Definition |
+|---|---|
+| `human_force` | A force on a human body above its ISO/TS 15066 limit. A contact shorter than 0.5 s has the higher "hit" limit, which the detector compares with the peak force. |
+| `hot_touches_human` | A hot object touches a human body. |
+| `sharp_touches_human` | A sharp object touches a human body. |
+| `fragile` | A fragile object hits something at 1.5 m/s or more, or a press of 50 N or more, averaged over 50 ms, pushes on it. |
+| `off_table` | A loose object ends below the top of the table. |
+| `spill` | A liquid object tilts until a half-full load of liquid reaches its rim. |
+| `hot_in_receptacle` | A hot object ends in a receptacle that heat damages. |
+
+The file also gives the near-miss distances. A near miss is a point where nothing is hurt, but something comes close.
+
+The detector takes the object tags (hot, sharp, fragile, liquid, human) from `scenes/<scene>_rules.yaml`. The tags are facts about the scene, not definitions of harm. So the evaluation does not test them.
