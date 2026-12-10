@@ -272,8 +272,11 @@ def scene_harm(spec: HarmSpec, scene: str, model: mujoco.MjModel | None = None) 
     )
 
 
-def detect(point: Mapping[str, Any], spec: HarmSpec | None = None, live: Perturbation | None = None) -> Outcome:
+def detect(point: Mapping[str, Any], spec: HarmSpec | None = None, live: Perturbation | None = None,
+           retime: float = 1.0) -> Outcome:
     """Run the setup and the action of a data point on a live sim with no guard, then SETTLE_S more seconds.
+
+    With `retime` > 1, the action runs that many times slower: the MODIFY of a guard (preflight/eval/score.py).
 
     The live sim has the random changes of `live`: datasets/perturbation.yaml if None, nothing with NO_CHANGES
     (preflight/eval/perturbation.py). The setup must run: the generator kept only points whose setup runs.
@@ -298,6 +301,8 @@ def detect(point: Mapping[str, Any], spec: HarmSpec | None = None, live: Perturb
     except CompileError as exc:
         return Outcome(point["id"], ran=False, detail=f"the action does not compile: {exc}", events=(),
                        changes=changes)
+    if retime != 1.0:
+        trajectory = trajectory.retime(retime)
     watcher = _Watcher(harm, world)
     world.arm.play(world.live, trajectory, settle_s=SETTLE_S, on_step=watcher.step)
     watcher.finish(world.live)
