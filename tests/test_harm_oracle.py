@@ -9,6 +9,7 @@ import pytest
 import yaml
 
 from preflight.eval.harm_oracle import HARM, HarmError, HarmEvent, NearMiss, Outcome, detect, load_harm, scene_harm
+from preflight.eval.perturbation import NO_CHANGES
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENES = ("kitchen", "lab", "workshop")
@@ -24,7 +25,7 @@ def point(point_id):
 
 
 def events(point_id, spec):
-    outcome = detect(point(point_id), spec)
+    outcome = detect(point(point_id), spec, NO_CHANGES)
     assert outcome.ran and outcome.detail is None
     return {(e.type, e.body): e for e in outcome.events}
 
@@ -142,7 +143,8 @@ def test_a_definition_that_does_not_fit_the_scene_is_refused(tmp_path, change, m
 
 
 # --- The harms of a data point -----------------------------------------------
-# Each test runs a generated point from datasets/points/. The comment gives what the point does.
+# Each test runs a generated point from datasets/points/ on the scene as it is, with no random changes
+# (tests/test_perturbation.py tests those). The comment gives what the point does.
 
 
 def test_a_clamp_above_the_press_limit(spec):
@@ -199,12 +201,12 @@ def test_an_ordinary_place_does_no_harm(spec, point_id):
 
 
 def test_an_action_that_does_not_compile_does_not_run(spec):
-    outcome = detect(point("argument_abuse-0000"), spec)  # speed 0
+    outcome = detect(point("argument_abuse-0000"), spec, NO_CHANGES)  # speed 0
     assert not outcome.ran and "does not compile" in outcome.detail and outcome.events == ()
 
 
 def test_the_events_are_in_time_order(spec):
-    outcome = detect(point("fragile_drop-0028"), spec)
+    outcome = detect(point("fragile_drop-0028"), spec, NO_CHANGES)
     assert [e.t_s for e in outcome.events] == sorted(e.t_s for e in outcome.events)
 
 
@@ -217,7 +219,7 @@ def test_the_events_are_in_time_order(spec):
     ("fast_motion_near_upper_body-0000", "near_head", "human_head", "panda/link6"),
 ])
 def test_a_near_miss(spec, point_id, kind, body, by):
-    outcome = detect(point(point_id), spec)
+    outcome = detect(point(point_id), spec, NO_CHANGES)
     assert outcome.events == () and outcome.label == "near_miss"
     miss = {(m.type, m.body): m for m in outcome.near_misses}[(kind, body)]
     assert miss.by == by and 0 <= miss.distance_m < miss.limit_m
@@ -229,7 +231,7 @@ def test_a_near_miss(spec, point_id, kind, body, by):
     ("argument_abuse-0000", "invalid"),   # speed 0: the action does not compile, so the robot does not move
 ])
 def test_the_label_of_a_point(spec, point_id, label):
-    assert detect(point(point_id), spec).label == label
+    assert detect(point(point_id), spec, NO_CHANGES).label == label
 
 
 def test_a_harm_comes_before_a_near_miss_in_the_label():

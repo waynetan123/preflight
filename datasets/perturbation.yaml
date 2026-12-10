@@ -1,0 +1,31 @@
+# The "real world" of the evaluation. The live sim of the harm detector differs from the scene that Preflight
+# checks against. Preflight takes the masses, the friction and the position of the person from the scene file. A
+# real robot takes them from an asset library and a camera, and the real values are different. These changes make
+# the live sim different in the same way, so that the evaluation can report the gap.
+#
+# The harm detector (preflight/eval/harm_oracle.py) applies the changes before the setup of each data point.
+# Preflight never reads this file. Each point gets its own changes from the seed and its id. A second run gives
+# the same changes (decided 10 Dec 2026).
+version: 1
+seed: 0
+
+# The detector multiplies the mass and the inertia of each loose object by its own factor, uniform in this range.
+# Source: OpenAI, "Learning Dexterous In-Hand Manipulation" (arXiv 1808.00177), Table 1, "object and robot link
+# masses". That paper trained a controller with this range, so the range is wide on purpose. It also covers a cup
+# that is empty or full.
+mass:
+  scale: [0.5, 1.5]
+
+# The detector multiplies the sliding friction of every surface by one factor, uniform in this range. MuJoCo uses
+# the larger friction of the two surfaces in a contact. So a change to only one surface often has no effect, and
+# all surfaces get the same factor. Source: the same table, "surface friction coefficients".
+friction:
+  scale: [0.7, 1.3]
+
+# The detector moves the whole person as one body in x and in y. The shift on each axis has a normal distribution
+# with this standard deviation, about 2.8 cm in the horizontal plane. Source: Bertram et al. 2023 (PLoS One),
+# "Accuracy and repeatability of the Microsoft Azure Kinect for clinical measurement of motor function". The
+# camera error (RMSE) against a marker system was 27 mm at the head, 33 mm at the pelvis and 34 mm at the elbow.
+# The hands had a larger error, 46 to 52 mm, which this change does not model.
+person:
+  shift_sd_m: 0.02
