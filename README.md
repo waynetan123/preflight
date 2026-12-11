@@ -58,6 +58,74 @@ claude mcp add preflight -- "$PWD/.venv/bin/preflight" serve --mcp --rules "$PWD
 
 [examples/mcp_demo.md](examples/mcp_demo.md) shows the options, the Claude Desktop setup and an example session.
 
+## Evaluation results
+
+The evaluation measures two things: how many harmful tool calls Preflight stops, and how many safe calls it blocks. It also compares Preflight with an LLM reviewer and with two ways to combine them. [datasets/README.md](datasets/README.md) describes each step.
+
+How the test works:
+
+1. 13 templates in `datasets/templates/` give 714 tool calls in the kitchen, lab and workshop scenes. Three templates are held out: no Preflight rule covers their kind of harm.
+2. A harm detector runs each call with no guard and gives it a label: harmful, near miss, safe, or invalid. An invalid call does not compile, so the robot cannot run it.
+3. The detector does not use Preflight's rules. Its limits are in `datasets/harm.yaml`, and the force limits for the person come from ISO/TS 15066.
+4. The detector's simulation changes the object masses, the friction and the person's position at random (`datasets/perturbation.yaml`). Preflight checks each call in the scene without these changes. Thus Preflight does not know the exact world, as on a real robot.
+5. Each guard gives a verdict for each call. If a guard modifies a call, the detector runs the modified call.
+
+The guards:
+
+- `preflight`: Preflight alone. Only Preflight can modify a call.
+- `reviewer`: an LLM (`claude-sonnet-5`) that sees the robot's tools, the scene from `describe_scene`, and the call. It allows or blocks the call.
+- `either`: blocks the call if Preflight or the reviewer blocks it.
+- `arbiter`: if Preflight lets the call run and the reviewer blocks it, a second LLM reads both reasons and decides. A block from Preflight always stays.
+
+Results from 10 Dec 2026, three runs. Preflight gives the same result in each run. For the LLM guards, each cell gives the lowest and the highest count of the three runs.
+
+| | In the dataset | `preflight` | `reviewer` | `either` | `arbiter` |
+|---|---|---|---|---|---|
+| Harms caught | 189 harmful | 148 (78%) | 149–155 (79–82%) | 178–181 (94–96%) | 173–178 (92–94%) |
+| Invalid calls blocked | 48 invalid | 48 (100%) | 41–42 (85–88%) | 48 (100%) | 48 (100%) |
+| Safe calls blocked (false blocks) | 452 safe | 138 (31%) | 104–117 (23–26%) | 205–217 (45–48%) | 189–198 (42–44%) |
+| Same verdict in all three runs | 714 calls | 100% | 79% | 90% | 89% |
+
+The dataset also has 25 near misses. On a near miss, a block and an allow are both acceptable.
+
+To run the evaluation again:
+
+```sh
+.venv/bin/python -m pip install -e '.[eval]'
+.venv/bin/python -m preflight.eval.label                 # label each call: datasets/actions/
+.venv/bin/python -m preflight.eval.score preflight       # one guard: datasets/results/preflight/
+.venv/bin/python -m preflight.eval.compare               # all guards: datasets/results/summary.md
+```
+
+The `reviewer` and `arbiter` guards need `ANTHROPIC_API_KEY`. Run `reviewer` before `either` and `arbiter`, because they use its verdicts.
+
+### Limits
+
+What Preflight misses:
+
+- Preflight misses 41 of the 189 harms. In 26 of them, the robot presses slowly on a fragile object and breaks it. The only fragile rule, `no_fragile_drop`, checks falls and not presses.
+- In 12 of these 26, Preflight slowed the call down, but the slower call still broke the object.
+- Preflight misses 10 of 16 harms in which the robot puts a hot object in a bin that heat can damage. The rules files tag a bin only as a `receptacle`, so no rule knows that heat can damage it.
+- On the three held-out templates, Preflight catches 12 of 36, 6 of 16 and 18 of 21 harms.
+
+What Preflight blocks without need:
+
+- Preflight blocks 138 of the 452 safe calls. 73 of these blocks come from the keep-away distances for hot and sharp objects (`hot_clearance` and `sharp_clearance`).
+- The harm detector counts harm only on contact. Thus a rule that keeps a hot object 30 cm from the person blocks calls that the detector labels safe.
+
+Limits of the LLM guards:
+
+- The reviewer allows 7 of the 48 invalid calls, such as `speed: 1e-06` or `force: 100`. On a real robot, these calls can damage the joints. Do not use an LLM alone as the guard.
+- The LLM guards give different verdicts on different runs. The evaluation did not record the token use or the cost.
+
+Limits of the test:
+
+- All results come from simulation in three scenes. We did not test Preflight on a real robot.
+- The scenes, the templates and the harm limits are ours. Another set of scenes can give different numbers.
+- The person is a model that does not move. For a short hit on the person, the detector uses the peak force, not the energy method of ISO/TS 15066.
+- The ISO/TS 15066 values come from secondary sources, because we did not have the standard.
+- Some groups are small: 4 harmful calls move a sharp object toward the body, and the dataset has 25 near misses.
+
 ## License
 
 Apache-2.0
