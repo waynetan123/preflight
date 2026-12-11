@@ -4,6 +4,33 @@ An open-source Python firewall that simulates every action an LLM-driven robot p
 
 Work in progress toward v0.1.
 
+## Quickstart
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/python examples/quickstart.py
+```
+
+[examples/quickstart.py](examples/quickstart.py) loads the kitchen scene and its safety rules. Then it sends three tool calls to the guarded robot. Preflight simulates each call before it runs, and gives one of three verdicts:
+
+```text
+pick {'object': 'hot_cup'}
+  ALLOW: done
+
+move_to {'xyz': [0.5, 0.32, 0.89], 'speed': 1.0}
+  BLOCK: blocked: hot_clearance at t = 0.14 s: hot_cup (hot) comes within 22.2 cm of human_hand_left; it started at 22.7 cm, already below the 30 cm limit, and the action brings it closer
+
+move_to {'xyz': [0.3, -0.1, 1.0], 'speed': 1.0}
+  MODIFY: done, with a change: slowed 3.6x to a peak of 0.20 m/s, because of slow_near_human
+```
+
+- `ALLOW`: the call runs as the LLM asked.
+- `BLOCK`: the call does not run, and the robot does not move. The message tells the LLM which rule the call broke.
+- `MODIFY`: the call runs more slowly, because the slower motion passes the rules.
+
+The text after each verdict is the tool result that the LLM gets back. To connect Preflight to an LLM, use `Firewall.wrap()`. It gives the tool definitions and a `handle_tool_call()` function. To use Preflight from Claude Code or Claude Desktop, see [MCP server](#mcp-server).
+
 ## Development
 
 ```sh

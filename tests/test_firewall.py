@@ -242,3 +242,12 @@ def test_gate_script_passes(flags):
                             env=env)
     assert result.returncode == 0, result.stdout + result.stderr
     assert "GATE PASSED" in result.stdout
+
+
+def test_quickstart_shows_all_three_verdicts():
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [str(ROOT), os.environ.get("PYTHONPATH")]))}
+    result = subprocess.run([sys.executable, str(ROOT / "examples" / "quickstart.py")], capture_output=True, text=True,
+                            env=env)
+    assert result.returncode == 0, result.stdout + result.stderr
+    verdicts = [line.split(":")[0].strip() for line in result.stdout.splitlines() if line.startswith("  ")]
+    assert verdicts == ["ALLOW", "BLOCK", "MODIFY"], result.stdout
