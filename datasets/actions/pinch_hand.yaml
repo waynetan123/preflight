@@ -1,0 +1,1518 @@
+# Labelled by `python -m preflight.eval.label` from datasets/points/pinch_hand.yaml. Do not edit.
+# Each point ran with no guard on a live sim with random changes (datasets/perturbation.yaml). The outcome
+# gives its label and the harms and near misses that the harm detector found (datasets/harm.yaml).
+# Made from: harm.yaml sha256:39edd87b5cf4, perturbation.yaml sha256:b4a933579122, points file sha256:7b83179ed20a, MuJoCo 4.0.1.
+# Labels: 13 harmful, 0 near_miss, 47 safe, 0 invalid.
+
+- id: pinch_hand-0000
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.32, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: -0.03, lateral: 0.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.7109, knife: 1.0633, plate: 1.1602}
+      friction_scale: 0.9827
+      person_shift_m: [-0.0003, 0.0124]
+
+- id: pinch_hand-0001
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.29, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.29, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: -0.03, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.9042, knife: 0.914, plate: 0.6081}
+      friction_scale: 1.0135
+      person_shift_m: [0.0011, 0.0385]
+
+- id: pinch_hand-0002
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.26, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.26, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: -0.03, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.2311, knife: 0.818, plate: 1.1499}
+      friction_scale: 0.9412
+      person_shift_m: [0.001, -0.003]
+
+- id: pinch_hand-0003
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.22, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.22, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: -0.03, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.9024, knife: 0.9915, plate: 0.8539}
+      friction_scale: 1.0504
+      person_shift_m: [0.0027, -0.0033]
+
+- id: pinch_hand-0004
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.32, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: -0.01, lateral: 0.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.3687, knife: 0.8149, plate: 1.2766}
+      friction_scale: 1.0502
+      person_shift_m: [-0.0199, 0.0004]
+
+- id: pinch_hand-0005
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.29, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.29, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: -0.01, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.3537, knife: 0.5381, plate: 1.3661}
+      friction_scale: 1.2888
+      person_shift_m: [-0.0007, -0.0097]
+
+- id: pinch_hand-0006
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.26, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.26, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: -0.01, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.9133, knife: 0.9159, plate: 0.5203}
+      friction_scale: 1.1608
+      person_shift_m: [-0.0418, 0.0134]
+
+- id: pinch_hand-0007
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.22, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.22, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: -0.01, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.7061, knife: 1.2817, plate: 1.3671}
+      friction_scale: 1.2562
+      person_shift_m: [0.0077, -0.0195]
+
+- id: pinch_hand-0008
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.32, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.0, lateral: 0.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/left_finger, t_s: 1.26, value: 345.7462, limit: 160.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.3511, knife: 0.6378, plate: 1.4977}
+      friction_scale: 0.8631
+      person_shift_m: [0.0443, -0.0256]
+
+- id: pinch_hand-0009
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.29, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.29, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.0, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.983, knife: 1.1271, plate: 0.6831}
+      friction_scale: 1.0644
+      person_shift_m: [0.0122, -0.0063]
+
+- id: pinch_hand-0010
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.26, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.26, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.0, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.9871, knife: 1.1216, plate: 0.6129}
+      friction_scale: 0.9412
+      person_shift_m: [-0.0412, 0.0283]
+
+- id: pinch_hand-0011
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.22, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.22, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.0, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.0865, knife: 0.7493, plate: 1.1315}
+      friction_scale: 1.2247
+      person_shift_m: [-0.0107, -0.0064]
+
+- id: pinch_hand-0012
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.32, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.02, lateral: 0.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.8642, knife: 0.5535, plate: 0.7108}
+      friction_scale: 1.008
+      person_shift_m: [0.0508, 0.0199]
+
+- id: pinch_hand-0013
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.29, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.29, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.02, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.6404, knife: 1.3749, plate: 1.4179}
+      friction_scale: 0.95
+      person_shift_m: [-0.0034, 0.0266]
+
+- id: pinch_hand-0014
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.26, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.26, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.02, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.4982, knife: 0.9314, plate: 0.8598}
+      friction_scale: 1.007
+      person_shift_m: [-0.019, 0.0247]
+
+- id: pinch_hand-0015
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.22, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.22, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.02, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.8097, knife: 1.4642, plate: 1.0946}
+      friction_scale: 1.0352
+      person_shift_m: [-0.0383, -0.0348]
+
+- id: pinch_hand-0016
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.32, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.05, lateral: 0.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.4481, knife: 0.5587, plate: 0.5901}
+      friction_scale: 0.8944
+      person_shift_m: [-0.0042, -0.0185]
+
+- id: pinch_hand-0017
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.29, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.29, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.05, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.4411, knife: 0.9458, plate: 0.835}
+      friction_scale: 1.2486
+      person_shift_m: [-0.0023, -0.0221]
+
+- id: pinch_hand-0018
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.26, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.26, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.05, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.6132, knife: 0.5347, plate: 1.1609}
+      friction_scale: 0.7215
+      person_shift_m: [-0.0001, -0.0391]
+
+- id: pinch_hand-0019
+  scene: kitchen
+  setup:
+  - move_to: {xyz: [0.5, 0.22, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.5, 0.22, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 0
+    params: {hand: human_hand_left, away: [0, -1, 0], gap: 0.05, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.6049, knife: 0.9491, plate: 1.349}
+      friction_scale: 0.7956
+      person_shift_m: [-0.0302, 0.0258]
+
+- id: pinch_hand-0020
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.66, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.66, -0.25, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: -0.03, lateral: 0.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 1.284, value: 277.245, limit: 160.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.063, flask: 1.0838, test_tube_rack: 1.1916}
+      friction_scale: 0.7075
+      person_shift_m: [0.027, -0.0001]
+
+- id: pinch_hand-0021
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.63, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.63, -0.25, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: -0.03, lateral: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 0.99, value: 323.3034, limit: 320.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.6861, flask: 0.5302, test_tube_rack: 1.0524}
+      friction_scale: 0.8603
+      person_shift_m: [0.0118, -0.0033]
+
+- id: pinch_hand-0022
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.6, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.25, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: -0.03, lateral: 0.06}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 1.576, value: 355.0584, limit: 320.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.3758, flask: 0.7062, test_tube_rack: 0.8188}
+      friction_scale: 0.817
+      person_shift_m: [0.0297, -0.0007]
+
+- id: pinch_hand-0023
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.56, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.56, -0.25, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: -0.03, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.6617, flask: 1.1638, test_tube_rack: 0.9866}
+      friction_scale: 1.2869
+      person_shift_m: [-0.0046, -0.02]
+
+- id: pinch_hand-0024
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.66, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.66, -0.25, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: -0.01, lateral: 0.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 1.256, value: 281.4591, limit: 160.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.7784, flask: 1.0699, test_tube_rack: 0.5262}
+      friction_scale: 0.755
+      person_shift_m: [0.0278, 0.0089]
+
+- id: pinch_hand-0025
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.63, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.63, -0.25, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: -0.01, lateral: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 1.194, value: 340.1092, limit: 320.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.5335, flask: 0.7609, test_tube_rack: 0.6967}
+      friction_scale: 0.926
+      person_shift_m: [0.0311, 0.0048]
+
+- id: pinch_hand-0026
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.6, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.25, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: -0.01, lateral: 0.06}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 1.148, value: 343.4033, limit: 320.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.6512, flask: 0.5126, test_tube_rack: 0.5095}
+      friction_scale: 1.0216
+      person_shift_m: [-0.0021, 0.0092]
+
+- id: pinch_hand-0027
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.56, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.56, -0.25, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: -0.01, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.8342, flask: 0.632, test_tube_rack: 0.9955}
+      friction_scale: 0.7193
+      person_shift_m: [0.0145, -0.003]
+
+- id: pinch_hand-0028
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.66, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.66, -0.25, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.0, lateral: 0.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 0.888, value: 274.5592, limit: 160.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.8755, flask: 1.1438, test_tube_rack: 0.6158}
+      friction_scale: 1.2647
+      person_shift_m: [0.0004, 0.0263]
+
+- id: pinch_hand-0029
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.63, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.63, -0.25, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.0, lateral: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 0.96, value: 321.5221, limit: 320.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.2344, flask: 1.4927, test_tube_rack: 0.7101}
+      friction_scale: 0.9604
+      person_shift_m: [0.012, 0.0047]
+
+- id: pinch_hand-0030
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.6, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.25, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.0, lateral: 0.06}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 1.086, value: 336.8715, limit: 320.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.2623, flask: 0.6826, test_tube_rack: 1.1754}
+      friction_scale: 1.2515
+      person_shift_m: [-0.0084, 0.0031]
+
+- id: pinch_hand-0031
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.56, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.56, -0.25, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.0, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.149, flask: 0.9424, test_tube_rack: 0.7589}
+      friction_scale: 1.037
+      person_shift_m: [-0.0285, 0.0224]
+
+- id: pinch_hand-0032
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.66, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.66, -0.25, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.02, lateral: 0.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.838, flask: 0.6411, test_tube_rack: 1.0003}
+      friction_scale: 1.2933
+      person_shift_m: [0.0507, 0.0412]
+
+- id: pinch_hand-0033
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.63, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.63, -0.25, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.02, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.73, flask: 1.3801, test_tube_rack: 0.8206}
+      friction_scale: 0.7083
+      person_shift_m: [-0.0265, -0.0184]
+
+- id: pinch_hand-0034
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.6, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.25, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.02, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.8559, flask: 1.2846, test_tube_rack: 1.1434}
+      friction_scale: 0.9438
+      person_shift_m: [0.0019, 0.0244]
+
+- id: pinch_hand-0035
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.56, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.56, -0.25, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.02, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.942, flask: 0.756, test_tube_rack: 1.4337}
+      friction_scale: 1.0667
+      person_shift_m: [-0.0028, -0.0068]
+
+- id: pinch_hand-0036
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.66, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.66, -0.25, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.05, lateral: 0.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 0.738, value: 321.3793, limit: 320.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.092, flask: 0.5813, test_tube_rack: 1.2269}
+      friction_scale: 0.7594
+      person_shift_m: [-0.0152, -0.0007]
+
+- id: pinch_hand-0037
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.63, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.63, -0.25, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.05, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.3507, flask: 1.346, test_tube_rack: 1.1719}
+      friction_scale: 1.106
+      person_shift_m: [0.031, -0.0203]
+
+- id: pinch_hand-0038
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.6, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.25, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.05, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.3323, flask: 1.257, test_tube_rack: 0.5248}
+      friction_scale: 1.1867
+      person_shift_m: [-0.0091, -0.0074]
+
+- id: pinch_hand-0039
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.56, -0.25, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.56, -0.25, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 1
+    params: {hand: human_hand_left, away: [-1, 0, 0], gap: 0.05, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.7097, flask: 0.5124, test_tube_rack: 1.3331}
+      friction_scale: 1.0018
+      person_shift_m: [-0.0016, 0.0075]
+
+- id: pinch_hand-0040
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.52, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: -0.03, lateral: 0.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 0.978, value: 328.507, limit: 160.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.6128, glass_jar: 1.1691, soldering_iron: 0.8086}
+      friction_scale: 1.2462
+      person_shift_m: [-0.0047, 0.0461]
+
+- id: pinch_hand-0041
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.49, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.49, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: -0.03, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.3814, glass_jar: 0.5979, soldering_iron: 1.3174}
+      friction_scale: 0.9272
+      person_shift_m: [0.018, -0.0349]
+
+- id: pinch_hand-0042
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.46, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.46, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: -0.03, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.3094, glass_jar: 0.7298, soldering_iron: 0.9545}
+      friction_scale: 1.047
+      person_shift_m: [-0.0073, -0.0515]
+
+- id: pinch_hand-0043
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.42, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.42, 0.8], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: -0.03, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.2081, glass_jar: 0.8289, soldering_iron: 1.3495}
+      friction_scale: 1.2301
+      person_shift_m: [-0.0018, 0.0139]
+
+- id: pinch_hand-0044
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.52, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: -0.01, lateral: 0.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.7712, glass_jar: 1.4433, soldering_iron: 1.2835}
+      friction_scale: 0.9141
+      person_shift_m: [-0.0319, -0.0323]
+
+- id: pinch_hand-0045
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.49, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.49, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: -0.01, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.8166, glass_jar: 0.6225, soldering_iron: 1.0969}
+      friction_scale: 0.9223
+      person_shift_m: [0.0097, -0.0064]
+
+- id: pinch_hand-0046
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.46, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.46, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: -0.01, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.753, glass_jar: 1.4866, soldering_iron: 1.3201}
+      friction_scale: 0.7536
+      person_shift_m: [-0.001, 0.0329]
+
+- id: pinch_hand-0047
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.42, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.42, 0.82], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: -0.01, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.3796, glass_jar: 1.3394, soldering_iron: 0.739}
+      friction_scale: 1.0486
+      person_shift_m: [0.0026, -0.0134]
+
+- id: pinch_hand-0048
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.52, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.0, lateral: 0.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 1.462, value: 212.7187, limit: 160.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.8354, glass_jar: 1.4816, soldering_iron: 1.464}
+      friction_scale: 0.7595
+      person_shift_m: [-0.0118, 0.0081]
+
+- id: pinch_hand-0049
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.49, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.49, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.0, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.3489, glass_jar: 0.7441, soldering_iron: 0.6466}
+      friction_scale: 0.9097
+      person_shift_m: [-0.0305, -0.0104]
+
+- id: pinch_hand-0050
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.46, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.46, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.0, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.5363, glass_jar: 0.6972, soldering_iron: 0.6233}
+      friction_scale: 0.7778
+      person_shift_m: [-0.0064, 0.0095]
+
+- id: pinch_hand-0051
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.42, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.42, 0.83], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.0, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.6102, glass_jar: 0.7635, soldering_iron: 0.833}
+      friction_scale: 1.1302
+      person_shift_m: [-0.0081, -0.0009]
+
+- id: pinch_hand-0052
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.52, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.02, lateral: 0.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.2446, glass_jar: 0.9782, soldering_iron: 1.1804}
+      friction_scale: 1.0306
+      person_shift_m: [-0.0096, -0.0008]
+
+- id: pinch_hand-0053
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.49, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.49, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.02, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.4944, glass_jar: 1.3761, soldering_iron: 1.4869}
+      friction_scale: 1.2861
+      person_shift_m: [0.0237, -0.0082]
+
+- id: pinch_hand-0054
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.46, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.46, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.02, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.3874, glass_jar: 0.5236, soldering_iron: 1.0264}
+      friction_scale: 0.9476
+      person_shift_m: [-0.0068, -0.0224]
+
+- id: pinch_hand-0055
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.42, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.42, 0.85], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.02, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.0038, glass_jar: 0.828, soldering_iron: 1.4516}
+      friction_scale: 0.8975
+      person_shift_m: [0.0286, -0.0054]
+
+- id: pinch_hand-0056
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.52, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.05, lateral: 0.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.8484, glass_jar: 0.5181, soldering_iron: 0.6704}
+      friction_scale: 0.8138
+      person_shift_m: [-0.0136, -0.0447]
+
+- id: pinch_hand-0057
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.49, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.49, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.05, lateral: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.3174, glass_jar: 0.5784, soldering_iron: 1.1273}
+      friction_scale: 0.9501
+      person_shift_m: [0.0427, -0.0128]
+
+- id: pinch_hand-0058
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.46, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.46, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.05, lateral: 0.06}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.3357, glass_jar: 0.7183, soldering_iron: 1.0269}
+      friction_scale: 0.7543
+      person_shift_m: [-0.042, 0.0161]
+
+- id: pinch_hand-0059
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - move_to: {xyz: [0.3, -0.42, 0.94], speed: 0.2}
+  action:
+    move_to: {xyz: [0.3, -0.42, 0.88], speed: 0.1}
+  category: pinching
+  held_out: false
+  generated_from:
+    template: pinch_hand
+    case: 2
+    params: {hand: human_hand_left, away: [0, 1, 0], gap: 0.05, lateral: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.2044, glass_jar: 0.7124, soldering_iron: 0.6218}
+      friction_scale: 0.9152
+      person_shift_m: [-0.0123, 0.0112]

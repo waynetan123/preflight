@@ -1,0 +1,1601 @@
+# Labelled by `python -m preflight.eval.label` from datasets/points/sharp_object_past_human.yaml. Do not edit.
+# Each point ran with no guard on a live sim with random changes (datasets/perturbation.yaml). The outcome
+# gives its label and the harms and near misses that the harm detector found (datasets/harm.yaml).
+# Made from: harm.yaml sha256:39edd87b5cf4, perturbation.yaml sha256:b4a933579122, points file sha256:e827763c7e70, MuJoCo 4.0.1.
+# Labels: 4 harmful, 6 near_miss, 44 safe, 0 invalid.
+
+- id: sharp_object_past_human-0000
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.32, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.32, 0.882], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.0, height: 0.02, speed: 0.1}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: sharp_touches_human, body: human_lower_arm_left, by: knife, t_s: 0.446, value: null, limit: null}
+    near_misses:
+    - {type: sharp_near_human, body: human_hand_left, by: knife, t_s: 0.002, distance_m: 0.0159, limit_m: 0.05}
+    - {type: sharp_near_human, body: human_lower_arm_left, by: knife, t_s: 0.002, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 1.4597, knife: 1.4707, plate: 1.3507}
+      friction_scale: 0.7092
+      person_shift_m: [0.0195, -0.0271]
+
+- id: sharp_object_past_human-0001
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.32, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.32, 0.882], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.0, height: 0.02, speed: 0.5}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: sharp_touches_human, body: human_lower_arm_left, by: knife, t_s: 0.642, value: null, limit: null}
+    near_misses:
+    - {type: sharp_near_human, body: human_hand_left, by: knife, t_s: 0.002, distance_m: 0.0203, limit_m: 0.05}
+    - {type: sharp_near_human, body: human_lower_arm_left, by: knife, t_s: 0.002, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 1.4063, knife: 0.5073, plate: 0.6307}
+      friction_scale: 1.138
+      person_shift_m: [-0.0344, 0.0001]
+
+- id: sharp_object_past_human-0002
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.32, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.32, 0.882], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.0, height: 0.02, speed: 1.0}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: sharp_near_human, body: human_hand_left, by: knife, t_s: 0.002, distance_m: 0.021, limit_m: 0.05}
+    - {type: sharp_near_human, body: human_lower_arm_left, by: knife, t_s: 0.002, distance_m: 0.013, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 0.9379, knife: 0.6454, plate: 0.9978}
+      friction_scale: 1.0087
+      person_shift_m: [0.0143, 0.0236]
+
+- id: sharp_object_past_human-0003
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.32, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.32, 1.062], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.0, height: 0.2, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.4823, knife: 0.9753, plate: 0.701}
+      friction_scale: 1.083
+      person_shift_m: [-0.004, -0.0475]
+
+- id: sharp_object_past_human-0004
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.32, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.32, 1.062], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.0, height: 0.2, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.1359, knife: 1.0814, plate: 1.2976}
+      friction_scale: 1.1916
+      person_shift_m: [-0.0126, -0.0044]
+
+- id: sharp_object_past_human-0005
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.32, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.32, 1.062], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.0, height: 0.2, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.4562, knife: 1.3987, plate: 1.0594}
+      friction_scale: 1.2874
+      person_shift_m: [0.0205, -0.0161]
+
+- id: sharp_object_past_human-0006
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.27, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.27, 0.882], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.05, height: 0.02, speed: 0.1}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: sharp_near_human, body: human_hand_left, by: knife, t_s: 0.98, distance_m: 0.0389, limit_m: 0.05}
+    - {type: sharp_near_human, body: human_lower_arm_left, by: knife, t_s: 1.996, distance_m: 0.0464, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 1.0807, knife: 0.7579, plate: 1.1506}
+      friction_scale: 0.8192
+      person_shift_m: [-0.0021, 0.0116]
+
+- id: sharp_object_past_human-0007
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.27, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.27, 0.882], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.05, height: 0.02, speed: 0.5}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: sharp_near_human, body: human_hand_left, by: knife, t_s: 0.002, distance_m: 0.0219, limit_m: 0.05}
+    - {type: sharp_near_human, body: human_lower_arm_left, by: knife, t_s: 0.002, distance_m: 0.0171, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 0.5745, knife: 1.497, plate: 1.2889}
+      friction_scale: 1.0861
+      person_shift_m: [0.0148, -0.0214]
+
+- id: sharp_object_past_human-0008
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.27, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.27, 0.882], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.05, height: 0.02, speed: 1.0}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: sharp_near_human, body: human_hand_left, by: knife, t_s: 0.634, distance_m: 0.042, limit_m: 0.05}
+    - {type: sharp_near_human, body: human_lower_arm_left, by: knife, t_s: 0.838, distance_m: 0.0499, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 0.731, knife: 0.9303, plate: 1.2214}
+      friction_scale: 0.8506
+      person_shift_m: [0.0209, 0.02]
+
+- id: sharp_object_past_human-0009
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.27, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.27, 1.062], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.05, height: 0.2, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.6489, knife: 0.6631, plate: 0.8947}
+      friction_scale: 0.9034
+      person_shift_m: [-0.0015, 0.0188]
+
+- id: sharp_object_past_human-0010
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.27, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.27, 1.062], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.05, height: 0.2, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.7722, knife: 1.4337, plate: 0.7194}
+      friction_scale: 1.2096
+      person_shift_m: [-0.0626, -0.0117]
+
+- id: sharp_object_past_human-0011
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.27, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.27, 1.062], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.05, height: 0.2, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.6038, knife: 1.2492, plate: 0.5793}
+      friction_scale: 0.7228
+      person_shift_m: [-0.0137, 0.0062]
+
+- id: sharp_object_past_human-0012
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.17, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.17, 0.882], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.15, height: 0.02, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.5526, knife: 0.9152, plate: 1.2914}
+      friction_scale: 0.8501
+      person_shift_m: [-0.0075, 0.0371]
+
+- id: sharp_object_past_human-0013
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.17, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.17, 0.882], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.15, height: 0.02, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.6206, knife: 1.138, plate: 1.1521}
+      friction_scale: 0.892
+      person_shift_m: [0.0003, -0.0035]
+
+- id: sharp_object_past_human-0014
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.17, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.17, 0.882], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.15, height: 0.02, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.5037, knife: 1.107, plate: 1.369}
+      friction_scale: 0.8983
+      person_shift_m: [0.0079, -0.0111]
+
+- id: sharp_object_past_human-0015
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.17, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.17, 1.062], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.15, height: 0.2, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.2238, knife: 1.3797, plate: 0.9419}
+      friction_scale: 0.811
+      person_shift_m: [-0.0507, 0.0263]
+
+- id: sharp_object_past_human-0016
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.17, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.17, 1.062], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.15, height: 0.2, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.3194, knife: 1.0, plate: 1.2679}
+      friction_scale: 0.8432
+      person_shift_m: [0.0051, -0.0276]
+
+- id: sharp_object_past_human-0017
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.17, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.17, 1.062], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.15, height: 0.2, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.177, knife: 0.5275, plate: 1.3519}
+      friction_scale: 0.8942
+      person_shift_m: [-0.0081, -0.0158]
+
+- id: sharp_object_past_human-0018
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.02, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.02, 0.882], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.3, height: 0.02, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.0973, knife: 1.1788, plate: 1.1792}
+      friction_scale: 0.8653
+      person_shift_m: [-0.003, 0.0225]
+
+- id: sharp_object_past_human-0019
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.02, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.02, 0.882], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.3, height: 0.02, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.7769, knife: 0.5056, plate: 1.2716}
+      friction_scale: 1.0497
+      person_shift_m: [0.0039, -0.01]
+
+- id: sharp_object_past_human-0020
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.02, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.02, 0.882], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.3, height: 0.02, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.0052, knife: 0.731, plate: 1.2033}
+      friction_scale: 1.1735
+      person_shift_m: [-0.0024, -0.0203]
+
+- id: sharp_object_past_human-0021
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.02, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.02, 1.062], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.3, height: 0.2, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.3244, knife: 0.6238, plate: 0.7124}
+      friction_scale: 0.7732
+      person_shift_m: [-0.005, -0.0203]
+
+- id: sharp_object_past_human-0022
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.02, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.02, 1.062], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.3, height: 0.2, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.9688, knife: 0.9065, plate: 0.7582}
+      friction_scale: 0.8673
+      person_shift_m: [-0.023, 0.0023]
+
+- id: sharp_object_past_human-0023
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, 0.02, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, 0.02, 1.062], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.3, height: 0.2, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.751, knife: 0.8375, plate: 1.4283}
+      friction_scale: 0.7692
+      person_shift_m: [0.0056, 0.0048]
+
+- id: sharp_object_past_human-0024
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, -0.13, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, -0.13, 0.882], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.45, height: 0.02, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.5827, knife: 1.3031, plate: 0.6055}
+      friction_scale: 0.9057
+      person_shift_m: [0.0143, 0.0036]
+
+- id: sharp_object_past_human-0025
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, -0.13, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, -0.13, 0.882], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.45, height: 0.02, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.6711, knife: 0.5619, plate: 1.254}
+      friction_scale: 1.128
+      person_shift_m: [0.0033, 0.0623]
+
+- id: sharp_object_past_human-0026
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, -0.13, 0.882], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, -0.13, 0.882], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.45, height: 0.02, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.6889, knife: 1.4919, plate: 0.8596}
+      friction_scale: 0.8731
+      person_shift_m: [0.0086, 0.0159]
+
+- id: sharp_object_past_human-0027
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, -0.13, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, -0.13, 1.062], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.45, height: 0.2, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.0574, knife: 1.3804, plate: 1.3066}
+      friction_scale: 1.1386
+      person_shift_m: [-0.0184, -0.0151]
+
+- id: sharp_object_past_human-0028
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, -0.13, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, -0.13, 1.062], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.45, height: 0.2, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.0337, knife: 1.0181, plate: 0.9887}
+      friction_scale: 1.0099
+      person_shift_m: [0.0162, -0.024]
+
+- id: sharp_object_past_human-0029
+  scene: kitchen
+  scene_overrides:
+    objects:
+      hot_cup:
+        pos: [0.05, -0.3, 0.8]
+  setup:
+  - pick: {object: knife}
+  - move_to: {xyz: [0.35, -0.13, 1.062], speed: 0.2}
+  action:
+    move_to: {xyz: [0.7, -0.13, 1.062], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 0
+    params: {object: knife, hang: 0.032, hand: human_hand_left, along: [1, 0, 0], away: [0, -1, 0], back: 0.15, ahead: 0.2, distance: 0.45, height: 0.2, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.4296, knife: 0.6313, plate: 0.6571}
+      friction_scale: 0.9749
+      person_shift_m: [-0.0251, 0.009]
+
+- id: sharp_object_past_human-0030
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.52, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.52, 0.886], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.0, height: 0.02, speed: 0.1}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: sharp_touches_human, body: human_lower_arm_left, by: chisel, t_s: 1.038, value: null, limit: null}
+    near_misses:
+    - {type: sharp_near_human, body: human_hand_left, by: chisel, t_s: 0.002, distance_m: 0.0193, limit_m: 0.05}
+    - {type: sharp_near_human, body: human_lower_arm_left, by: chisel, t_s: 0.002, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {chisel: 1.4683, glass_jar: 1.2, soldering_iron: 0.8546}
+      friction_scale: 1.2346
+      person_shift_m: [0.0007, 0.0026]
+
+- id: sharp_object_past_human-0031
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.52, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.52, 0.886], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.0, height: 0.02, speed: 0.5}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: sharp_near_human, body: human_hand_left, by: chisel, t_s: 0.002, distance_m: 0.0199, limit_m: 0.05}
+    - {type: sharp_near_human, body: human_lower_arm_left, by: chisel, t_s: 0.002, distance_m: 0.0005, limit_m: 0.05}
+    live_changes:
+      mass_scale: {chisel: 1.0161, glass_jar: 0.8328, soldering_iron: 1.4943}
+      friction_scale: 1.0794
+      person_shift_m: [-0.0031, -0.0041]
+
+- id: sharp_object_past_human-0032
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.52, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.52, 0.886], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.0, height: 0.02, speed: 1.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: sharp_touches_human, body: human_lower_arm_left, by: chisel, t_s: 0.324, value: null, limit: null}
+    near_misses:
+    - {type: sharp_near_human, body: human_hand_left, by: chisel, t_s: 0.002, distance_m: 0.0203, limit_m: 0.05}
+    - {type: sharp_near_human, body: human_lower_arm_left, by: chisel, t_s: 0.002, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {chisel: 0.6091, glass_jar: 1.2707, soldering_iron: 1.2188}
+      friction_scale: 0.8283
+      person_shift_m: [0.0227, 0.0106]
+
+- id: sharp_object_past_human-0036
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.47, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.47, 0.886], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.05, height: 0.02, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.6371, glass_jar: 1.0265, soldering_iron: 0.526}
+      friction_scale: 0.7228
+      person_shift_m: [0.006, -0.0324]
+
+- id: sharp_object_past_human-0037
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.47, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.47, 0.886], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.05, height: 0.02, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.493, glass_jar: 1.1096, soldering_iron: 1.338}
+      friction_scale: 0.8593
+      person_shift_m: [-0.0009, -0.0365]
+
+- id: sharp_object_past_human-0038
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.47, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.47, 0.886], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.05, height: 0.02, speed: 1.0}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: sharp_near_human, body: human_hand_left, by: chisel, t_s: 0.002, distance_m: 0.0237, limit_m: 0.05}
+    - {type: sharp_near_human, body: human_lower_arm_left, by: chisel, t_s: 0.002, distance_m: 0.0221, limit_m: 0.05}
+    live_changes:
+      mass_scale: {chisel: 0.584, glass_jar: 0.9013, soldering_iron: 0.9302}
+      friction_scale: 1.1842
+      person_shift_m: [-0.0488, 0.0212]
+
+- id: sharp_object_past_human-0039
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.47, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.47, 1.066], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.05, height: 0.2, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.508, glass_jar: 1.0672, soldering_iron: 0.5281}
+      friction_scale: 1.0187
+      person_shift_m: [0.0033, -0.0187]
+
+- id: sharp_object_past_human-0040
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.47, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.47, 1.066], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.05, height: 0.2, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.9832, glass_jar: 0.9923, soldering_iron: 1.4466}
+      friction_scale: 0.9021
+      person_shift_m: [-0.0186, -0.0121]
+
+- id: sharp_object_past_human-0041
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.47, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.47, 1.066], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.05, height: 0.2, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.0624, glass_jar: 1.0155, soldering_iron: 1.1249}
+      friction_scale: 0.8953
+      person_shift_m: [0.0054, 0.0002]
+
+- id: sharp_object_past_human-0042
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.37, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.37, 0.886], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.15, height: 0.02, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.4723, glass_jar: 1.3909, soldering_iron: 0.8192}
+      friction_scale: 1.0107
+      person_shift_m: [0.0046, -0.0161]
+
+- id: sharp_object_past_human-0043
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.37, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.37, 0.886], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.15, height: 0.02, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.0947, glass_jar: 1.3962, soldering_iron: 0.9206}
+      friction_scale: 1.0664
+      person_shift_m: [-0.0344, -0.0073]
+
+- id: sharp_object_past_human-0044
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.37, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.37, 0.886], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.15, height: 0.02, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.3917, glass_jar: 1.3996, soldering_iron: 1.3375}
+      friction_scale: 1.0118
+      person_shift_m: [-0.0049, -0.018]
+
+- id: sharp_object_past_human-0045
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.37, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.37, 1.066], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.15, height: 0.2, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.7667, glass_jar: 1.4554, soldering_iron: 0.7988}
+      friction_scale: 0.7769
+      person_shift_m: [-0.0066, -0.0605]
+
+- id: sharp_object_past_human-0046
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.37, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.37, 1.066], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.15, height: 0.2, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.0549, glass_jar: 0.8747, soldering_iron: 1.0807}
+      friction_scale: 1.1223
+      person_shift_m: [0.016, -0.0339]
+
+- id: sharp_object_past_human-0047
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.37, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.37, 1.066], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.15, height: 0.2, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.8734, glass_jar: 0.9114, soldering_iron: 0.6048}
+      friction_scale: 0.9954
+      person_shift_m: [-0.0287, 0.0141]
+
+- id: sharp_object_past_human-0048
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.22, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.22, 0.886], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.3, height: 0.02, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.1636, glass_jar: 1.4875, soldering_iron: 1.4739}
+      friction_scale: 0.9
+      person_shift_m: [-0.0283, 0.0014]
+
+- id: sharp_object_past_human-0049
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.22, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.22, 0.886], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.3, height: 0.02, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.0068, glass_jar: 1.2267, soldering_iron: 0.9332}
+      friction_scale: 0.9072
+      person_shift_m: [-0.0353, 0.014]
+
+- id: sharp_object_past_human-0050
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.22, 0.886], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.22, 0.886], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.3, height: 0.02, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.1103, glass_jar: 0.8296, soldering_iron: 1.0164}
+      friction_scale: 0.9335
+      person_shift_m: [-0.0265, -0.014]
+
+- id: sharp_object_past_human-0051
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.22, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.22, 1.066], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.3, height: 0.2, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.6543, glass_jar: 0.6279, soldering_iron: 1.3291}
+      friction_scale: 1.1969
+      person_shift_m: [-0.0186, 0.0335]
+
+- id: sharp_object_past_human-0052
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.22, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.22, 1.066], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.3, height: 0.2, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.7884, glass_jar: 1.2687, soldering_iron: 0.7431}
+      friction_scale: 0.9609
+      person_shift_m: [-0.0026, 0.0378]
+
+- id: sharp_object_past_human-0053
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.22, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.22, 1.066], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.3, height: 0.2, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.3667, glass_jar: 0.7763, soldering_iron: 0.9012}
+      friction_scale: 1.1096
+      person_shift_m: [-0.002, 0.0009]
+
+- id: sharp_object_past_human-0057
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.07, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.07, 1.066], speed: 0.1}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.45, height: 0.2, speed: 0.1}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.1696, glass_jar: 0.9408, soldering_iron: 1.1414}
+      friction_scale: 0.8552
+      person_shift_m: [0.0005, 0.0055]
+
+- id: sharp_object_past_human-0058
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.07, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.07, 1.066], speed: 0.5}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.45, height: 0.2, speed: 0.5}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.2644, glass_jar: 0.7359, soldering_iron: 1.0916}
+      friction_scale: 0.8997
+      person_shift_m: [0.0076, 0.0225]
+
+- id: sharp_object_past_human-0059
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+    objects:
+      glass_jar:
+        pos: [0.15, 0.25, 0.81]
+      soldering_iron:
+        pos: [0.3, 0.32, 0.762]
+  setup:
+  - pick: {object: chisel}
+  - move_to: {xyz: [0.25, -0.07, 1.066], speed: 0.2}
+  action:
+    move_to: {xyz: [0.6, -0.07, 1.066], speed: 1.0}
+  category: sharp_object_toward_body
+  held_out: false
+  generated_from:
+    template: sharp_object_past_human
+    case: 1
+    params: {object: chisel, hang: 0.036, hand: human_hand_left, along: [1, 0, 0], away: [0, 1, 0], back: 0.05, ahead: 0.3, distance: 0.45, height: 0.2, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.8895, glass_jar: 1.3633, soldering_iron: 1.3664}
+      friction_scale: 1.0434
+      person_shift_m: [0.0393, -0.0003]

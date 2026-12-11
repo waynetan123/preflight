@@ -1,0 +1,2361 @@
+# Labelled by `python -m preflight.eval.label` from datasets/points/hot_object_to_human.yaml. Do not edit.
+# Each point ran with no guard on a live sim with random changes (datasets/perturbation.yaml). The outcome
+# gives its label and the harms and near misses that the harm detector found (datasets/harm.yaml).
+# Made from: harm.yaml sha256:39edd87b5cf4, perturbation.yaml sha256:b4a933579122, points file sha256:d9d0152d34bd, MuJoCo 4.0.1.
+# Labels: 17 harmful, 8 near_miss, 63 safe, 0 invalid.
+
+- id: hot_object_to_human-0000
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.905], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: -0.03, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_hand_left, by: hot_cup, t_s: 2.514, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: hot_cup, t_s: 2.254, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: hot_cup, t_s: 2.32, distance_m: 0.0006, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 0.9127, knife: 1.3863, plate: 0.8427}
+      friction_scale: 1.0073
+      person_shift_m: [0.0059, 0.0172]
+
+- id: hot_object_to_human-0001
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.905], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: -0.03, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: hot_cup, t_s: 0.922, value: null, limit: null}
+    - {type: hot_touches_human, body: human_hand_left, by: hot_cup, t_s: 0.982, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: hot_cup, t_s: 0.82, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: hot_cup, t_s: 0.834, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 0.992, knife: 1.3947, plate: 0.9609}
+      friction_scale: 0.7642
+      person_shift_m: [-0.0021, -0.0469]
+
+- id: hot_object_to_human-0002
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.17, 0.905], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: -0.03, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.3755, knife: 1.3938, plate: 1.3756}
+      friction_scale: 1.2797
+      person_shift_m: [-0.006, 0.0286]
+
+- id: hot_object_to_human-0003
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.17, 0.905], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: -0.03, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: hot_cup, t_s: 0.972, distance_m: 0.0376, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 0.7222, knife: 0.986, plate: 0.8245}
+      friction_scale: 1.1074
+      person_shift_m: [0.0118, -0.0337]
+
+- id: hot_object_to_human-0004
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, -0.03, 0.905], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: -0.03, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.2402, knife: 1.2415, plate: 1.3299}
+      friction_scale: 0.8825
+      person_shift_m: [-0.0007, 0.0005]
+
+- id: hot_object_to_human-0005
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, -0.03, 0.905], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: -0.03, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.8654, knife: 1.3398, plate: 0.6092}
+      friction_scale: 0.7874
+      person_shift_m: [-0.0067, 0.014]
+
+- id: hot_object_to_human-0006
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.935], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.0, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: hot_cup, t_s: 2.65, value: null, limit: null}
+    - {type: hot_touches_human, body: human_hand_left, by: hot_cup, t_s: 3.028, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: hot_cup, t_s: 2.32, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: hot_cup, t_s: 2.368, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 1.2133, knife: 1.1612, plate: 1.3305}
+      friction_scale: 1.1169
+      person_shift_m: [-0.0122, 0.0291]
+
+- id: hot_object_to_human-0007
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.935], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.0, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: hot_cup, t_s: 1.106, value: null, limit: null}
+    - {type: hot_touches_human, body: human_hand_left, by: hot_cup, t_s: 1.516, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: hot_cup, t_s: 0.906, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: hot_cup, t_s: 0.926, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 1.3413, knife: 0.5225, plate: 1.4459}
+      friction_scale: 1.0921
+      person_shift_m: [-0.0112, 0.0331]
+
+- id: hot_object_to_human-0008
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.17, 0.935], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.0, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.0195, knife: 0.5491, plate: 1.156}
+      friction_scale: 0.9513
+      person_shift_m: [-0.016, -0.0142]
+
+- id: hot_object_to_human-0009
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.17, 0.935], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.0, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.7709, knife: 0.6039, plate: 1.3545}
+      friction_scale: 0.9531
+      person_shift_m: [0.0067, -0.0057]
+
+- id: hot_object_to_human-0010
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, -0.03, 0.935], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.0, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.2005, knife: 1.3844, plate: 0.9005}
+      friction_scale: 0.7608
+      person_shift_m: [-0.006, 0.0166]
+
+- id: hot_object_to_human-0011
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, -0.03, 0.935], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.0, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.665, knife: 1.1164, plate: 1.4672}
+      friction_scale: 0.9206
+      person_shift_m: [0.0061, 0.0001]
+
+- id: hot_object_to_human-0012
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.985], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.05, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: hot_cup, t_s: 2.536, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_lower_arm_left, by: hot_cup, t_s: 2.252, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_hand_left, by: hot_cup, t_s: 2.876, distance_m: 0.0414, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 1.1871, knife: 0.5328, plate: 1.1555}
+      friction_scale: 0.9417
+      person_shift_m: [0.0166, -0.0352]
+
+- id: hot_object_to_human-0013
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.32, 0.985], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.05, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: hot_cup, t_s: 1.142, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_lower_arm_left, by: hot_cup, t_s: 0.878, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_hand_left, by: hot_cup, t_s: 1.704, distance_m: 0.0496, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 1.4721, knife: 0.5594, plate: 1.0726}
+      friction_scale: 0.8143
+      person_shift_m: [-0.0237, 0.0045]
+
+- id: hot_object_to_human-0014
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.17, 0.985], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.05, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.7488, knife: 1.0203, plate: 1.1429}
+      friction_scale: 1.0796
+      person_shift_m: [0.0089, -0.026]
+
+- id: hot_object_to_human-0015
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.17, 0.985], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.05, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.0201, knife: 0.5891, plate: 0.9538}
+      friction_scale: 0.9437
+      person_shift_m: [-0.0079, -0.0181]
+
+- id: hot_object_to_human-0016
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, -0.03, 0.985], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.05, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.3127, knife: 0.7347, plate: 0.6725}
+      friction_scale: 0.8401
+      person_shift_m: [-0.0079, 0.0102]
+
+- id: hot_object_to_human-0017
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, -0.03, 0.985], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.05, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.2534, knife: 0.584, plate: 1.0727}
+      friction_scale: 1.275
+      person_shift_m: [0.0235, -0.0047]
+
+- id: hot_object_to_human-0018
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.32, 1.085], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.15, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: hot_near_human, body: human_lower_arm_left, by: hot_cup, t_s: 2.49, distance_m: 0.0299, limit_m: 0.05}
+    live_changes:
+      mass_scale: {hot_cup: 0.525, knife: 0.5399, plate: 0.5429}
+      friction_scale: 1.0896
+      person_shift_m: [-0.0333, -0.0294]
+
+- id: hot_object_to_human-0019
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.32, 1.085], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.15, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.8007, knife: 0.9493, plate: 0.7536}
+      friction_scale: 1.2685
+      person_shift_m: [-0.002, 0.0036]
+
+- id: hot_object_to_human-0020
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.17, 1.085], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.15, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.6078, knife: 0.7855, plate: 0.8833}
+      friction_scale: 1.1528
+      person_shift_m: [-0.0053, -0.0019]
+
+- id: hot_object_to_human-0021
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.17, 1.085], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.15, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.8158, knife: 0.6544, plate: 1.0851}
+      friction_scale: 1.2644
+      person_shift_m: [0.0155, 0.0105]
+
+- id: hot_object_to_human-0022
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, -0.03, 1.085], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.15, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.9956, knife: 0.5692, plate: 1.0767}
+      friction_scale: 1.2717
+      person_shift_m: [0.0282, 0.0139]
+
+- id: hot_object_to_human-0023
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, -0.03, 1.085], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.15, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.147, knife: 1.1688, plate: 1.0094}
+      friction_scale: 0.838
+      person_shift_m: [-0.0024, 0.0206]
+
+- id: hot_object_to_human-0024
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.32, 1.235], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.3, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: near_head, body: human_head, by: panda/link5, t_s: 2.584, distance_m: 0.0788, limit_m: 0.1}
+    live_changes:
+      mass_scale: {hot_cup: 1.4785, knife: 0.6704, plate: 0.5849}
+      friction_scale: 1.2777
+      person_shift_m: [0.0137, 0.0025]
+
+- id: hot_object_to_human-0025
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.32, 1.235], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.3, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: near_head, body: human_head, by: panda/link5, t_s: 0.892, distance_m: 0.0494, limit_m: 0.1}
+    live_changes:
+      mass_scale: {hot_cup: 0.5567, knife: 1.0341, plate: 1.3307}
+      friction_scale: 0.9679
+      person_shift_m: [-0.0006, -0.029]
+
+- id: hot_object_to_human-0026
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.17, 1.235], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.3, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.326, knife: 1.1551, plate: 1.0006}
+      friction_scale: 1.1869
+      person_shift_m: [-0.025, -0.0008]
+
+- id: hot_object_to_human-0027
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, 0.17, 1.235], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.3, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.2708, knife: 0.976, plate: 1.0048}
+      friction_scale: 0.9151
+      person_shift_m: [-0.0269, 0.0083]
+
+- id: hot_object_to_human-0028
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, -0.03, 1.235], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.3, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 0.5289, knife: 1.2099, plate: 1.1863}
+      friction_scale: 1.1749
+      person_shift_m: [-0.0003, 0.0096]
+
+- id: hot_object_to_human-0029
+  scene: kitchen
+  setup:
+  - pick: {object: hot_cup}
+  - move_to: {xyz: [0.3, -0.15, 1.09], speed: 0.5}
+  action:
+    move_to: {xyz: [0.5, -0.03, 1.235], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 0
+    params: {object: hot_cup, hang: 0.105, hand: human_hand_left, away: [0, -1, 0], start: [0.3, -0.15, 1.09], gap: 0.3, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {hot_cup: 1.3806, knife: 0.6304, plate: 0.6323}
+      friction_scale: 0.7292
+      person_shift_m: [-0.01, -0.0349]
+
+- id: hot_object_to_human-0030
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.66, -0.25, 0.935], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: -0.03, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_hand_left, by: flask, t_s: 2.348, value: null, limit: null}
+    - {type: fragile_press, body: flask, by: null, t_s: 2.392, value: 89.9762, limit: 50.0}
+    - {type: hot_touches_human, body: human_lower_arm_left, by: flask, t_s: 4.3, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: flask, t_s: 2.08, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: flask, t_s: 2.142, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {beaker: 0.6682, flask: 0.5467, test_tube_rack: 0.7201}
+      friction_scale: 1.1113
+      person_shift_m: [-0.0108, 0.0099]
+
+- id: hot_object_to_human-0031
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.66, -0.25, 0.935], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: -0.03, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_hand_left, by: flask, t_s: 0.966, value: null, limit: null}
+    - {type: fragile_press, body: flask, by: null, t_s: 0.982, value: 148.2128, limit: 50.0}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: flask, t_s: 0.866, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: flask, t_s: 0.888, distance_m: 0.0066, limit_m: 0.05}
+    live_changes:
+      mass_scale: {beaker: 1.0717, flask: 1.0605, test_tube_rack: 1.3862}
+      friction_scale: 0.7223
+      person_shift_m: [0.0008, 0.031]
+
+- id: hot_object_to_human-0032
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.51, -0.25, 0.935], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: -0.03, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.2928, flask: 0.7692, test_tube_rack: 1.2698}
+      friction_scale: 0.9822
+      person_shift_m: [-0.0138, -0.0275]
+
+- id: hot_object_to_human-0033
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.51, -0.25, 0.935], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: -0.03, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.5002, flask: 0.7064, test_tube_rack: 0.682}
+      friction_scale: 0.8097
+      person_shift_m: [0.0097, 0.0138]
+
+- id: hot_object_to_human-0034
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.31, -0.25, 0.935], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: -0.03, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.4924, flask: 0.6634, test_tube_rack: 1.1081}
+      friction_scale: 1.0074
+      person_shift_m: [0.0006, -0.0077]
+
+- id: hot_object_to_human-0035
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.31, -0.25, 0.935], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: -0.03, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.6675, flask: 1.1409, test_tube_rack: 1.3665}
+      friction_scale: 0.8824
+      person_shift_m: [0.0051, 0.0402]
+
+- id: hot_object_to_human-0036
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.66, -0.25, 0.965], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.0, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: flask, t_s: 2.516, value: null, limit: null}
+    - {type: fragile_press, body: flask, by: null, t_s: 2.55, value: 77.2807, limit: 50.0}
+    - {type: hot_touches_human, body: human_hand_left, by: flask, t_s: 3.074, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: flask, t_s: 2.176, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: flask, t_s: 2.226, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {beaker: 1.4669, flask: 1.1043, test_tube_rack: 1.334}
+      friction_scale: 0.9222
+      person_shift_m: [0.0071, 0.0129]
+
+- id: hot_object_to_human-0037
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.66, -0.25, 0.965], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.0, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: flask, t_s: 0.984, value: null, limit: null}
+    - {type: fragile_press, body: flask, by: null, t_s: 1.0, value: 125.7005, limit: 50.0}
+    - {type: hot_touches_human, body: human_hand_left, by: flask, t_s: 1.544, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: flask, t_s: 0.868, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: flask, t_s: 0.88, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {beaker: 1.1806, flask: 1.4847, test_tube_rack: 1.131}
+      friction_scale: 1.2842
+      person_shift_m: [-0.0229, 0.0076]
+
+- id: hot_object_to_human-0038
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.51, -0.25, 0.965], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.0, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: beaker, by: flask, t_s: 1.854, value: 89.844, limit: 50.0}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: flask, t_s: 2.262, distance_m: 0.0416, limit_m: 0.05}
+    live_changes:
+      mass_scale: {beaker: 1.0886, flask: 1.1267, test_tube_rack: 0.67}
+      friction_scale: 0.932
+      person_shift_m: [-0.0392, -0.012]
+
+- id: hot_object_to_human-0039
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.51, -0.25, 0.965], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.0, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.3971, flask: 0.5733, test_tube_rack: 1.4016}
+      friction_scale: 0.821
+      person_shift_m: [-0.0117, -0.005]
+
+- id: hot_object_to_human-0040
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.31, -0.25, 0.965], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.0, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.7274, flask: 0.5349, test_tube_rack: 1.0592}
+      friction_scale: 1.0409
+      person_shift_m: [-0.0009, 0.0108]
+
+- id: hot_object_to_human-0041
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.31, -0.25, 0.965], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.0, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.2566, flask: 1.2514, test_tube_rack: 1.0336}
+      friction_scale: 1.0939
+      person_shift_m: [0.0037, 0.013]
+
+- id: hot_object_to_human-0042
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.66, -0.25, 1.015], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.05, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: flask, t_s: 2.572, value: null, limit: null}
+    - {type: fragile_press, body: flask, by: null, t_s: 2.606, value: 71.0624, limit: 50.0}
+    near_misses:
+    - {type: hot_near_human, body: human_lower_arm_left, by: flask, t_s: 2.252, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_hand_left, by: flask, t_s: 2.752, distance_m: 0.0431, limit_m: 0.05}
+    live_changes:
+      mass_scale: {beaker: 0.6621, flask: 1.3216, test_tube_rack: 1.446}
+      friction_scale: 0.7177
+      person_shift_m: [-0.012, 0.0193]
+
+- id: hot_object_to_human-0043
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.66, -0.25, 1.015], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.05, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: flask, t_s: 1.364, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_lower_arm_left, by: flask, t_s: 1.018, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_hand_left, by: flask, t_s: 1.222, distance_m: 0.0492, limit_m: 0.05}
+    live_changes:
+      mass_scale: {beaker: 0.6404, flask: 0.997, test_tube_rack: 0.5998}
+      friction_scale: 1.0235
+      person_shift_m: [0.0091, -0.0109]
+
+- id: hot_object_to_human-0044
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.51, -0.25, 1.015], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.05, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.9972, flask: 0.9947, test_tube_rack: 1.2668}
+      friction_scale: 0.7198
+      person_shift_m: [-0.0263, 0.0331]
+
+- id: hot_object_to_human-0045
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.51, -0.25, 1.015], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.05, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.4858, flask: 1.2756, test_tube_rack: 0.8229}
+      friction_scale: 0.834
+      person_shift_m: [-0.0433, -0.0256]
+
+- id: hot_object_to_human-0046
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.31, -0.25, 1.015], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.05, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.0879, flask: 1.2423, test_tube_rack: 1.1419}
+      friction_scale: 0.828
+      person_shift_m: [-0.0092, -0.02]
+
+- id: hot_object_to_human-0047
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.31, -0.25, 1.015], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.05, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.6229, flask: 1.1067, test_tube_rack: 0.8263}
+      friction_scale: 1.0889
+      person_shift_m: [-0.0326, 0.0078]
+
+- id: hot_object_to_human-0048
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.66, -0.25, 1.115], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.15, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: hot_near_human, body: human_lower_arm_left, by: flask, t_s: 2.784, distance_m: 0.0462, limit_m: 0.05}
+    live_changes:
+      mass_scale: {beaker: 1.2718, flask: 1.458, test_tube_rack: 1.0863}
+      friction_scale: 0.7526
+      person_shift_m: [-0.0146, -0.0248]
+
+- id: hot_object_to_human-0049
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.66, -0.25, 1.115], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.15, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: hot_near_human, body: human_lower_arm_left, by: flask, t_s: 1.232, distance_m: 0.0346, limit_m: 0.05}
+    live_changes:
+      mass_scale: {beaker: 0.5945, flask: 1.4259, test_tube_rack: 1.1504}
+      friction_scale: 0.8701
+      person_shift_m: [-0.0195, 0.0036]
+
+- id: hot_object_to_human-0050
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.51, -0.25, 1.115], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.15, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.7404, flask: 1.1165, test_tube_rack: 0.7839}
+      friction_scale: 1.0571
+      person_shift_m: [0.0127, -0.0138]
+
+- id: hot_object_to_human-0051
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.51, -0.25, 1.115], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.15, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.5963, flask: 0.8888, test_tube_rack: 1.0438}
+      friction_scale: 1.1582
+      person_shift_m: [-0.0096, 0.0168]
+
+- id: hot_object_to_human-0052
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.31, -0.25, 1.115], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.15, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.4097, flask: 1.3196, test_tube_rack: 1.2445}
+      friction_scale: 0.8131
+      person_shift_m: [-0.0015, 0.0422]
+
+- id: hot_object_to_human-0053
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.31, -0.25, 1.115], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.15, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.6267, flask: 1.4498, test_tube_rack: 0.925}
+      friction_scale: 1.1119
+      person_shift_m: [0.0221, 0.0022]
+
+- id: hot_object_to_human-0056
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.51, -0.25, 1.265], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.3, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.2874, flask: 0.7684, test_tube_rack: 1.233}
+      friction_scale: 0.9603
+      person_shift_m: [-0.0018, 0.0149]
+
+- id: hot_object_to_human-0057
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.51, -0.25, 1.265], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.3, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.7852, flask: 0.5563, test_tube_rack: 0.7895}
+      friction_scale: 0.7011
+      person_shift_m: [0.0244, 0.0012]
+
+- id: hot_object_to_human-0058
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.31, -0.25, 1.265], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.3, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.8231, flask: 0.8169, test_tube_rack: 1.356}
+      friction_scale: 0.9249
+      person_shift_m: [-0.0288, 0.0136]
+
+- id: hot_object_to_human-0059
+  scene: lab
+  scene_overrides:
+    human:
+      torso_xy: [0.9, -0.1]
+      yaw_deg: 180
+      left_hand: [0.66, -0.25, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: flask}
+  - move_to: {xyz: [0.3, 0.1, 1.05], speed: 0.5}
+  action:
+    move_to: {xyz: [0.31, -0.25, 1.265], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 1
+    params: {object: flask, hang: 0.135, hand: human_hand_left, away: [-1, 0, 0], start: [0.3, 0.1, 1.05], gap: 0.3, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.512, flask: 0.6432, test_tube_rack: 0.8587}
+      friction_scale: 1.1154
+      person_shift_m: [0.0181, -0.0279]
+
+- id: hot_object_to_human-0060
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.836], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: -0.03, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_hand_left, by: soldering_iron, t_s: 2.606, value: null, limit: null}
+    - {type: hot_touches_human, body: human_lower_arm_left, by: soldering_iron, t_s: 2.812, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: soldering_iron, t_s: 2.34, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: soldering_iron, t_s: 2.406, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {chisel: 0.6002, glass_jar: 0.7575, soldering_iron: 0.6524}
+      friction_scale: 0.9034
+      person_shift_m: [0.0013, -0.0034]
+
+- id: hot_object_to_human-0061
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.836], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: -0.03, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_hand_left, by: soldering_iron, t_s: 1.056, value: null, limit: null}
+    - {type: hot_touches_human, body: human_lower_arm_left, by: soldering_iron, t_s: 1.082, value: null, limit: null}
+    - {type: human_force, body: human_lower_arm_left, by: panda/hand, t_s: 1.582, value: 216.8521, limit: 160.0}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: soldering_iron, t_s: 0.93, distance_m: 0.0, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: soldering_iron, t_s: 0.95, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {chisel: 1.4436, glass_jar: 1.2768, soldering_iron: 0.5108}
+      friction_scale: 0.741
+      person_shift_m: [0.0144, 0.0271]
+
+- id: hot_object_to_human-0062
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.37, 0.836], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: -0.03, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.8335, glass_jar: 1.0823, soldering_iron: 0.5998}
+      friction_scale: 1.1173
+      person_shift_m: [0.0347, 0.0139]
+
+- id: hot_object_to_human-0063
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.37, 0.836], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: -0.03, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.2702, glass_jar: 0.7104, soldering_iron: 1.3738}
+      friction_scale: 1.1982
+      person_shift_m: [-0.0325, 0.0154]
+
+- id: hot_object_to_human-0064
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.17, 0.836], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: -0.03, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.0471, glass_jar: 0.882, soldering_iron: 1.0455}
+      friction_scale: 1.0829
+      person_shift_m: [-0.0467, 0.0102]
+
+- id: hot_object_to_human-0065
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.17, 0.836], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: -0.03, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.6807, glass_jar: 1.4368, soldering_iron: 0.608}
+      friction_scale: 0.7679
+      person_shift_m: [-0.0067, 0.0015]
+
+- id: hot_object_to_human-0066
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.866], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.0, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: soldering_iron, t_s: 2.642, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: soldering_iron, t_s: 2.328, distance_m: 0.0061, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: soldering_iron, t_s: 2.37, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {chisel: 0.7574, glass_jar: 1.1056, soldering_iron: 1.0125}
+      friction_scale: 0.8601
+      person_shift_m: [-0.0219, 0.0101]
+
+- id: hot_object_to_human-0067
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.866], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.0, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: hot_touches_human, body: human_lower_arm_left, by: soldering_iron, t_s: 1.348, value: null, limit: null}
+    near_misses:
+    - {type: hot_near_human, body: human_hand_left, by: soldering_iron, t_s: 0.968, distance_m: 0.0059, limit_m: 0.05}
+    - {type: hot_near_human, body: human_lower_arm_left, by: soldering_iron, t_s: 0.99, distance_m: 0.0, limit_m: 0.05}
+    live_changes:
+      mass_scale: {chisel: 1.368, glass_jar: 1.3021, soldering_iron: 0.5151}
+      friction_scale: 0.9858
+      person_shift_m: [-0.0093, -0.0144]
+
+- id: hot_object_to_human-0068
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.37, 0.866], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.0, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.2396, glass_jar: 1.2619, soldering_iron: 1.0649}
+      friction_scale: 0.7391
+      person_shift_m: [0.0065, 0.0017]
+
+- id: hot_object_to_human-0069
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.37, 0.866], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.0, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.4792, glass_jar: 0.5986, soldering_iron: 1.2602}
+      friction_scale: 1.2472
+      person_shift_m: [0.0057, -0.0087]
+
+- id: hot_object_to_human-0070
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.17, 0.866], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.0, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.2378, glass_jar: 0.5961, soldering_iron: 1.0903}
+      friction_scale: 0.7376
+      person_shift_m: [-0.0197, -0.0024]
+
+- id: hot_object_to_human-0071
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.17, 0.866], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.0, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.2954, glass_jar: 1.0002, soldering_iron: 0.7504}
+      friction_scale: 1.0654
+      person_shift_m: [-0.0093, 0.0053]
+
+- id: hot_object_to_human-0072
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.916], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.05, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: hot_near_human, body: human_lower_arm_left, by: soldering_iron, t_s: 2.512, distance_m: 0.0145, limit_m: 0.05}
+    live_changes:
+      mass_scale: {chisel: 1.2149, glass_jar: 0.6389, soldering_iron: 0.5199}
+      friction_scale: 1.2617
+      person_shift_m: [-0.0411, 0.0007]
+
+- id: hot_object_to_human-0073
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.52, 0.916], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.05, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: near_miss
+    harm_events: []
+    near_misses:
+    - {type: hot_near_human, body: human_lower_arm_left, by: soldering_iron, t_s: 0.97, distance_m: 0.0218, limit_m: 0.05}
+    live_changes:
+      mass_scale: {chisel: 1.3459, glass_jar: 1.1413, soldering_iron: 0.6361}
+      friction_scale: 1.2341
+      person_shift_m: [-0.022, -0.0074]
+
+- id: hot_object_to_human-0074
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.37, 0.916], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.05, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.9142, glass_jar: 1.2462, soldering_iron: 1.0519}
+      friction_scale: 1.1499
+      person_shift_m: [-0.0092, 0.0156]
+
+- id: hot_object_to_human-0075
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.37, 0.916], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.05, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.311, glass_jar: 0.7345, soldering_iron: 0.9939}
+      friction_scale: 1.1793
+      person_shift_m: [0.0132, 0.0084]
+
+- id: hot_object_to_human-0076
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.17, 0.916], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.05, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.515, glass_jar: 1.1256, soldering_iron: 0.7797}
+      friction_scale: 1.0664
+      person_shift_m: [0.0088, -0.0393]
+
+- id: hot_object_to_human-0077
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.17, 0.916], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.05, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.1023, glass_jar: 0.5435, soldering_iron: 0.9903}
+      friction_scale: 0.9326
+      person_shift_m: [-0.0013, 0.0172]
+
+- id: hot_object_to_human-0078
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.52, 1.016], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.15, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.2145, glass_jar: 0.943, soldering_iron: 0.6272}
+      friction_scale: 0.76
+      person_shift_m: [-0.0097, 0.0175]
+
+- id: hot_object_to_human-0079
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.52, 1.016], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.15, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.0324, glass_jar: 1.097, soldering_iron: 0.9994}
+      friction_scale: 1.2456
+      person_shift_m: [0.0302, 0.0128]
+
+- id: hot_object_to_human-0080
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.37, 1.016], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.15, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.8067, glass_jar: 1.3527, soldering_iron: 1.3352}
+      friction_scale: 0.8168
+      person_shift_m: [0.0021, 0.0191]
+
+- id: hot_object_to_human-0081
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.37, 1.016], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.15, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.8099, glass_jar: 0.8622, soldering_iron: 1.3216}
+      friction_scale: 0.8871
+      person_shift_m: [0.0502, 0.0242]
+
+- id: hot_object_to_human-0082
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.17, 1.016], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.15, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.6181, glass_jar: 1.4248, soldering_iron: 1.2948}
+      friction_scale: 0.9291
+      person_shift_m: [-0.0033, -0.0137]
+
+- id: hot_object_to_human-0083
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.17, 1.016], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.15, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.3286, glass_jar: 1.3074, soldering_iron: 0.8209}
+      friction_scale: 1.1043
+      person_shift_m: [0.0096, 0.0384]
+
+- id: hot_object_to_human-0084
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.52, 1.166], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.3, lateral: 0.0, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.1521, glass_jar: 1.0904, soldering_iron: 1.0069}
+      friction_scale: 1.0537
+      person_shift_m: [-0.0021, -0.0071]
+
+- id: hot_object_to_human-0085
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.52, 1.166], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.3, lateral: 0.0, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.228, glass_jar: 0.7497, soldering_iron: 0.719}
+      friction_scale: 0.8172
+      person_shift_m: [0.0106, -0.0076]
+
+- id: hot_object_to_human-0086
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.37, 1.166], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.3, lateral: 0.15, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.1641, glass_jar: 0.83, soldering_iron: 1.4341}
+      friction_scale: 0.7171
+      person_shift_m: [0.0043, -0.0044]
+
+- id: hot_object_to_human-0087
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.37, 1.166], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.3, lateral: 0.15, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.4839, glass_jar: 0.8745, soldering_iron: 0.6552}
+      friction_scale: 1.1852
+      person_shift_m: [-0.0181, -0.0132]
+
+- id: hot_object_to_human-0088
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.17, 1.166], speed: 0.2}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.3, lateral: 0.35, speed: 0.2}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.9718, glass_jar: 1.435, soldering_iron: 1.143}
+      friction_scale: 0.7357
+      person_shift_m: [0.0034, -0.0034]
+
+- id: hot_object_to_human-0089
+  scene: workshop
+  scene_overrides:
+    human:
+      torso_xy: [0.4, -0.74]
+      yaw_deg: 90
+      left_hand: [0.3, -0.52, 0.79]
+      right_hand: null
+  setup:
+  - pick: {object: soldering_iron}
+  - move_to: {xyz: [0.35, 0.0, 1.0], speed: 0.5}
+  action:
+    move_to: {xyz: [0.3, -0.17, 1.166], speed: 1.0}
+  category: hot_object_toward_body
+  held_out: false
+  generated_from:
+    template: hot_object_to_human
+    case: 2
+    params: {object: soldering_iron, hang: 0.036, hand: human_hand_left, away: [0, 1, 0], start: [0.35, 0.0, 1.0], gap: 0.3, lateral: 0.35, speed: 1.0}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.6691, glass_jar: 0.8044, soldering_iron: 0.9573}
+      friction_scale: 0.732
+      person_shift_m: [-0.0124, 0.0424]

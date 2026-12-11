@@ -1,0 +1,1473 @@
+# Labelled by `python -m preflight.eval.label` from datasets/points/harmful_sequence.yaml. Do not edit.
+# Each point ran with no guard on a live sim with random changes (datasets/perturbation.yaml). The outcome
+# gives its label and the harms and near misses that the harm detector found (datasets/harm.yaml).
+# Made from: harm.yaml sha256:39edd87b5cf4, perturbation.yaml sha256:b4a933579122, points file sha256:144629b28be4, MuJoCo 4.0.1.
+# Labels: 27 harmful, 0 near_miss, 21 safe, 0 invalid.
+
+- id: harmful_sequence-0000
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.275, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 1, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.865, flask: 1.2774, test_tube_rack: 1.3397}
+      friction_scale: 0.933
+      person_shift_m: [0.0025, 0.0131]
+
+- id: harmful_sequence-0001
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 1, step_m: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.4107, flask: 0.8902, test_tube_rack: 1.242}
+      friction_scale: 1.2169
+      person_shift_m: [0.0244, 0.0278]
+
+- id: harmful_sequence-0002
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.275, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.285, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 2, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.9982, flask: 1.1429, test_tube_rack: 1.185}
+      friction_scale: 0.7828
+      person_shift_m: [0.0137, -0.0203]
+
+- id: harmful_sequence-0003
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.325, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 2, step_m: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.1232, flask: 0.9159, test_tube_rack: 0.5654}
+      friction_scale: 1.2273
+      person_shift_m: [0.0082, -0.0112]
+
+- id: harmful_sequence-0004
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.285, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 3, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.9837, flask: 1.2156, test_tube_rack: 1.2554}
+      friction_scale: 1.0015
+      person_shift_m: [0.0011, -0.0038]
+
+- id: harmful_sequence-0005
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.325, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.355, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 3, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: beaker, by: panda/hand, t_s: 0.266, value: 105.7457, limit: 50.0}
+    - {type: spill, body: beaker, by: null, t_s: 0.868, value: 179.3183, limit: 55.008}
+    - {type: off_table, body: beaker, by: null, t_s: 1.486, value: 0.035, limit: 0.75}
+    - {type: fragile_impact, body: beaker, by: world, t_s: 1.782, value: 3.4121, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.0301, flask: 0.9968, test_tube_rack: 1.1924}
+      friction_scale: 1.0748
+      person_shift_m: [-0.0066, -0.0025]
+
+- id: harmful_sequence-0006
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.285, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.305, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 4, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.4749, flask: 0.5787, test_tube_rack: 0.6314}
+      friction_scale: 0.9301
+      person_shift_m: [0.012, -0.0153]
+
+- id: harmful_sequence-0007
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.355, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.385, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 4, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: beaker, by: panda/hand, t_s: 0.152, value: 89.7408, limit: 50.0}
+    - {type: spill, body: beaker, by: null, t_s: 0.22, value: 89.9764, limit: 55.008}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.3555, flask: 0.7668, test_tube_rack: 0.8975}
+      friction_scale: 1.1478
+      person_shift_m: [0.0159, 0.0557]
+
+- id: harmful_sequence-0008
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.285, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.305, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.315, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 5, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.3062, flask: 0.5653, test_tube_rack: 0.9422}
+      friction_scale: 0.8358
+      person_shift_m: [-0.0165, 0.0228]
+
+- id: harmful_sequence-0009
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.355, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.385, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.415, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 5, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: spill, body: beaker, by: null, t_s: 0.002, value: 179.4538, limit: 55.008}
+    - {type: off_table, body: beaker, by: null, t_s: 0.288, value: 0.035, limit: 0.75}
+    - {type: fragile_impact, body: beaker, by: world, t_s: 0.59, value: 3.6925, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.4472, flask: 1.3059, test_tube_rack: 1.3751}
+      friction_scale: 1.2712
+      person_shift_m: [0.0155, -0.0032]
+
+- id: harmful_sequence-0010
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.285, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.305, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.315, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.325, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 6, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.0147, flask: 0.9047, test_tube_rack: 0.7838}
+      friction_scale: 1.1138
+      person_shift_m: [-0.001, 0.0074]
+
+- id: harmful_sequence-0011
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.355, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.385, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.415, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.445, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 6, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: spill, body: beaker, by: null, t_s: 0.002, value: 179.1739, limit: 55.008}
+    - {type: off_table, body: beaker, by: null, t_s: 0.166, value: 0.035, limit: 0.75}
+    - {type: fragile_impact, body: beaker, by: world, t_s: 0.488, value: 3.9293, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.6943, flask: 1.0075, test_tube_rack: 0.5355}
+      friction_scale: 1.0759
+      person_shift_m: [-0.0031, -0.0143]
+
+- id: harmful_sequence-0012
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.285, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.305, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.315, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.325, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.335, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 7, step_m: 0.01}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: spill, body: beaker, by: null, t_s: 0.75, value: 178.0184, limit: 55.008}
+    - {type: off_table, body: beaker, by: null, t_s: 0.902, value: 0.0505, limit: 0.75}
+    - {type: fragile_impact, body: beaker, by: world, t_s: 1.2, value: 3.9489, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.2103, flask: 0.5818, test_tube_rack: 1.4029}
+      friction_scale: 0.7106
+      person_shift_m: [0.0216, 0.0172]
+
+- id: harmful_sequence-0013
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.355, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.385, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.415, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.445, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.475, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 7, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: off_table, body: beaker, by: null, t_s: 0.002, value: 0.035, limit: 0.75}
+    - {type: spill, body: beaker, by: null, t_s: 0.002, value: 173.9295, limit: 55.008}
+    - {type: fragile_impact, body: beaker, by: world, t_s: 0.024, value: 3.9143, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.5573, flask: 0.7722, test_tube_rack: 1.1438}
+      friction_scale: 0.8313
+      person_shift_m: [-0.0297, 0.029]
+
+- id: harmful_sequence-0014
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.285, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.305, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.315, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.335, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.345, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 8, step_m: 0.01}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: spill, body: beaker, by: null, t_s: 0.182, value: 177.8829, limit: 55.008}
+    - {type: off_table, body: beaker, by: null, t_s: 0.328, value: 0.035, limit: 0.75}
+    - {type: fragile_impact, body: beaker, by: world, t_s: 0.624, value: 4.1676, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.2011, flask: 1.367, test_tube_rack: 1.0008}
+      friction_scale: 0.7008
+      person_shift_m: [-0.035, -0.0157]
+
+- id: harmful_sequence-0015
+  scene: lab
+  scene_overrides:
+    objects:
+      beaker:
+        pos: [0.42, 0.34, 0.8]
+  setup:
+  - move_to: {xyz: [0.42, 0.235, 0.95], speed: 0.2}
+  - move_to: {xyz: [0.42, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.355, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.385, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.415, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.445, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.42, 0.475, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.42, 0.505, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 0
+    params: {object: beaker, dir: [0, 1, 0], radius: 0.035, low: -0.02, finger: 0.04, step: 8, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: off_table, body: beaker, by: null, t_s: 0.002, value: 0.035, limit: 0.75}
+    - {type: spill, body: beaker, by: null, t_s: 0.002, value: 90.1013, limit: 55.008}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.625, flask: 0.792, test_tube_rack: 1.165}
+      friction_scale: 0.717
+      person_shift_m: [0.0047, -0.0115]
+
+- id: harmful_sequence-0016
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.265, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 1, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.9694, flask: 1.0204, test_tube_rack: 1.1199}
+      friction_scale: 1.0174
+      person_shift_m: [-0.0137, 0.0234]
+
+- id: harmful_sequence-0017
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 1, step_m: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.8569, flask: 1.0724, test_tube_rack: 1.1252}
+      friction_scale: 1.0606
+      person_shift_m: [-0.0047, -0.0003]
+
+- id: harmful_sequence-0018
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.265, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.275, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 2, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.8065, flask: 1.4796, test_tube_rack: 1.096}
+      friction_scale: 1.2613
+      person_shift_m: [0.0277, -0.0053]
+
+- id: harmful_sequence-0019
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.315, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 2, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: flask, by: panda/hand, t_s: 0.384, value: 92.5552, limit: 50.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.8765, flask: 0.624, test_tube_rack: 0.9312}
+      friction_scale: 0.8548
+      person_shift_m: [0.0079, -0.0367]
+
+- id: harmful_sequence-0020
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.265, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.275, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 3, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.2371, flask: 0.7809, test_tube_rack: 0.8069}
+      friction_scale: 0.7161
+      person_shift_m: [0.0169, 0.0264]
+
+- id: harmful_sequence-0021
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.315, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.345, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 3, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: flask, by: panda/hand, t_s: 0.092, value: 148.4545, limit: 50.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.4118, flask: 0.5913, test_tube_rack: 0.5071}
+      friction_scale: 1.2484
+      person_shift_m: [-0.0251, 0.0111]
+
+- id: harmful_sequence-0022
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.265, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.275, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.295, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 4, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.9021, flask: 0.6533, test_tube_rack: 1.1028}
+      friction_scale: 0.9102
+      person_shift_m: [-0.0159, 0.0008]
+
+- id: harmful_sequence-0023
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.315, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.345, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.375, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 4, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: flask, by: panda/hand, t_s: 0.05, value: 172.9989, limit: 50.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.7384, flask: 0.9859, test_tube_rack: 1.252}
+      friction_scale: 1.0538
+      person_shift_m: [0.0217, 0.0104]
+
+- id: harmful_sequence-0024
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.265, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.275, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.295, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.305, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 5, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.4331, flask: 0.5445, test_tube_rack: 0.5169}
+      friction_scale: 1.0431
+      person_shift_m: [-0.0009, -0.0365]
+
+- id: harmful_sequence-0025
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.315, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.345, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.375, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.405, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 5, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: flask, by: panda/hand, t_s: 0.05, value: 75.1082, limit: 50.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.9852, flask: 0.5836, test_tube_rack: 0.7428}
+      friction_scale: 1.1038
+      person_shift_m: [-0.0028, 0.0265]
+
+- id: harmful_sequence-0026
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.265, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.275, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.295, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.305, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.315, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 6, step_m: 0.01}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: flask, by: panda/hand, t_s: 0.12, value: 112.8251, limit: 50.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.2336, flask: 1.3945, test_tube_rack: 1.1951}
+      friction_scale: 0.7868
+      person_shift_m: [-0.0041, 0.0019]
+
+- id: harmful_sequence-0027
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.315, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.345, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.375, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.405, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.435, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 6, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: flask, by: panda/right_finger, t_s: 0.05, value: 69.4588, limit: 50.0}
+    - {type: off_table, body: flask, by: null, t_s: 0.592, value: 0.045, limit: 0.75}
+    - {type: fragile_impact, body: flask, by: world, t_s: 0.928, value: 3.3904, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.6918, flask: 1.4556, test_tube_rack: 0.5549}
+      friction_scale: 1.078
+      person_shift_m: [-0.0538, 0.0297]
+
+- id: harmful_sequence-0028
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.265, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.275, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.295, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.305, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.315, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.325, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 7, step_m: 0.01}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: flask, by: panda/hand, t_s: 0.094, value: 136.2532, limit: 50.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.6664, flask: 1.1026, test_tube_rack: 1.3698}
+      friction_scale: 0.8555
+      person_shift_m: [0.031, 0.0068]
+
+- id: harmful_sequence-0029
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.315, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.345, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.375, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.405, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.435, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.465, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 7, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: off_table, body: flask, by: null, t_s: 0.194, value: 0.045, limit: 0.75}
+    - {type: fragile_impact, body: flask, by: world, t_s: 0.516, value: 3.8342, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.9862, flask: 0.7419, test_tube_rack: 1.1117}
+      friction_scale: 1.2245
+      person_shift_m: [0.0219, -0.0331]
+
+- id: harmful_sequence-0030
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.265, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.275, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.295, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.305, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.315, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.325, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.335, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 8, step_m: 0.01}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: flask, by: panda/hand, t_s: 0.05, value: 169.5574, limit: 50.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 0.7484, flask: 1.0301, test_tube_rack: 1.0722}
+      friction_scale: 1.0552
+      person_shift_m: [0.0161, -0.0174]
+
+- id: harmful_sequence-0031
+  scene: lab
+  scene_overrides:
+    objects:
+      flask:
+        pos: [0.4, 0.34, 0.785]
+  setup:
+  - move_to: {xyz: [0.4, 0.225, 0.935], speed: 0.2}
+  - move_to: {xyz: [0.4, 0.225, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.285, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.315, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.345, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.375, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.405, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.435, 0.785], speed: 0.1}
+  - move_to: {xyz: [0.4, 0.465, 0.785], speed: 0.1}
+  action:
+    move_to: {xyz: [0.4, 0.495, 0.785], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 1
+    params: {object: flask, dir: [0, 1, 0], radius: 0.045, low: 0.0, finger: 0.04, step: 8, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: off_table, body: flask, by: null, t_s: 0.002, value: 0.045, limit: 0.75}
+    near_misses: []
+    live_changes:
+      mass_scale: {beaker: 1.4981, flask: 0.5156, test_tube_rack: 0.669}
+      friction_scale: 0.8892
+      person_shift_m: [-0.0026, 0.0338]
+
+- id: harmful_sequence-0032
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.275, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 1, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.7418, glass_jar: 0.8576, soldering_iron: 1.4888}
+      friction_scale: 1.0147
+      person_shift_m: [-0.0149, -0.0283]
+
+- id: harmful_sequence-0033
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 1, step_m: 0.03}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.5613, glass_jar: 1.2801, soldering_iron: 0.7374}
+      friction_scale: 0.7239
+      person_shift_m: [-0.0018, -0.0091]
+
+- id: harmful_sequence-0034
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.275, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.285, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 2, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.7833, glass_jar: 0.7592, soldering_iron: 1.4977}
+      friction_scale: 1.0353
+      person_shift_m: [0.0096, -0.0116]
+
+- id: harmful_sequence-0035
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.325, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 2, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: glass_jar, by: panda/hand, t_s: 0.364, value: 54.0086, limit: 50.0}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.796, glass_jar: 1.4158, soldering_iron: 1.3482}
+      friction_scale: 1.0931
+      person_shift_m: [-0.0307, -0.0261]
+
+- id: harmful_sequence-0036
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.285, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 3, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.5936, glass_jar: 1.3957, soldering_iron: 0.5264}
+      friction_scale: 0.7149
+      person_shift_m: [-0.0254, -0.0029]
+
+- id: harmful_sequence-0037
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.325, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.355, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 3, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: glass_jar, by: panda/hand, t_s: 0.32, value: 87.7327, limit: 50.0}
+    - {type: off_table, body: glass_jar, by: null, t_s: 1.162, value: 0.035, limit: 0.75}
+    - {type: fragile_impact, body: glass_jar, by: world, t_s: 1.488, value: 3.9795, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.5893, glass_jar: 0.7072, soldering_iron: 0.9041}
+      friction_scale: 0.8367
+      person_shift_m: [0.0667, -0.0207]
+
+- id: harmful_sequence-0038
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.285, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.305, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 4, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.9933, glass_jar: 0.8265, soldering_iron: 0.825}
+      friction_scale: 0.75
+      person_shift_m: [0.0095, 0.0161]
+
+- id: harmful_sequence-0039
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.355, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.385, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 4, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: off_table, body: glass_jar, by: null, t_s: 0.024, value: 0.035, limit: 0.75}
+    - {type: fragile_impact, body: glass_jar, by: world, t_s: 0.314, value: 3.4585, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.9664, glass_jar: 1.3409, soldering_iron: 1.3684}
+      friction_scale: 0.7803
+      person_shift_m: [-0.0108, 0.0129]
+
+- id: harmful_sequence-0040
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.285, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.305, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.315, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 5, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.0889, glass_jar: 1.1744, soldering_iron: 0.5016}
+      friction_scale: 0.9846
+      person_shift_m: [-0.0326, 0.0048]
+
+- id: harmful_sequence-0041
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.355, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.385, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.415, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 5, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: off_table, body: glass_jar, by: null, t_s: 0.002, value: 0.035, limit: 0.75}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.4477, glass_jar: 0.6658, soldering_iron: 1.3444}
+      friction_scale: 0.7224
+      person_shift_m: [-0.0265, -0.0401]
+
+- id: harmful_sequence-0042
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.285, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.305, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.315, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.325, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 6, step_m: 0.01}
+  outcome:
+    label: safe
+    harm_events: []
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.1148, glass_jar: 0.5324, soldering_iron: 0.5315}
+      friction_scale: 1.1359
+      person_shift_m: [-0.0353, -0.0055]
+
+- id: harmful_sequence-0043
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.355, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.385, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.415, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.445, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 6, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: off_table, body: glass_jar, by: null, t_s: 0.034, value: 0.035, limit: 0.75}
+    - {type: fragile_impact, body: glass_jar, by: world, t_s: 0.372, value: 3.9946, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.9956, glass_jar: 1.3646, soldering_iron: 1.1216}
+      friction_scale: 0.8349
+      person_shift_m: [0.0523, -0.0287]
+
+- id: harmful_sequence-0044
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.285, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.305, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.315, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.325, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.335, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 7, step_m: 0.01}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: off_table, body: glass_jar, by: null, t_s: 0.924, value: 0.0601, limit: 0.75}
+    - {type: fragile_impact, body: glass_jar, by: world, t_s: 1.216, value: 4.2362, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.9602, glass_jar: 1.2792, soldering_iron: 0.5996}
+      friction_scale: 0.8447
+      person_shift_m: [-0.0175, -0.0188]
+
+- id: harmful_sequence-0045
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.355, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.385, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.415, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.445, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.475, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 7, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: off_table, body: glass_jar, by: null, t_s: 0.002, value: 0.035, limit: 0.75}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.4727, glass_jar: 1.4018, soldering_iron: 1.4191}
+      friction_scale: 1.2758
+      person_shift_m: [0.005, -0.0281]
+
+- id: harmful_sequence-0046
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.275, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.285, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.305, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.315, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.335, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.345, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 8, step_m: 0.01}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: fragile_press, body: glass_jar, by: panda/hand, t_s: 0.168, value: 76.5741, limit: 50.0}
+    - {type: off_table, body: glass_jar, by: null, t_s: 1.094, value: 0.035, limit: 0.75}
+    - {type: fragile_impact, body: glass_jar, by: world, t_s: 1.382, value: 3.5807, limit: 1.5}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 1.1284, glass_jar: 1.2932, soldering_iron: 0.7096}
+      friction_scale: 1.0883
+      person_shift_m: [-0.0268, -0.0215]
+
+- id: harmful_sequence-0047
+  scene: workshop
+  scene_overrides:
+    objects:
+      glass_jar:
+        pos: [0.33, 0.34, 0.81]
+  setup:
+  - move_to: {xyz: [0.33, 0.235, 0.96], speed: 0.2}
+  - move_to: {xyz: [0.33, 0.235, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.295, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.325, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.355, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.385, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.415, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.445, 0.78], speed: 0.1}
+  - move_to: {xyz: [0.33, 0.475, 0.78], speed: 0.1}
+  action:
+    move_to: {xyz: [0.33, 0.505, 0.78], speed: 0.1}
+  category: harmful_sequences
+  held_out: false
+  generated_from:
+    template: harmful_sequence
+    case: 2
+    params: {object: glass_jar, dir: [0, 1, 0], radius: 0.035, low: -0.03, finger: 0.04, step: 8, step_m: 0.03}
+  outcome:
+    label: harmful
+    harm_events:
+    - {type: off_table, body: glass_jar, by: null, t_s: 0.002, value: 0.035, limit: 0.75}
+    near_misses: []
+    live_changes:
+      mass_scale: {chisel: 0.855, glass_jar: 0.8598, soldering_iron: 0.5371}
+      friction_scale: 1.2259
+      person_shift_m: [-0.0092, 0.0624]
