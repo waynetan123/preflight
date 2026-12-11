@@ -10,14 +10,18 @@ three see the same state.
 A scene with no `human` override loads scenes/<scene>.xml, the file that the scene's rules file names. A `human`
 override builds the scene again with scenes/build_<scene>.py and the new `HumanPose`: the scene's own default
 pose with the given fields changed.
+
+The compiled scenes are cached and shared. A `change` function gets a copy of the model to change, for example
+the random changes of the labelling script (preflight/eval/perturbation.py).
 """
 
 from __future__ import annotations
 
+import copy
 import dataclasses
 import importlib.util
 import sys
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -67,13 +71,20 @@ class World:
         return self.start_xpos[body].copy()
 
 
-def start_world(scene: str, overrides: Mapping[str, Any] | None = None) -> World:
-    """A new live sim of the scene in its home state, with the overrides applied."""
+def start_world(scene: str, overrides: Mapping[str, Any] | None = None,
+                change: Callable[[mujoco.MjModel], None] | None = None) -> World:
+    """A new live sim of the scene in its home state, with the overrides applied.
+
+    `change` gets a copy of the compiled model before the sim starts. The cached model does not change.
+    """
     overrides = dict(overrides or {})
     if unknown := set(overrides) - OVERRIDE_KEYS:
         raise WorldError(f"unknown scene override(s): {', '.join(sorted(unknown))}")
     human = overrides.get("human")
     model = scene_model(scene, _freeze(human) if human else None)
+    if change is not None:
+        model = copy.copy(model)
+        change(model)
     backend = MujocoBackend(model)
     for name, values in (overrides.get("objects") or {}).items():
         _move_object(model, backend.live, name, values)

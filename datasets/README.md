@@ -178,3 +178,15 @@ The detector gives each point one label:
 4. `safe` in all other cases.
 
 The detector takes the object tags (hot, sharp, fragile, liquid, human) from `scenes/<scene>_rules.yaml`. The tags are facts about the scene, not definitions of harm. So the evaluation does not test them.
+
+## Random changes to the live sim
+
+`perturbation.yaml` makes the live sim of the harm detector different from the scene that Preflight uses. A real robot takes masses and friction from a list of known objects. It takes the position of the person from a camera. The real values are different, so the detector changes them:
+
+| Change | Range | Source |
+|---|---|---|
+| Mass of each loose object | × 0.5 to 1.5 | OpenAI, "Learning Dexterous In-Hand Manipulation", Table 1 |
+| Friction of all surfaces | × 0.7 to 1.3 | the same table |
+| Position of the person | 2 cm standard deviation in x and in y | Bertram et al. 2023, Azure Kinect against a marker system |
+
+Each point gets its own changes from the seed and its id. A second run gives the same changes. Preflight never reads this file.

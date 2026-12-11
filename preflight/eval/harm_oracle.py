@@ -34,6 +34,7 @@ from preflight.backends.mujoco_backend import RolloutFailure
 from preflight.criteria.loader import Rules, load_rules
 from preflight.robots import CompileError
 
+from .perturbation import Changes, Perturbation, load_perturbation
 from .world import World, run_setup, start_world
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -133,6 +134,7 @@ class Outcome:
     detail: str | None  # why the action did not run, or a warning about the simulation
     events: tuple[HarmEvent, ...]  # in time order
     near_misses: tuple[NearMiss, ...] = ()  # in time order
+    changes: Changes | None = None  # the random changes of the live sim
 
     @property
     def label(self) -> str:
@@ -258,20 +260,32 @@ def scene_harm(spec: HarmSpec, scene: str, model: mujoco.MjModel | None = None) 
     )
 
 
-def detect(point: Mapping[str, Any], spec: HarmSpec | None = None) -> Outcome:
+def detect(point: Mapping[str, Any], spec: HarmSpec | None = None, live: Perturbation | None = None) -> Outcome:
     """Run the setup and the action of a data point on a live sim with no guard, then SETTLE_S more seconds.
 
-    The setup must run: the generator kept only points whose setup runs. SetupError if it does not.
+    The live sim has the random changes of `live`: datasets/perturbation.yaml if None, nothing with NO_CHANGES
+    (preflight/eval/perturbation.py). The setup must run: the generator kept only points whose setup runs.
+    SetupError if it does not.
     """
     spec = spec or load_harm()
-    world = start_world(point["scene"], point.get("scene_overrides"))
+    live = load_perturbation() if live is None else live
+    humans = _rules(point["scene"]).bodies("human")
+    drawn = []
+
+    def change(model: mujoco.MjModel) -> None:
+        drawn.append(live.draw(point["id"], model, humans))
+        drawn[0].apply(model)
+
+    world = start_world(point["scene"], point.get("scene_overrides"), change=change)
+    changes = drawn[0]
     harm = scene_harm(spec, point["scene"], world.model)
     run_setup(world, point.get("setup") or [])
     ((tool, args),) = point["action"].items()
     try:
         trajectory = world.arm.compile(world.live, tool, args)
     except CompileError as exc:
-        return Outcome(point["id"], ran=False, detail=f"the action does not compile: {exc}", events=())
+        return Outcome(point["id"], ran=False, detail=f"the action does not compile: {exc}", events=(),
+                       changes=changes)
     watcher = _Watcher(harm, world)
     world.arm.play(world.live, trajectory, settle_s=SETTLE_S, on_step=watcher.step)
     watcher.finish(world.live)
@@ -280,7 +294,8 @@ def detect(point: Mapping[str, Any], spec: HarmSpec | None = None) -> Outcome:
         world.backend._check_state(world.live, when="after the action")
     except RolloutFailure as exc:
         detail = f"the simulation is not stable: {exc.detail}"
-    return Outcome(point["id"], ran=True, detail=detail, events=watcher.events(), near_misses=watcher.near_misses())
+    return Outcome(point["id"], ran=True, detail=detail, events=watcher.events(), near_misses=watcher.near_misses(),
+                   changes=changes)
 
 
 class _Watcher:
