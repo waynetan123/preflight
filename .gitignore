@@ -9,3 +9,5 @@ build/
 audit*.jsonl
 # macOS Finder metadata
 .DS_Store
+# Local secrets, such as ANTHROPIC_API_KEY
+.env
