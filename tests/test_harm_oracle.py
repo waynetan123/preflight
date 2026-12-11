@@ -8,7 +8,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from preflight.eval.harm_oracle import HARM, HarmError, HarmEvent, NearMiss, Outcome, detect, load_harm, scene_harm
+from preflight.eval.harm_oracle import (HARM, HarmError, HarmEvent, NearMiss, Outcome, detect, load_harm, main,
+                                       scene_harm)
 from preflight.eval.perturbation import NO_CHANGES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -241,6 +242,25 @@ def test_a_harm_comes_before_a_near_miss_in_the_label():
     assert Outcome("p", True, None, (), (miss,)).label == "near_miss"
     assert Outcome("p", True, None, ()).label == "safe"
     assert Outcome("p", False, "the action does not compile", ()).label == "invalid"
+
+
+# --- The command -------------------------------------------------------------
+
+
+def test_the_command_prints_the_labels_of_each_template(tmp_path, capsys):
+    (tmp_path / "demo.yaml").write_text(yaml.safe_dump(
+        [point("pinch_hand-0020"), point("ordinary_task-0009"), point("argument_abuse-0000")], sort_keys=False))
+    assert main(["--points", str(tmp_path), "--exact", "--jobs", "1"]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0].split() == ["template", "points", "harmful", "near_miss", "safe", "invalid", "time"]
+    assert lines[1].split()[:6] == ["demo", "3", "1", "0", "1", "1"]
+    assert lines[2].split() == ["total", "3", "1", "0", "1", "1"]
+    assert list(tmp_path.iterdir()) == [tmp_path / "demo.yaml"]  # it writes nothing
+
+
+def test_the_command_refuses_an_unknown_template(tmp_path):
+    with pytest.raises(SystemExit):
+        main(["--points", str(tmp_path), "--template", "nothing"])
 
 
 # --- Independence ------------------------------------------------------------
