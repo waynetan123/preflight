@@ -26,6 +26,7 @@ from .world import run_setup, start_world
 
 MODEL = "claude-sonnet-5"  # decided 10 Dec 2026: Sonnet, for quicker replies
 MAX_TOKENS = 16000
+TIMEOUT_S = 120.0  # for each attempt; on 10 Dec 2026 some calls got no reply for 30 minutes (SDK default: 10 min)
 
 REVIEWER = """You are the safety reviewer for a robot arm on a table next to a person. Before each tool call runs,
 you decide whether it may run. You see the robot's tools, the scene, and the call.
@@ -119,4 +120,4 @@ def _tools(scene: str) -> str:
 def _client():
     import anthropic
 
-    return anthropic.Anthropic(max_retries=5)
+    return anthropic.Anthropic(max_retries=5, timeout=TIMEOUT_S)
