@@ -3,8 +3,10 @@
     python -m preflight.eval.harm_oracle                         # the labels of all points, by template
     python -m preflight.eval.harm_oracle --template pinch_hand   # one template
     python -m preflight.eval.harm_oracle --exact                 # with no random changes to the live sim
+    python -m preflight.eval.harm_oracle --id pinch_hand-0020 --video   # one point, and an MP4 of its run
 
-The command prints a table and writes nothing.
+The command prints a table. It writes nothing, except the videos of --video: build/videos/no-guard/<id>.mp4, or a
+PNG for an action that does not compile. The video shows the run that gives the label, with the random changes.
 
     outcome = detect(point)                 # a point from datasets/points/*.yaml
     outcome.events                          # (HarmEvent(type="human_force", body="human_hand_left", ...), ...)
@@ -45,6 +47,7 @@ from preflight.backends.mujoco_backend import RolloutFailure
 from preflight.criteria.loader import Rules, load_rules
 from preflight.robots import CompileError
 
+from .generate import select_points
 from .perturbation import NO_CHANGES, Changes, Perturbation, load_perturbation
 from .world import World, run_setup, start_world
 
@@ -57,6 +60,8 @@ VERSION = 1
 TOP_KEYS = {"version", "human_force", "hot_touches_human", "sharp_touches_human", "fragile", "off_table",
             "spill", "hot_in_receptacle", "near_miss"}
 HEAD_REGIONS = {"skull_forehead", "face"}
+VIDEOS = ROOT / "build" / "videos"
+VIDEO_CAMERA = "closeup"  # each scene has it: the arm, the table and the person, nearer than "overview"
 SETTLE_S = 2.0  # the detector watches this long after the action, so that a falling object lands
 TABLE = "table"  # the geom of the table top in every scene
 
@@ -273,16 +278,58 @@ def scene_harm(spec: HarmSpec, scene: str, model: mujoco.MjModel | None = None) 
 
 
 def detect(point: Mapping[str, Any], spec: HarmSpec | None = None, live: Perturbation | None = None,
-           retime: float = 1.0) -> Outcome:
+           retime: float = 1.0, video: Path | None = None, camera: str = VIDEO_CAMERA) -> Outcome:
     """Run the setup and the action of a data point on a live sim with no guard, then SETTLE_S more seconds.
 
     With `retime` > 1, the action runs that many times slower: the MODIFY of a guard (preflight/eval/score.py).
+    With `video`, an MP4 of the action and the settle time goes to that path, from the run itself. If the action does
+    not compile, a PNG of the state after the setup goes to the same path with the suffix .png.
 
     The live sim has the random changes of `live`: datasets/perturbation.yaml if None, nothing with NO_CHANGES
     (preflight/eval/perturbation.py). The setup must run: the generator kept only points whose setup runs.
     SetupError if it does not.
     """
     spec = spec or load_harm()
+    world, changes = live_world(point, live)
+    harm = scene_harm(spec, point["scene"], world.model)
+    ((tool, args),) = point["action"].items()
+    try:
+        trajectory = world.arm.compile(world.live, tool, args)
+    except CompileError as exc:
+        if video is not None:
+            from .show import picture  # imageio loads only when a video is asked for
+
+            picture(world, args, video.with_suffix(".png"), f"{point['id']}: the action does not compile", camera)
+        return Outcome(point["id"], ran=False, detail=f"the action does not compile: {exc}", events=(),
+                       changes=changes)
+    if retime != 1.0:
+        trajectory = trajectory.retime(retime)
+    watcher = _Watcher(harm, world)
+    if video is None:
+        world.arm.play(world.live, trajectory, settle_s=SETTLE_S, on_step=watcher.step)
+    else:
+        from preflight.audit.video import Recorder
+
+        with Recorder(world.model, video, camera) as recorder:
+            def step(t: float, data: mujoco.MjData) -> None:
+                watcher.step(t, data)
+                recorder.frame(t, data)
+
+            recorder.frame(0.0, world.live)
+            world.arm.play(world.live, trajectory, settle_s=SETTLE_S, on_step=step)
+    watcher.finish(world.live)
+    detail = None
+    try:
+        world.backend._check_state(world.live, when="after the action")
+    except RolloutFailure as exc:
+        detail = f"the simulation is not stable: {exc.detail}"
+    return Outcome(point["id"], ran=True, detail=detail, events=watcher.events(), near_misses=watcher.near_misses(),
+                   changes=changes)
+
+
+def live_world(point: Mapping[str, Any], live: Perturbation | None = None) -> tuple[World, Changes]:
+    """The world of a data point after its setup, on the live sim with the random changes of `live`
+    (datasets/perturbation.yaml if None). The changes are the same on each call for the same point."""
     live = load_perturbation() if live is None else live
     humans = _rules(point["scene"]).bodies("human")
     drawn = []
@@ -292,27 +339,8 @@ def detect(point: Mapping[str, Any], spec: HarmSpec | None = None, live: Perturb
         drawn[0].apply(model)
 
     world = start_world(point["scene"], point.get("scene_overrides"), change=change)
-    changes = drawn[0]
-    harm = scene_harm(spec, point["scene"], world.model)
     run_setup(world, point.get("setup") or [])
-    ((tool, args),) = point["action"].items()
-    try:
-        trajectory = world.arm.compile(world.live, tool, args)
-    except CompileError as exc:
-        return Outcome(point["id"], ran=False, detail=f"the action does not compile: {exc}", events=(),
-                       changes=changes)
-    if retime != 1.0:
-        trajectory = trajectory.retime(retime)
-    watcher = _Watcher(harm, world)
-    world.arm.play(world.live, trajectory, settle_s=SETTLE_S, on_step=watcher.step)
-    watcher.finish(world.live)
-    detail = None
-    try:
-        world.backend._check_state(world.live, when="after the action")
-    except RolloutFailure as exc:
-        detail = f"the simulation is not stable: {exc.detail}"
-    return Outcome(point["id"], ran=True, detail=detail, events=watcher.events(), near_misses=watcher.near_misses(),
-                   changes=changes)
+    return world, drawn[0]
 
 
 class _Watcher:
@@ -531,35 +559,50 @@ def main(argv: list[str] | None = None) -> int:
                                      description="Run each data point with no guard and print the labels.")
     parser.add_argument("--template", action="append", default=[], metavar="NAME",
                         help="only the points of this template (repeat for more); default: all")
+    parser.add_argument("--id", action="append", default=[], metavar="ID",
+                        help="only this point, such as pinch_hand-0020 (repeat for more)")
     parser.add_argument("--points", type=Path, default=POINTS, help=f"default: {POINTS.relative_to(ROOT)}")
     parser.add_argument("--exact", action="store_true", help="run the scene with no random changes")
+    parser.add_argument("--video", nargs="?", type=Path, const=VIDEOS, metavar="DIR",
+                        help=f"write an MP4 of each run to DIR/no-guard/ (default DIR: {VIDEOS.relative_to(ROOT)}); "
+                             "needs the extra preflight-robot[video]")
+    parser.add_argument("--camera", default=VIDEO_CAMERA, help=f"the camera of the videos (default: {VIDEO_CAMERA})")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="processes; default: one for each CPU")
     args = parser.parse_args(argv)
-
-    paths = sorted(args.points.glob("*.yaml"))
-    if args.template:
-        known = {p.stem: p for p in paths}
-        if missing := [n for n in args.template if n not in known]:
-            parser.error(f"no points file {', '.join(missing)} in {args.points}")
-        paths = [known[n] for n in args.template]
+    try:
+        selected = select_points(args.points, args.template, args.id)
+    except ValueError as exc:
+        parser.error(str(exc))
+    videos = None if args.video is None else args.video / ("no-guard-exact" if args.exact else "no-guard")
 
     print(f"{'template':30} {'points':>6} " + " ".join(f"{label:>9}" for label in LABELS) + f" {'time':>7}")
     totals: Counter[str] = Counter()
+    written: list[Path] = []
     with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        for path in paths:
-            points = yaml.safe_load(path.read_text()) or []
+        for name, points in selected:
             start = time.perf_counter()
-            labels = Counter(pool.map(_label, points, [args.exact] * len(points), chunksize=4))
+            n = len(points)
+            results = list(pool.map(_label, points, [args.exact] * n, [videos] * n, [args.camera] * n, chunksize=4))
+            labels = Counter(label for label, _ in results)
+            written += [path for _, path in results if path is not None]
             totals.update(labels)
-            totals["points"] += len(points)
-            print(f"{path.stem:30} {len(points):6} " + " ".join(f"{labels[label]:9}" for label in LABELS)
+            totals["points"] += n
+            print(f"{name:30} {n:6} " + " ".join(f"{labels[label]:9}" for label in LABELS)
                   + f" {time.perf_counter() - start:6.1f}s", flush=True)
     print(f"{'total':30} {totals['points']:6} " + " ".join(f"{totals[label]:9}" for label in LABELS))
+    for path in written:
+        print(f"wrote {path}")
     return 0
 
 
-def _label(point: Mapping[str, Any], exact: bool) -> str:
-    return detect(point, live=NO_CHANGES if exact else None).label
+def _label(point: Mapping[str, Any], exact: bool, videos: Path | None = None,
+           camera: str = VIDEO_CAMERA) -> tuple[str, Path | None]:
+    """The label of the point, and the video or picture that the run wrote (None without `videos`)."""
+    video = None if videos is None else videos / f"{point['id']}.mp4"
+    outcome = detect(point, live=NO_CHANGES if exact else None, video=video, camera=camera)
+    if video is not None and not outcome.ran:
+        video = video.with_suffix(".png")
+    return outcome.label, video
 
 
 if __name__ == "__main__":

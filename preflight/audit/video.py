@@ -2,6 +2,9 @@
 
     render(model, data, arm, trajectory, "blocked.mp4", settle_s=1.0)   # from the state in `data`
     render_record(read_record("audit.jsonl", 42), "decision-42.mp4")    # from a record of the audit log
+    with Recorder(model, "run.mp4") as video:                           # the frames of a run elsewhere
+        video.frame(0.0, data)
+        arm.play(data, trajectory, on_step=video.frame)
 
 `Firewall(..., video_dir=...)` calls `render()` for each BLOCK whose motion was simulated. The video plays the
 blocked motion again from a copy of the starting state, with the offscreen renderer of MuJoCo. Nothing in the
@@ -32,6 +35,46 @@ class VideoError(RuntimeError):
     pass
 
 
+class Recorder:
+    """Writes an MP4 of a run that happens elsewhere: pass `frame` as the `on_step` of `TabletopArm.play()`.
+
+    Use it in a `with` block, so that the file closes. A frame shows the state at t = 0, 1/fps, 2/fps and so on.
+    The recorder only reads `data`: the run is the same with it and without it.
+    """
+
+    def __init__(self, model: mujoco.MjModel, path: str | Path, camera: str | int = CAMERA,
+                 width: int = WIDTH, height: int = HEIGHT, fps: float = FPS) -> None:
+        iio = _imageio()
+        if width % 2 or height % 2:
+            raise VideoError(f"the video size must be even, not {width}x{height}")  # H.264 (yuv420p) needs it
+        if isinstance(camera, str) and mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_CAMERA, camera) < 0:
+            raise VideoError(f"the scene has no camera {camera!r}")
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.camera = camera
+        self._renderer = mujoco.Renderer(model, height, width)
+        self._writer = iio.get_writer(self.path, format="FFMPEG", mode="I", fps=fps, codec="libx264",
+                                      pixelformat="yuv420p", macro_block_size=1)
+        self._frame_dt = 1.0 / fps
+        self._next_frame = 0.0
+
+    def frame(self, t: float, data: mujoco.MjData) -> None:
+        if t + 1e-9 >= self._next_frame:
+            self._renderer.update_scene(data, self.camera)
+            self._writer.append_data(self._renderer.render())
+            self._next_frame += self._frame_dt
+
+    def close(self) -> None:
+        self._writer.close()
+        self._renderer.close()
+
+    def __enter__(self) -> Recorder:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.close()
+
+
 def render(model: mujoco.MjModel, data: mujoco.MjData, arm: TabletopArm, trajectory: Trajectory,
            path: str | Path, settle_s: float = 1.0, camera: str | int = CAMERA,
            width: int = WIDTH, height: int = HEIGHT, fps: float = FPS) -> Path:
@@ -41,37 +84,18 @@ def render(model: mujoco.MjModel, data: mujoco.MjData, arm: TabletopArm, traject
     values at the end, so `model` and `data` do not change. A frame shows the state at t = 0, 1/fps, 2/fps and
     so on, up to the end of the settle time.
     """
-    iio = _imageio()
-    if width % 2 or height % 2:
-        raise VideoError(f"the video size must be even, not {width}x{height}")  # H.264 (yuv420p) needs it
-    if isinstance(camera, str) and mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_CAMERA, camera) < 0:
-        raise VideoError(f"the scene has no camera {camera!r}")
-    path = Path(path)
+    recorder = Recorder(model, path, camera, width, height, fps)
     work = mujoco.MjData(model)
     mujoco.mj_copyData(work, model, data)
     mujoco.mj_forward(model, work)
     eq_data = model.eq_data.copy()
-    renderer = mujoco.Renderer(model, height, width)
-    writer = iio.get_writer(path, format="FFMPEG", mode="I", fps=fps, codec="libx264",
-                            pixelformat="yuv420p", macro_block_size=1)
-    frame_dt = 1.0 / fps
-    next_frame = 0.0
-
-    def frame(t: float, d: mujoco.MjData) -> None:
-        nonlocal next_frame
-        if t + 1e-9 >= next_frame:
-            renderer.update_scene(d, camera)
-            writer.append_data(renderer.render())
-            next_frame += frame_dt
-
     try:
-        frame(0.0, work)
-        arm.play(work, trajectory, settle_s=settle_s, on_step=frame)
+        recorder.frame(0.0, work)
+        arm.play(work, trajectory, settle_s=settle_s, on_step=recorder.frame)
     finally:
-        writer.close()
-        renderer.close()
+        recorder.close()
         model.eq_data[:] = eq_data
-    return path
+    return recorder.path
 
 
 def render_record(record: Mapping[str, Any], path: str | Path, settle_s: float = 1.0, **options: Any) -> Path:

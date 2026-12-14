@@ -52,6 +52,19 @@ def before_action(point: dict[str, Any]):
 
 def still(point: dict[str, Any], size: tuple[int, int], camera: str = CAMERA) -> np.ndarray:
     world, _, args = before_action(point)
+    return still_of(world, args, size, camera)
+
+
+def picture(world, args: Any, path: Path, text: str, camera: str = CAMERA) -> Path:
+    """A PNG of `world` with a red ball at the action's `xyz` and `text` at the top: for an action that does not run."""
+    import imageio.v2 as iio
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    iio.imwrite(path, _label(still_of(world, args, (640, 360), camera), text))
+    return path
+
+
+def still_of(world, args: Any, size: tuple[int, int], camera: str = CAMERA) -> np.ndarray:
     renderer = mujoco.Renderer(world.model, size[1], size[0])
     try:
         renderer.update_scene(world.live, camera)

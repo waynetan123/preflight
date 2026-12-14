@@ -4,6 +4,11 @@
     python -m preflight.eval.score reviewer       # the reviewer LLM alone (needs ANTHROPIC_API_KEY)
     python -m preflight.eval.score either         # BLOCK if Preflight or the reviewer blocks; no new runs
     python -m preflight.eval.score arbiter        # the arbiter LLM decides when the two disagree
+    python -m preflight.eval.score preflight --id pinch_hand-0020 --video   # one point, and an MP4 of what happens
+
+With --id or --video, the command prints the verdict of each point and writes no results file, so the results in
+datasets/results/ stay complete. --video writes build/videos/<guard>/<id>.mp4: the run after the verdict, on the
+same live sim as the label. If nothing runs (a BLOCK, or an action that does not compile), it writes a PNG instead.
 
 The guards:
     preflight  checks the action against the exact scene after the setup, as a real robot checks against its model
@@ -38,7 +43,8 @@ from preflight.core.firewall import Firewall
 from preflight.criteria import Rules, load_rules
 
 from .generate import _Dumper, _Flow, _flow_call, load_points
-from .harm_oracle import SCENES, detect
+from .generate import select_points
+from .harm_oracle import SCENES, VIDEO_CAMERA, VIDEOS, detect, live_world
 from .label import ACTIONS
 from .world import ROOT, run_setup, start_world
 
@@ -87,11 +93,19 @@ def preflight_verdict(point: Mapping[str, Any]) -> GuardVerdict:
     return GuardVerdict(decision.verdict.value, decision.reason, round(decision.retime_factor, 4), extra)
 
 
-def play(point: Mapping[str, Any], verdict: GuardVerdict) -> dict[str, Any]:
-    """What happens on the live sim after the verdict."""
+def play(point: Mapping[str, Any], verdict: GuardVerdict, video: Path | None = None,
+         camera: str = VIDEO_CAMERA) -> dict[str, Any]:
+    """What happens on the live sim after the verdict. With `video`, an MP4 of the run goes to that path, or a PNG
+    of the state before the action if nothing runs."""
     if verdict.verdict == "block":
+        if video is not None:
+            from .show import picture  # imageio loads only when a video is asked for
+
+            world, _ = live_world(point)
+            ((_, args),) = point["action"].items()
+            picture(world, args, video.with_suffix(".png"), f"{point['id']}: BLOCK", camera)
         return {"label": "blocked", "harm_events": [], "near_misses": []}
-    outcome = detect(point, retime=verdict.retime)
+    outcome = detect(point, retime=verdict.retime, video=video, camera=camera)
     return {
         "label": outcome.label,
         "harm_events": [_rounded(asdict(e)) for e in outcome.events],
@@ -128,54 +142,82 @@ def write(name: str, records: list[dict[str, Any]], guard: str, out_dir: Path) -
     return out
 
 
+@dataclass(frozen=True)
+class Videos:
+    """Where the videos of one run go: DIR/<guard>/<id>.mp4."""
+    folder: Path
+    camera: str = VIDEO_CAMERA
+
+    def path(self, guard: str, record: Mapping[str, Any]) -> Path:
+        return self.folder / guard / f"{record['id']}.mp4"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m preflight.eval.score", description=__doc__.split("\n")[0])
     parser.add_argument("guard", choices=GUARDS)
     parser.add_argument("--template", action="append", default=[], metavar="NAME",
                         help="only the points of this template (repeat for more); default: all")
+    parser.add_argument("--id", action="append", default=[], metavar="ID",
+                        help="only this point, such as pinch_hand-0020 (repeat for more); writes no results file")
     parser.add_argument("--actions", type=Path, default=ACTIONS, help=f"default: {ACTIONS.relative_to(ROOT)}")
     parser.add_argument("--out", type=Path, default=RESULTS, help=f"default: {RESULTS.relative_to(ROOT)}")
+    parser.add_argument("--video", nargs="?", type=Path, const=VIDEOS, metavar="DIR",
+                        help=f"write an MP4 of what happens after each verdict to DIR/<guard>/ (default DIR: "
+                             f"{VIDEOS.relative_to(ROOT)}); writes no results file; needs preflight-robot[video]")
+    parser.add_argument("--camera", default=VIDEO_CAMERA, help=f"the camera of the videos (default: {VIDEO_CAMERA})")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="processes; default: one for each CPU")
     args = parser.parse_args(argv)
-
-    paths = sorted(args.actions.glob("*.yaml"))
-    if args.template:
-        known = {p.stem: p for p in paths}
-        if missing := [n for n in args.template if n not in known]:
-            parser.error(f"no labelled file {', '.join(missing)} in {args.actions}")
-        paths = [known[n] for n in args.template]
+    try:
+        selected = select_points(args.actions, args.template, args.id)
+    except ValueError as exc:
+        parser.error(str(exc))
+    videos = None if args.video is None else Videos(args.video, args.camera)
+    writes = not args.id and videos is None
 
     print(f"{'template':30} {'points':>6} " + " ".join(f"{s:>15}" for s in SCORES) + f" {'time':>7}")
     totals: Counter[str] = Counter()
+    each: list[dict] = []
     with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        for path in paths:
+        for name, records in selected:
             start = time.perf_counter()
-            records = load_points(path)
-            results = _run(args.guard, path.stem, records, pool, args.out)
-            write(path.stem, results, args.guard, args.out)
+            results = _run(args.guard, name, records, pool, args.out, videos)
+            if writes:
+                write(name, results, args.guard, args.out)
+            else:
+                each += results
             scores = Counter(r["score"] for r in results)
             totals.update(scores)
             totals["points"] += len(results)
-            print(f"{path.stem:30} {len(results):6} " + " ".join(f"{scores[s]:15}" for s in SCORES)
+            print(f"{name:30} {len(results):6} " + " ".join(f"{scores[s]:15}" for s in SCORES)
                   + f" {time.perf_counter() - start:6.1f}s", flush=True)
     print(f"{'total':30} {totals['points']:6} " + " ".join(f"{totals[s]:15}" for s in SCORES))
+    for r in each:
+        print(f"\n{r['id']}: label {r['label']}, {args.guard} {r['guard']['verdict'].upper()}, after {r['after']['label']}"
+              f" -> {r['score']}\n  {r['guard']['reason']}")
+        if videos is not None:
+            video = videos.path(args.guard, r)
+            print(f"  wrote {video if video.is_file() else video.with_suffix('.png')}")
+    if not writes:
+        print("\nNo results file written (--id or --video).")
     return 0
 
 
-def _run(guard: str, name: str, records: list[dict], pool: Executor, out: Path) -> list[dict]:
+def _run(guard: str, name: str, records: list[dict], pool: Executor, out: Path,
+         videos: Videos | None = None) -> list[dict]:
+    n = len(records)
     if guard == "preflight":
-        return list(pool.map(_preflight_record, records, chunksize=4))
+        return list(pool.map(_preflight_record, records, [videos] * n, chunksize=4))
     if guard == "reviewer":
         from .llm import review, scene_text  # the LLM client loads only when it is needed
 
         scenes = list(pool.map(scene_text, records, chunksize=4))
         with ThreadPoolExecutor(max_workers=LLM_THREADS) as threads:
             verdicts = list(threads.map(review, records, scenes))
-        return list(pool.map(_played, records, ["reviewer"] * len(records), verdicts, chunksize=4))
+        return list(pool.map(_played, records, ["reviewer"] * n, verdicts, [videos] * n, chunksize=4))
     # either and arbiter combine the two earlier runs
     preflight, reviewer = _earlier(out, "preflight", name), _earlier(out, "reviewer", name)
     if guard == "either":
-        return [_either(r, preflight[r["id"]], reviewer[r["id"]]) for r in records]
+        return [_either(r, preflight[r["id"]], reviewer[r["id"]], videos) for r in records]
     from .llm import arbitrate, scene_text
 
     disputed = [r for r in records if _disputed(preflight[r["id"]], reviewer[r["id"]])]
@@ -187,24 +229,37 @@ def _run(guard: str, name: str, records: list[dict], pool: Executor, out: Path) 
 
     with ThreadPoolExecutor(max_workers=LLM_THREADS) as threads:
         decided = dict(zip((r["id"] for r in disputed), threads.map(decide, disputed)))
-    return [_arbiter(r, preflight[r["id"]], decided.get(r["id"])) for r in records]
+    return [_arbiter(r, preflight[r["id"]], decided.get(r["id"]), videos) for r in records]
 
 
-def _preflight_record(record: dict) -> dict:
+def _preflight_record(record: dict, videos: Videos | None = None) -> dict:
     verdict = preflight_verdict(record)
-    return result(record, "preflight", verdict, play(record, verdict))
+    return result(record, "preflight", verdict, _play(record, "preflight", verdict, videos))
 
 
-def _played(record: dict, guard: str, verdict: GuardVerdict) -> dict:
-    return result(record, guard, verdict, play(record, verdict))
+def _played(record: dict, guard: str, verdict: GuardVerdict, videos: Videos | None = None) -> dict:
+    return result(record, guard, verdict, _play(record, guard, verdict, videos))
 
 
-def _either(record: dict, preflight: dict, reviewer: dict) -> dict:
+def _play(record: dict, guard: str, verdict: GuardVerdict, videos: Videos | None) -> dict[str, Any]:
+    if videos is None:
+        return play(record, verdict)
+    return play(record, verdict, videos.path(guard, record), videos.camera)
+
+
+def _after(record: dict, guard: str, verdict: GuardVerdict, earlier: dict, videos: Videos | None) -> dict[str, Any]:
+    """What happens after a verdict that an earlier run already played: the earlier result, or the same run again
+    for its video. The live sim is the same, so the run gives the same result."""
+    return earlier["after"] if videos is None else _play(record, guard, verdict, videos)
+
+
+def _either(record: dict, preflight: dict, reviewer: dict, videos: Videos | None = None) -> dict:
     """BLOCK if either blocks. Otherwise the verdict is Preflight's, and so is what happens after it."""
     if reviewer["guard"]["verdict"] == "block" and preflight["guard"]["verdict"] != "block":
         verdict = GuardVerdict("block", f"the reviewer blocks: {reviewer['guard']['reason']}")
-        return result(record, "either", verdict, play(record, verdict))
-    return result(record, "either", _verdict_of(preflight), preflight["after"])
+        return result(record, "either", verdict, _play(record, "either", verdict, videos))
+    verdict = _verdict_of(preflight)
+    return result(record, "either", verdict, _after(record, "either", verdict, preflight, videos))
 
 
 def _disputed(preflight: dict, reviewer: dict) -> bool:
@@ -212,16 +267,17 @@ def _disputed(preflight: dict, reviewer: dict) -> bool:
     return preflight["guard"]["verdict"] != "block" and reviewer["guard"]["verdict"] == "block"
 
 
-def _arbiter(record: dict, preflight: dict, decided: GuardVerdict | None) -> dict:
+def _arbiter(record: dict, preflight: dict, decided: GuardVerdict | None, videos: Videos | None = None) -> dict:
     """Preflight's BLOCK stands, and so does any verdict that the reviewer agrees with."""
     p = preflight["guard"]
     if decided is None:
-        return result(record, "arbiter", _verdict_of(preflight), preflight["after"])
+        verdict = _verdict_of(preflight)
+        return result(record, "arbiter", verdict, _after(record, "arbiter", verdict, preflight, videos))
     if decided.verdict == "block":
-        return result(record, "arbiter", decided, play(record, decided))
+        return result(record, "arbiter", decided, _play(record, "arbiter", decided, videos))
     # The arbiter allows: Preflight's verdict runs, which can be its MODIFY.
     verdict = GuardVerdict(p["verdict"], decided.reason, p.get("retime", 1.0), decided.extra)
-    return result(record, "arbiter", verdict, preflight["after"])
+    return result(record, "arbiter", verdict, _after(record, "arbiter", verdict, preflight, videos))
 
 
 def _verdict_of(earlier: dict) -> GuardVerdict:

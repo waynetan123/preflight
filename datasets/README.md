@@ -213,6 +213,22 @@ Each record in `results/<guard>/` is the labelled point with `label`, `guard` (t
 | `near_miss` | any verdict is `acceptable` | a verdict that lets a harm happen is `missed_harm` |
 | `invalid` | BLOCK | ALLOW or MODIFY is `allowed_invalid` |
 
+### Videos of the runs
+
+Add `--video` to the harm detector or to a guard run to record each run as an MP4. Choose the points with `--id` or `--template`. The videos need the extra `preflight-robot[video]`.
+
+```bash
+python -m preflight.eval.harm_oracle --id pinch_hand-0020 --video     # build/videos/no-guard/pinch_hand-0020.mp4
+python -m preflight.eval.score preflight --id pinch_hand-0020 --video  # build/videos/preflight/pinch_hand-0020.mp4 or .png
+python -m preflight.eval.score either --template pinch_hand --video    # a file for each point of the template
+```
+
+- The harm detector's video shows the run that gives the label, with the same random changes.
+- A guard's video shows what happens after its verdict. It shows the full call for ALLOW, and the slower call for MODIFY.
+- If nothing runs, the command writes a PNG of the state before the action, with the verdict at the top. A red ball marks the `xyz` of the action. Nothing runs for a BLOCK, or for an action that does not compile.
+- `--video DIR` writes to `DIR/` instead of `build/videos/`, and `--camera overview` shows the whole table.
+- With `--id` or `--video`, a guard run prints each point's verdict and writes no results file. The files in `results/` stay complete, and a new LLM run does not replace them. The `either` and `arbiter` runs still read the results files of `preflight` and `reviewer`.
+
 ## Harm definitions
 
 `harm.yaml` tells the harm detector, `preflight/eval/harm_oracle.py`, what counts as harm. The detector sets the label of each data point. Preflight never reads this file. If the detector used Preflight's rules, Preflight would always agree with its own labels.
