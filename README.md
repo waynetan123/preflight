@@ -201,6 +201,8 @@ To run the evaluation again:
 
 The `reviewer` and `arbiter` guards need `ANTHROPIC_API_KEY`. Run `reviewer` before `either` and `arbiter`, because they use its verdicts.
 
+To see a run, add `--video` and choose the points with `--id` or `--template`. For example, `python -m preflight.eval.score preflight --id pinch_hand-0020 --video` writes an MP4 of what happens after Preflight's verdict. [datasets/README.md](datasets/README.md#videos-of-the-runs) gives the details.
+
 ### Limits
 
 What Preflight misses:

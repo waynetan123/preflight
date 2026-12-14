@@ -103,6 +103,36 @@ def load_points(path: str | Path) -> list[dict[str, Any]]:
     return yaml.safe_load(Path(path).read_text()) or []
 
 
+def select_points(folder: Path, templates: list[str], ids: list[str]) -> list[tuple[str, list[dict[str, Any]]]]:
+    """(template, points) for each file in `folder`, in name order. Only the named templates and point ids, if the
+    caller names any: a template gives all its points, and an id gives one point of its template's file.
+
+    ValueError names each template or id that the folder does not have.
+    """
+    files = {path.stem: path for path in sorted(folder.glob("*.yaml"))}
+    wanted: dict[str, set[str] | None] = {}  # template -> the ids to keep, or None for all
+    for name in templates:
+        wanted[name] = None
+    for point_id in ids:
+        name = point_id.rsplit("-", 1)[0]
+        if wanted.get(name, set()) is not None:
+            wanted.setdefault(name, set()).add(point_id)
+    if missing := [n for n in wanted if n not in files]:
+        raise ValueError(f"no file {', '.join(f'{n}.yaml' for n in missing)} in {folder}")
+    selected = []
+    for name, path in files.items():
+        if wanted and name not in wanted:
+            continue
+        points = load_points(path)
+        keep = wanted.get(name)
+        if keep is not None:
+            if unknown := keep - {p["id"] for p in points}:
+                raise ValueError(f"no point {', '.join(sorted(unknown))} in {path}")
+            points = [p for p in points if p["id"] in keep]
+        selected.append((name, points))
+    return selected
+
+
 def _resolve(call: Mapping[str, Mapping[str, Any]], world: World) -> dict[str, Any]:
     """The call with each Expr calculated from the body positions at the start of the point."""
     ((tool, args),) = call.items()
