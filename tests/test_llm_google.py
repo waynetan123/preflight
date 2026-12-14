@@ -98,7 +98,7 @@ def test_the_client_uses_the_developer_api_the_timeout_and_5_retries(monkeypatch
     finally:
         llm_google._client.cache_clear()
     assert made == [{"api_key": "test-key", "vertexai": False,
-                     "http_options": {"timeout": 120000, "retry_options": {"attempts": 6}}}]
+                     "http_options": {"timeout": 600000, "retry_options": {"attempts": 6}}}]
 
 
 def test_a_gemini_model_goes_to_this_connector_and_no_answer_blocks(fake):
