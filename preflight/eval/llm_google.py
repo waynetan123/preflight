@@ -13,7 +13,12 @@ import threading
 from functools import cache
 from typing import Any
 
-from .llm import MAX_TOKENS, TIMEOUT_S, Answer
+from .llm import MAX_TOKENS, Answer
+
+# The SDK also sends the timeout to Google as the server's deadline (the X-Server-Timeout header). With 120 s, as in
+# llm.TIMEOUT_S, gemini-4-carbon thought past the deadline on some calls on 14 Dec 2026, and all 6 attempts ended in
+# "504 DEADLINE_EXCEEDED". 600 s is the default of the Anthropic SDK.
+TIMEOUT_S = 600.0
 
 # The guards ask from several threads. Without the lock, each thread can make its own Client, and a Client that
 # nothing keeps closes its connection while its request still runs (14 Dec 2026: "the client has been closed").
