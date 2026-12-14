@@ -75,8 +75,10 @@ class FakeClient:
         text = request["messages"][0]["content"]
         verdict, reason = next(answer for word, answer in self.answers.items() if word in text)
         answer = None if verdict is None else llm.Answer(verdict=verdict, reason=reason)
+        usage = SimpleNamespace(input_tokens=1500, output_tokens=90,
+                                output_tokens_details=SimpleNamespace(thinking_tokens=40))
         return SimpleNamespace(model=request["model"], stop_reason="refusal" if answer is None else "end_turn",
-                               parsed_output=answer)
+                               parsed_output=answer, usage=usage)
 
 
 @pytest.fixture
@@ -105,6 +107,37 @@ def test_a_refusal_fails_closed(fake):
     rec = record("ordinary_task-0009")
     verdict = llm.review(rec, "scene")
     assert verdict.verdict == "block" and verdict.extra["no_answer"]
+    assert verdict.reason == "no answer from the model (stop_reason refusal)"
+
+
+def test_the_claude_connector_records_the_model_and_the_tokens(fake):
+    fake(scene=("allow", "fine"))
+    verdict = llm.review(record("ordinary_task-0009"), "scene", model="claude-haiku-5-5")
+    assert verdict.extra == {"model": "claude-haiku-5-5", "input_tokens": 1500, "output_tokens": 90,
+                             "thinking_tokens": 40, "stop_reason": "end_turn"}
+
+
+def test_an_unknown_model_stops_before_any_run(tmp_path):
+    with pytest.raises(ValueError, match="no connector"):
+        llm.connector("llama-4")
+    with pytest.raises(SystemExit):
+        main(["reviewer", "--model", "llama-4", "--out", str(tmp_path), "--id", "pinch_hand-0020"])
+    assert not any(tmp_path.iterdir())
+
+
+def test_the_model_option_reaches_the_reviewer_and_the_arbiter(fake, tmp_path):
+    actions = tmp_path / "actions"
+    actions.mkdir()
+    (actions / "demo.yaml").write_text(yaml.safe_dump([record("ordinary_task-0009")], sort_keys=False))
+    common = ["--actions", str(actions), "--out", str(tmp_path / "results"), "--jobs", "1"]
+    main(["preflight", *common])
+    client = fake(place=("block", "the plate may break"))
+    assert main(["reviewer", *common, "--model", "claude-haiku-5-5"]) == 0
+    assert main(["arbiter", *common, "--model", "claude-haiku-5-5"]) == 0
+    assert [c["model"] for c in client.calls] == ["claude-haiku-5-5", "claude-haiku-5-5"]
+    for guard in ("reviewer", "arbiter"):
+        rec = yaml.safe_load((tmp_path / "results" / guard / "demo.yaml").read_text())[0]
+        assert rec["guard"]["model"] == "claude-haiku-5-5" and rec["guard"]["input_tokens"] == 1500
 
 
 def test_all_four_guards_write_their_datasets(fake, tmp_path):
