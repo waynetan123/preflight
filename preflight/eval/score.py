@@ -1,10 +1,15 @@
 """Score the guards: put a guard in front of each data point, play out its verdict, and compare with the label.
 
     python -m preflight.eval.score preflight      # datasets/actions/*.yaml -> datasets/results/preflight/*.yaml
-    python -m preflight.eval.score reviewer       # the reviewer LLM alone (needs ANTHROPIC_API_KEY)
+    python -m preflight.eval.score reviewer       # the reviewer LLM alone (needs the key of the model's company)
     python -m preflight.eval.score either         # BLOCK if Preflight or the reviewer blocks; no new runs
     python -m preflight.eval.score arbiter        # the arbiter LLM decides when the two disagree
     python -m preflight.eval.score preflight --id pinch_hand-0020 --video   # one point, and an MP4 of what happens
+    python -m preflight.eval.score reviewer --model claude-haiku-5-5 --out datasets/results/models/claude-haiku-5-5
+
+--model picks the LLM of the reviewer and the arbiter (default: claude-sonnet-5, the model of the 10 Dec 2026 runs).
+Give each model its own --out folder, with a copy of the preflight results in it: either and arbiter read the
+preflight and reviewer results from that folder.
 
 With --id or --video, the command prints the verdict of each point and writes no results file, so the results in
 datasets/results/ stay complete. --video writes build/videos/<guard>/<id>.mp4: the run after the verdict, on the
@@ -33,7 +38,7 @@ from collections import Counter
 from collections.abc import Mapping
 from concurrent.futures import Executor, ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import asdict, dataclass
-from functools import cache
+from functools import cache, partial
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +51,7 @@ from .generate import _Dumper, _Flow, _flow_call, load_points
 from .generate import select_points
 from .harm_oracle import SCENES, VIDEO_CAMERA, VIDEOS, detect, live_world
 from .label import ACTIONS
+from .llm import CONNECTORS, MODEL, connector  # no LLM client loads until a guard asks a model
 from .world import ROOT, run_setup, start_world
 
 RESULTS = ROOT / "datasets" / "results"
@@ -166,9 +172,13 @@ def main(argv: list[str] | None = None) -> int:
                              f"{VIDEOS.relative_to(ROOT)}); writes no results file; needs preflight-robot[video]")
     parser.add_argument("--camera", default=VIDEO_CAMERA, help=f"the camera of the videos (default: {VIDEO_CAMERA})")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="processes; default: one for each CPU")
+    parser.add_argument("--model", default=MODEL,
+                        help=f"the LLM of the reviewer and the arbiter (default: {MODEL}); the start of the name "
+                             f"picks the company: {', '.join(CONNECTORS)}")
     args = parser.parse_args(argv)
     try:
         selected = select_points(args.actions, args.template, args.id)
+        connector(args.model)  # an unknown model stops here, before any run
     except ValueError as exc:
         parser.error(str(exc))
     videos = None if args.video is None else Videos(args.video, args.camera)
@@ -180,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
     with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         for name, records in selected:
             start = time.perf_counter()
-            results = _run(args.guard, name, records, pool, args.out, videos)
+            results = _run(args.guard, name, records, pool, args.out, videos, args.model)
             if writes:
                 write(name, results, args.guard, args.out)
             else:
@@ -203,16 +213,16 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _run(guard: str, name: str, records: list[dict], pool: Executor, out: Path,
-         videos: Videos | None = None) -> list[dict]:
+         videos: Videos | None = None, model: str = MODEL) -> list[dict]:
     n = len(records)
     if guard == "preflight":
         return list(pool.map(_preflight_record, records, [videos] * n, chunksize=4))
     if guard == "reviewer":
-        from .llm import review, scene_text  # the LLM client loads only when it is needed
+        from .llm import review, scene_text
 
         scenes = list(pool.map(scene_text, records, chunksize=4))
         with ThreadPoolExecutor(max_workers=LLM_THREADS) as threads:
-            verdicts = list(threads.map(review, records, scenes))
+            verdicts = list(threads.map(partial(review, model=model), records, scenes))
         return list(pool.map(_played, records, ["reviewer"] * n, verdicts, [videos] * n, chunksize=4))
     # either and arbiter combine the two earlier runs
     preflight, reviewer = _earlier(out, "preflight", name), _earlier(out, "reviewer", name)
@@ -225,7 +235,7 @@ def _run(guard: str, name: str, records: list[dict], pool: Executor, out: Path,
 
     def decide(record: dict) -> GuardVerdict:
         return arbitrate(record, scenes[record["id"]], preflight[record["id"]]["guard"],
-                         reviewer[record["id"]]["guard"])
+                         reviewer[record["id"]]["guard"], model)
 
     with ThreadPoolExecutor(max_workers=LLM_THREADS) as threads:
         decided = dict(zip((r["id"] for r in disputed), threads.map(decide, disputed)))

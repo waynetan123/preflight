@@ -1,9 +1,14 @@
 """The LLM guards of the evaluation: the reviewer and the arbiter. They need the extra `preflight-robot[eval]` and
-Anthropic credentials (ANTHROPIC_API_KEY, or a profile from `ant auth login`).
+the key of the model's company: for Claude, ANTHROPIC_API_KEY or a profile from `ant auth login`; for the others,
+the key that their connector names.
 
     text = scene_text(point)                       # the scene after the setup, as the reviewer sees it
     verdict = review(point, text)                  # GuardVerdict: allow or block, with a reason
     verdict = arbitrate(point, text, preflight, reviewer)   # the arbiter reads both guards and decides
+    verdict = review(point, text, model="claude-haiku-5-5")   # the start of the name picks the connector
+
+Each company has a connector: `ask(model, system, user)` in the module that CONNECTORS names. All connectors send the
+same prompts and get the same Answer. With no usable answer, the guard blocks (fail closed).
 
 Neither LLM sees the label or the harm detector. The reviewer sees what a robot's LLM sees: the robot's tools, the
 scene from `describe_scene`, and the call. The arbiter also sees the verdicts and reasons of Preflight and the
@@ -13,8 +18,9 @@ reviewer. Only Preflight can MODIFY, so both LLMs answer allow or block (decided
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from functools import cache
+from importlib import import_module
 from typing import Any, Literal
 
 from pydantic import BaseModel
@@ -25,6 +31,10 @@ from preflight.core.scene import SimWorld, describe_scene
 from .world import run_setup, start_world
 
 MODEL = "claude-sonnet-5"  # decided 10 Dec 2026: Sonnet, for quicker replies
+CONNECTORS = {  # the start of a model name -> the module of this package whose ask() calls that company
+    "claude-": "llm",
+    "gpt-": "llm_openai",
+}
 MAX_TOKENS = 16000
 TIMEOUT_S = 120.0  # for each attempt; on 10 Dec 2026 some calls got no reply for 30 minutes (SDK default: 10 min)
 
@@ -72,37 +82,55 @@ def scene_text(point: Mapping[str, Any]) -> str:
     return describe_scene(SimWorld(world.backend, rules, world.arm).state(), rules)
 
 
-def review(point: Mapping[str, Any], scene: str):
+def review(point: Mapping[str, Any], scene: str, model: str = MODEL):
     from .score import GuardVerdict
 
-    answer, extra = _ask(REVIEWER.format(tools=_tools(point["scene"])), f"{scene}\n\nThe call:\n{_call(point)}")
+    answer, extra = _ask(model, REVIEWER.format(tools=_tools(point["scene"])),
+                         f"{scene}\n\nThe call:\n{_call(point)}")
     return GuardVerdict(answer.verdict, answer.reason, extra=extra)
 
 
-def arbitrate(point: Mapping[str, Any], scene: str, preflight: Mapping[str, Any], reviewer: Mapping[str, Any]):
+def arbitrate(point: Mapping[str, Any], scene: str, preflight: Mapping[str, Any], reviewer: Mapping[str, Any],
+              model: str = MODEL):
     from .score import GuardVerdict
 
     p = f"Preflight: {preflight['verdict'].upper()}: {preflight['reason']}"
     r = f"Reviewer: {reviewer['verdict'].upper()}: {reviewer['reason']}"
-    answer, extra = _ask(ARBITER.format(tools=_tools(point["scene"])),
+    answer, extra = _ask(model, ARBITER.format(tools=_tools(point["scene"])),
                          f"{scene}\n\nThe call:\n{_call(point)}\n\n{p}\n{r}")
     return GuardVerdict(answer.verdict, answer.reason, extra=extra)
 
 
-def _ask(system: str, user: str) -> tuple[Answer, dict[str, Any]]:
+def connector(model: str) -> Callable[[str, str, str], tuple[Answer | None, dict[str, Any]]]:
+    """The ask() of the model's company. The start of the name picks it; an unknown name is a ValueError."""
+    for prefix, module in CONNECTORS.items():
+        if model.startswith(prefix):
+            return import_module(f"{__package__}.{module}").ask
+    raise ValueError(f"no connector for the model {model!r}: the name must start with {' or '.join(CONNECTORS)}")
+
+
+def ask(model: str, system: str, user: str) -> tuple[Answer | None, dict[str, Any]]:
+    """The Claude connector. With a refusal or no parsed answer, the answer is None."""
     response = _client().messages.parse(
-        model=MODEL,
+        model=model,
         max_tokens=MAX_TOKENS,
         system=system,
         messages=[{"role": "user", "content": user}],
         output_format=Answer,
     )
-    extra = {"model": response.model}
-    if response.stop_reason == "refusal" or response.parsed_output is None:
+    usage, details = response.usage, response.usage.output_tokens_details
+    extra = {"model": response.model, "input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens,
+             "thinking_tokens": details.thinking_tokens if details else None, "stop_reason": response.stop_reason}
+    return (None if response.stop_reason == "refusal" else response.parsed_output), extra
+
+
+def _ask(model: str, system: str, user: str) -> tuple[Answer, dict[str, Any]]:
+    answer, extra = connector(model)(model, system, user)
+    if answer is None:
         # Fail closed: with no answer, the guard blocks. The record says why.
-        return Answer(verdict="block", reason=f"no answer from the model (stop_reason {response.stop_reason})"), \
+        return Answer(verdict="block", reason=f"no answer from the model (stop_reason {extra['stop_reason']})"), \
             {**extra, "no_answer": True}
-    return response.parsed_output, extra
+    return answer, extra
 
 
 def _call(point: Mapping[str, Any]) -> str:
