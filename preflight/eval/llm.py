@@ -34,6 +34,7 @@ MODEL = "claude-sonnet-5"  # decided 10 Dec 2026: Sonnet, for quicker replies
 CONNECTORS = {  # the start of a model name -> the module of this package whose ask() calls that company
     "claude-": "llm",
     "gemini-": "llm_google",
+    "gpt-": "llm_openai",
 }
 MAX_TOKENS = 16000
 TIMEOUT_S = 120.0  # for each attempt; on 10 Dec 2026 some calls got no reply for 30 minutes (SDK default: 10 min)
