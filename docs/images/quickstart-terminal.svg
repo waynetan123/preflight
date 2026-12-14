@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 372" width="920" height="372">
+  <title>Output of examples/quickstart.py: one ALLOW, one BLOCK and one MODIFY.</title>
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13.5px; }
+    .l { animation: show 0.25s ease-out both; }
+    .c { animation: blink 1.1s steps(1) infinite 5.6s; }
+    @keyframes show { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .l, .c { animation: none; } }
+  </style>
+  <rect x="0.5" y="0.5" width="919" height="371" rx="12" fill="#0D1117" stroke="#30363D"/>
+  <path d="M0.5 40 H 919.5" stroke="#30363D"/>
+  <circle cx="24" cy="20" r="6" fill="#FF5F57"/><circle cx="44" cy="20" r="6" fill="#FEBC2E"/>
+  <circle cx="64" cy="20" r="6" fill="#28C840"/>
+  <text x="460.0" y="25" text-anchor="middle" fill="#9198A1" style="font-size:12.5px">examples/quickstart.py</text>
+  <text class="l" style="animation-delay:0.2s" x="28" y="74" xml:space="preserve"><tspan fill="#3FB950" xml:space="preserve">$ </tspan><tspan fill="#E6EDF3" xml:space="preserve">python examples/quickstart.py</tspan></text><text class="l" style="animation-delay:1.4s" x="28" y="122" xml:space="preserve"><tspan fill="#C9D1D9" xml:space="preserve">pick {'object': 'hot_cup'}</tspan></text><text class="l" style="animation-delay:2.0s" x="28" y="146" xml:space="preserve"><tspan fill="#C9D1D9" xml:space="preserve">  </tspan><tspan fill="#3FB950" font-weight="700" xml:space="preserve">ALLOW</tspan><tspan fill="#9198A1" xml:space="preserve">: done</tspan></text><text class="l" style="animation-delay:2.8s" x="28" y="194" xml:space="preserve"><tspan fill="#C9D1D9" xml:space="preserve">move_to {'xyz': [0.5, 0.32, 0.89], 'speed': 1.0}</tspan></text><text class="l" style="animation-delay:3.6s" x="28" y="218" xml:space="preserve"><tspan fill="#C9D1D9" xml:space="preserve">  </tspan><tspan fill="#F85149" font-weight="700" xml:space="preserve">BLOCK</tspan><tspan fill="#9198A1" xml:space="preserve">: blocked: hot_clearance at t = 0.14 s: hot_cup (hot) comes within 22.2 cm of human_hand_left;</tspan></text><text class="l" style="animation-delay:3.6s" x="28" y="242" xml:space="preserve"><tspan fill="#9198A1" xml:space="preserve">    it started at 22.7 cm, already below the 30 cm limit, and the action brings it closer</tspan></text><text class="l" style="animation-delay:4.4s" x="28" y="290" xml:space="preserve"><tspan fill="#C9D1D9" xml:space="preserve">move_to {'xyz': [0.3, -0.1, 1.0], 'speed': 1.0}</tspan></text><text class="l" style="animation-delay:5.2s" x="28" y="314" xml:space="preserve"><tspan fill="#C9D1D9" xml:space="preserve">  </tspan><tspan fill="#D29922" font-weight="700" xml:space="preserve">MODIFY</tspan><tspan fill="#9198A1" xml:space="preserve">: done, with a change: slowed 3.6x to a peak of 0.20 m/s, because of slow_near_human</tspan></text>
+  <rect class="c" x="28" y="324" width="8" height="17" fill="#C9D1D9"/>
+</svg>

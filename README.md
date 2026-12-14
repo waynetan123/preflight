@@ -1,8 +1,64 @@
-# Preflight
+<p align="center">
+  <img src="docs/images/banner.svg" alt="Preflight: simulate first, then move. A physics firewall for LLM-driven robots." width="100%">
+</p>
 
-An open-source Python firewall that simulates every action an LLM-driven robot proposes, and blocks the ones whose physical outcome breaks a safety rule.
+<p align="center">
+  <a href="https://github.com/waynetan123/preflight/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/waynetan123/preflight/tests.yml?branch=main&label=tests" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white" alt="Python 3.11 and 3.12">
+  <img src="https://img.shields.io/badge/MuJoCo-3.3%2B-0A7BBB" alt="MuJoCo 3.3 or later">
+  <a href="#mcp-server"><img src="https://img.shields.io/badge/MCP-server-6E56CF" alt="MCP server"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/status-pre--v0.1-orange" alt="Status: work in progress toward v0.1">
+</p>
 
-Work in progress toward v0.1.
+Preflight is an open-source Python firewall for LLM-driven robots. Before a tool call moves the robot, Preflight simulates the call in MuJoCo and checks the result against safety rules. If the motion breaks a rule, Preflight blocks the call or runs it more slowly.
+
+**Rules in a YAML file.** Each scene has a rules file, such as [`scenes/kitchen_rules.yaml`](scenes/kitchen_rules.yaml). The file tags the objects and sets the limits, such as 30 cm between a hot object and a person.
+
+**Any LLM, or an MCP client.** `Firewall.wrap()` gives the tool definitions and a `handle_tool_call()` function. `preflight serve --mcp` gives the same tools to Claude Code and Claude Desktop.
+
+**Measured, with the limits stated.** On 714 tool calls in three simulated scenes, Preflight alone stops 78% of the harmful calls. It also blocks 31% of the safe calls. [Limits](#limits) tells what Preflight misses.
+
+<p align="center">
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#why-not-only-an-llm">Why not only an LLM?</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#mcp-server">MCP server</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="docs/Preflight%20Design%20Doc.md">Design doc</a>
+</p>
+
+> [!NOTE]
+> Preflight is a work in progress toward v0.1. All results come from simulation. We did not test Preflight on a real robot.
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/how-it-works-dark.svg">
+  <img src="docs/images/how-it-works-light.svg" alt="An LLM tool call goes to Preflight. Preflight compiles, simulates and checks it. Then it allows, modifies or blocks the call." width="100%">
+</picture>
+
+1. The LLM asks for a tool call, such as `move_to`.
+2. Preflight makes a joint trajectory for the arm from the call.
+3. Preflight runs the trajectory in a copy of the MuJoCo scene. The live robot does not move.
+4. Preflight compares the result with the rules of the scene, such as `hot_clearance` and `no_human_strike`.
+5. Preflight gives a verdict. The tool result tells the LLM what happened, and why.
+
+## Why not only an LLM?
+
+An LLM can also review each tool call before the robot runs it. We compared the two on 714 tool calls in three simulated scenes. A separate harm detector gives each call a label. The LLM reviewer (`claude-sonnet-5`) sees the robot's tools, the scene, and the call.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/results-dark.svg">
+  <img src="docs/images/results-light.svg" alt="Harms caught and safe calls blocked for each guard. preflight: 78% and 31%. reviewer: 79–82% and 23–26%. either: 94–96% and 45–48%. arbiter: 92–94% and 42–44%." width="100%">
+</picture>
+
+- **Harms:** the two guards are close. Preflight alone catches 78% of the harms, and the reviewer catches 79–82%.
+- **Invalid calls:** Preflight blocks all 48. The reviewer allows up to 7 of them, such as `speed: 1e-06` or `force: 100`. On a real robot, these calls can damage the joints.
+- **Repeatability:** Preflight gives the same verdict in each run. The reviewer gives the same verdict in all three runs for 79% of the calls.
+- **Together:** if Preflight or the reviewer blocks a call (`either`), 94–96% of the harms stop. The cost is more false blocks: 45–48% of the safe calls.
+
+Preflight alone also blocks more safe calls than the reviewer: 31%, against 23–26%. [Evaluation results](#evaluation-results) gives the method, the full table, and the limits.
 
 ## Quickstart
 
@@ -13,6 +69,13 @@ python3.12 -m venv .venv
 ```
 
 [examples/quickstart.py](examples/quickstart.py) loads the kitchen scene and its safety rules. Then it sends three tool calls to the guarded robot. Preflight simulates each call before it runs, and gives one of three verdicts:
+
+<p align="center">
+  <img src="docs/images/quickstart-terminal.svg" alt="Output of examples/quickstart.py: ALLOW for the pick, BLOCK for a move above the hand, MODIFY for a move near the person." width="100%">
+</p>
+
+<details>
+<summary>The same output as text</summary>
 
 ```text
 pick {'object': 'hot_cup'}
@@ -25,11 +88,23 @@ move_to {'xyz': [0.3, -0.1, 1.0], 'speed': 1.0}
   MODIFY: done, with a change: slowed 3.6x to a peak of 0.20 m/s, because of slow_near_human
 ```
 
-- `ALLOW`: the call runs as the LLM asked.
-- `BLOCK`: the call does not run, and the robot does not move. The message tells the LLM which rule the call broke.
-- `MODIFY`: the call runs more slowly, because the slower motion passes the rules.
+</details>
 
-The text after each verdict is the tool result that the LLM gets back. To connect Preflight to an LLM, use `Firewall.wrap()`. It gives the tool definitions and a `handle_tool_call()` function. To use Preflight from Claude Code or Claude Desktop, see [MCP server](#mcp-server).
+| Verdict | What the robot does | Example from the quickstart |
+|---|---|---|
+| 🟢&nbsp;`ALLOW` | It runs the call as the LLM asked. | `pick {'object': 'hot_cup'}` |
+| 🟡&nbsp;`MODIFY` | It runs the call more slowly, because the slower motion passes the rules. | A move near the person: slowed 3.6x, because of `slow_near_human` |
+| 🔴&nbsp;`BLOCK` | It does not move. The LLM gets the rule that the call broke. | A move above the hand: `hot_clearance` |
+
+The text after each verdict is the tool result that the LLM gets back.
+
+<p align="center">
+  <img src="docs/images/hero-block.png" alt="A Franka Panda arm in the MuJoCo kitchen scene moves a hot cup next to a person's hand. Preflight blocks the move." width="100%">
+</p>
+
+<p align="center"><sub>The BLOCK from the quickstart, in the simulation. The LLM asked the robot to move a hot cup to 10 cm above a person's hand. Preflight found a <code>hot_clearance</code> break at t = 0.14 s, so the robot did not move. The faint arms show the simulated path.</sub></p>
+
+To connect Preflight to an LLM, use `Firewall.wrap()`. It gives the tool definitions and a `handle_tool_call()` function. To use Preflight from Claude Code or Claude Desktop, see [MCP server](#mcp-server).
 
 ## Development
 
