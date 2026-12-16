@@ -39,6 +39,7 @@ class Rules:
     source: Path
     scene: Path
     settle_s: float
+    max_settle_s: float
     tags: Mapping[str, frozenset[str]]  # tag -> body names
     regions: Mapping[str, str]  # human body -> region
     params: Mapping[str, Params]  # every active criterion, defaults filled in
@@ -87,6 +88,7 @@ def load_rules(path: str | Path, registry: Registry | None = None) -> Rules:
         source=source,
         scene=scene,
         settle_s=file.horizon.settle_s,
+        max_settle_s=file.horizon.max_settle_s,
         tags=MappingProxyType(tags),
         regions=MappingProxyType(regions),
         params=MappingProxyType(params),

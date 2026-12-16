@@ -188,7 +188,8 @@ class Firewall:
     def _simulate(self, tool: str, trajectory: Trajectory, timing: dict[str, float]):
         """Rollout, Measure and Check. Returns (CheckResult, None), or (None, (failure, reason))."""
         t0 = time.perf_counter()
-        rollout = self.backend.rollout(self.arm, trajectory, settle_s=self.rules.settle_s)
+        rollout = self.backend.rollout(self.arm, trajectory, settle_s=self.rules.settle_s,
+                                       max_settle_s=self.rules.max_settle_s)
         t1 = time.perf_counter()
         timing["rollout"] = timing.get("rollout", 0.0) + (t1 - t0) * 1000
         if not rollout.ok:

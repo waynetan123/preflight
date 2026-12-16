@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from .registry import TagName
 
@@ -17,7 +17,16 @@ class Strict(BaseModel):
 
 
 class Horizon(Strict):
-    settle_s: float = Field(1.0, gt=0, le=10)
+    settle_s: float = Field(1.0, gt=0, le=10)  # the rollout always runs this long after the motion
+    # If the scene still moves after settle_s, the rollout goes on until it is at rest, up to this long after the
+    # motion. If it still moves then, comes_to_rest blocks: the end state is not known.
+    max_settle_s: float = Field(5.0, gt=0, le=20)
+
+    @model_validator(mode="after")
+    def _max_not_below_settle(self) -> Horizon:
+        if self.max_settle_s < self.settle_s:
+            raise ValueError("max_settle_s must not be below settle_s")
+        return self
 
 
 class HumanModel(Strict):

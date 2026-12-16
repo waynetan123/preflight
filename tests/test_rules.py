@@ -86,6 +86,11 @@ def test_unknown_tag(tmp_path):
     assert problem.startswith("tags.pointy: unknown tag 'pointy'; known tags: fragile, heat_sensitive, hot, human")
 
 
+def test_max_settle_must_not_be_below_settle(tmp_path):
+    problem = _one_problem(tmp_path, lambda r: r["horizon"].update(settle_s=2.0, max_settle_s=1.0))
+    assert problem.startswith("horizon:") and "max_settle_s must not be below settle_s" in problem
+
+
 def test_negative_threshold(tmp_path):
     problem = _one_problem(tmp_path, lambda r: r["criteria"]["params"].update(sharp_clearance={"min_m": -0.1}))
     assert problem.startswith("criteria.params.sharp_clearance.min_m:")

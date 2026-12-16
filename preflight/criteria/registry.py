@@ -47,10 +47,14 @@ class Need:
         touch       contacts between any body of tags[0] and any body of tags[1], at every physics step
         press       the sum of the contact forces on each body of tags[0] at every physics step, without the
                     grip (the gripper on a held body, all contacts while the fingers close on it), and its weight
+        impact      each new contact of a body of tags[0]: the speed at which the two bodies close at the contact
+                    point, along the contact normal. A turn of the body counts, so a tipping edge hits fast
+        rest        how far each body that can move moves in the last REST_HOLD_S of the rollout
     A group is a tag from the rules file, or "gripper": the hand, the fingers and the held object.
     """
 
-    kind: Literal["contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff", "touch", "press"]
+    kind: Literal["contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff", "touch", "press",
+                  "impact", "rest"]
     tags: tuple[str, ...] = ()
 
 

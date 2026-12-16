@@ -22,6 +22,7 @@ import mujoco
 import numpy as np
 
 from preflight.core.trace import Trace, TraceRecorder
+from preflight.measure.rest import RestWatch
 from preflight.robots import TabletopArm, Trajectory
 
 # Contacts deeper than this mean the physics is not believable (placeholder).
@@ -37,7 +38,8 @@ INSTABILITY_WARNINGS = (
 )
 BUDGET_CHECK_STEPS = 25  # how often the rollout reads the clock
 # A backstop for broken physics, not a performance limit: compile() caps the motion at 6 s, which a normal
-# rollout finishes in about 300 ms. The verdict must depend on the physics, not on the computer's speed.
+# rollout finishes in about 300 ms. The settle time (5 s at most by default) adds about 50 ms a second. The
+# verdict must depend on the physics, not on the computer's speed.
 ROLLOUT_BUDGET_S = 2.0
 
 
@@ -76,18 +78,26 @@ class MujocoBackend:
         return self._scratch
 
     def rollout(self, arm: TabletopArm, trajectory: Trajectory, settle_s: float = 1.0,
-                budget_s: float = ROLLOUT_BUDGET_S) -> Rollout:
-        """Run the trajectory and `settle_s` more seconds on a fork of the live state, and record it."""
+                budget_s: float = ROLLOUT_BUDGET_S, max_settle_s: float | None = None) -> Rollout:
+        """Run the trajectory and `settle_s` more seconds on a fork of the live state, and record it.
+
+        With `max_settle_s`, the rollout goes on after `settle_s` until the scene is at rest
+        (preflight/measure/rest.py), up to `max_settle_s` after the motion. So the trace ends in the end state, not
+        in a safe moment on the way to it.
+        """
         start = time.perf_counter()
         data = self.fork()
         recorder = TraceRecorder(self.model)
         recorder.start(0.0, data)
         steps = 0
+        watch = None if max_settle_s is None else RestWatch(self.model, trajectory.duration)
 
         def on_step(t: float, d: mujoco.MjData) -> None:
             nonlocal steps
             steps += 1
             recorder.step(t, d)
+            if watch is not None:
+                watch.step(t, d)
             self._check_state(d, when=f"t={t:.3f} s")
             if steps % BUDGET_CHECK_STEPS == 0 and time.perf_counter() - start > budget_s:
                 raise RolloutFailure("timeout", f"rollout passed its {budget_s * 1000:.0f} ms budget at t={t:.2f} s")
@@ -99,7 +109,9 @@ class MujocoBackend:
             failure, detail = "invalid_start", exc.detail
         if failure is None:
             try:
-                arm.play(data, trajectory, settle_s=settle_s, on_step=on_step)
+                arm.play(data, trajectory, settle_s=settle_s, on_step=on_step,
+                         settle_more=None if watch is None else lambda: not watch.at_rest,
+                         max_settle_s=max_settle_s or 0.0)
             except RolloutFailure as exc:
                 failure, detail = exc.reason, exc.detail
             except Exception as exc:  # noqa: BLE001  fail closed on anything unexpected

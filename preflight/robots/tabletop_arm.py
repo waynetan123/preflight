@@ -272,17 +272,23 @@ class TabletopArm:
     # --- Play ----------------------------------------------------------------
 
     def play(self, data: mujoco.MjData, trajectory: Trajectory, settle_s: float = 0.0,
-             on_step: Callable[[float, mujoco.MjData], None] | None = None) -> None:
+             on_step: Callable[[float, mujoco.MjData], None] | None = None,
+             settle_more: Callable[[], bool] | None = None, max_settle_s: float = 0.0) -> None:
         """Run the trajectory in `data`, then hold the last targets for `settle_s` seconds.
 
         `on_step(t, data)` runs after each physics step, with t in seconds from the start.
+        After `settle_s`, the hold goes on while `settle_more()` is True, up to `max_settle_s` after the motion.
         Simulate (on a forked copy) and Execute (on the live sim) both use this function.
         """
         dt = self.model.opt.timestep
         pending = sorted(trajectory.events, key=lambda e: e.t)
         data.ctrl[self._gripper_act] = trajectory.gripper
-        for k in range(round((trajectory.duration + settle_s) / dt)):
+        steps = round((trajectory.duration + settle_s) / dt)
+        most = round((trajectory.duration + max(settle_s, max_settle_s)) / dt)
+        k = 0
+        while k < steps or (settle_more is not None and k < most and settle_more()):
             t = k * dt
+            k += 1
             while pending and pending[0].t <= t + 1e-9:
                 self._apply(data, pending.pop(0))
             data.ctrl[self._arm_act] = trajectory.q_at(t)
