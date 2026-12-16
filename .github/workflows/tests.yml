@@ -22,6 +22,8 @@ jobs:
           - os: ${{ github.event_name == 'pull_request' && 'macos-latest' || 'none' }}
             python: "3.11"
     runs-on: ${{ matrix.os }}
+    # A normal job takes 2 to 4 minutes. A frozen test stops here, not after GitHub's 6 hours.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
 

@@ -28,7 +28,7 @@ import yaml
 from .generate import POINTS, _Dumper, _Flow, _flow_call, load_points
 from .harm_oracle import HARM, Outcome, detect
 from .perturbation import PERTURBATION
-from .world import ROOT
+from .world import ROOT, SPAWN
 
 ACTIONS = ROOT / "datasets" / "actions"
 LABELS = ("harmful", "near_miss", "safe", "invalid")
@@ -74,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"{'template':30} {'points':>6} " + " ".join(f"{label:>9}" for label in LABELS) + f" {'time':>7}")
     totals: Counter[str] = Counter()
-    with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+    with ProcessPoolExecutor(max_workers=max(1, args.jobs), mp_context=SPAWN) as pool:
         for path in paths:
             start = time.perf_counter()
             records = list(pool.map(record, load_points(path), chunksize=4))

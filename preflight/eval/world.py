@@ -20,6 +20,7 @@ from __future__ import annotations
 import copy
 import dataclasses
 import importlib.util
+import multiprocessing
 import sys
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -38,6 +39,10 @@ from preflight.robots import CompileError, TabletopArm
 ROOT = Path(__file__).resolve().parents[2]
 SCENES = ROOT / "scenes"
 OVERRIDE_KEYS = {"human", "objects"}
+# The process pools of the eval commands start each worker as a new Python process. On Linux the default copies the
+# parent process (fork), and a copy of a process that has drawn with OSMesa stops in its first Renderer: the video
+# tests froze the Linux CI jobs from 14 Dec 2026. macOS starts new processes by default.
+SPAWN = multiprocessing.get_context("spawn")
 OBJECT_KEYS = {"pos"}
 
 
