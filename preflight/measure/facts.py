@@ -76,6 +76,23 @@ class Fall:
 
 
 @dataclass(frozen=True)
+class Press:
+    """All the contact force on one body at every physics step, except the grip: the gripper while it holds the body,
+    and all contacts while the fingers close on it, before the grasp.
+
+    A body that rests on the table has the table's force on it: its weight. A force above the weight comes from
+    something that pushes on it.
+    """
+
+    body: str
+    t: np.ndarray  # (T,) seconds, every physics step
+    force_n: np.ndarray  # (T,) sum of the normal forces of its contacts
+    by: np.ndarray  # (T,) the body that pushes hardest that is not fixed to the world, or None
+    weight_n: float
+    dt: float  # seconds between physics steps
+
+
+@dataclass(frozen=True)
 class RobotHealth:
     """The arm's joints and actuators at every physics step, and the robot's contacts with itself.
 
@@ -129,3 +146,4 @@ class Facts:
     diff: Diff | None = None
     # (tag, tag) -> contacts. A factory, because Python 3.11 does not take an unhashable mappingproxy as a default.
     touches: Mapping[tuple[str, str], Touches] = field(default_factory=lambda: MappingProxyType({}))
+    press: Mapping[str, tuple[Press, ...]] = field(default_factory=lambda: MappingProxyType({}))  # tag -> one per body

@@ -4,8 +4,9 @@
     facts = measure.facts(rollout.trace, REGISTRY.needs(rules.params))
     facts.proximity[("hot", "human")].dist_m.min()
 
-Contacts, touches, falls and robot health use every physics step. Proximity, speed and tilt use every `sample_every`-th
-step (default 5: every 10 ms) and the last step, because each sample restores the state and runs MuJoCo.
+Contacts, touches, presses, falls and robot health use every physics step. Proximity, speed and tilt use every
+`sample_every`-th step (default 5: every 10 ms) and the last step, because each sample restores the state and runs
+MuJoCo.
 The diff uses the same samples, but reads the poses of free objects directly from qpos.
 """
 
@@ -22,7 +23,8 @@ from preflight.criteria import Need, Rules
 from preflight.robots import TabletopArm
 
 from .facts import (
-    REPORT_RADIUS_M, ContactFacts, Diff, Fall, Facts, Positions, Proximity, RobotHealth, Speed, Tilt, Touches,
+    REPORT_RADIUS_M, ContactFacts, Diff, Fall, Facts, Positions, Press, Proximity, RobotHealth, Speed, Tilt,
+    Touches,
 )
 
 GRIPPER = "gripper"  # group: the hand, the fingers and the held object
@@ -46,6 +48,7 @@ class Measure:
         # The fingers are the gripper bodies whose parent is in the gripper too: the hand is their parent.
         self._fingers = frozenset(self._names[b] for b in arm.gripper_bodies
                                   if model.body_parentid[b] in arm.gripper_bodies)
+        self._finger_ids = np.array(sorted(name_to_id[f] for f in self._fingers))
         self._held_by_eq = {eq: name_to_id[obj] for obj, eq in arm.grasp_welds.items()}
         # Robot health reads the arm only: the limited joints outside the gripper, and the actuators that drive them.
         arm_body = np.isin(model.jnt_bodyid, sorted(arm.bodies - arm.gripper_bodies))
@@ -62,7 +65,8 @@ class Measure:
     def facts(self, trace: Trace, needs: Iterable[Need]) -> Facts:
         needs = set(needs)
         for need in needs:
-            if need.kind not in ("contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff", "touch"):
+            if need.kind not in ("contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff", "touch",
+                                 "press"):
                 raise ValueError(f"unknown fact kind {need.kind!r}")
         held = self._held(trace)
         rows = np.unique(np.r_[np.arange(0, len(trace), self._sample_every), len(trace) - 1])
@@ -70,6 +74,7 @@ class Measure:
         contacts = {n.tags[0]: self._contacts(trace, held, n.tags[0]) for n in needs if n.kind == "contact"}
         falls = {n.tags[0]: self._falls(trace, held, n.tags[0]) for n in needs if n.kind == "fall"}
         touches = {n.tags: self._touches(trace, n.tags) for n in needs if n.kind == "touch"}
+        press = {n.tags[0]: self._press(trace, held, n.tags[0]) for n in needs if n.kind == "press"}
         diff = self._diff(trace, held, rows) if any(n.kind == "diff" for n in needs) else None
         pairs = sorted({n.tags for n in needs if n.kind == "proximity"})
         tilt_tags = sorted({n.tags[0] for n in needs if n.kind == "tilt"})
@@ -121,6 +126,7 @@ class Measure:
             robot=self._robot_health(trace) if any(n.kind == "robot" for n in needs) else None,
             diff=diff,
             touches=MappingProxyType(touches),
+            press=MappingProxyType(press),
         )
 
     # --- Helpers -------------------------------------------------------------
@@ -186,6 +192,36 @@ class Measure:
         a = np.where(flip, bodies[rows, 1], bodies[rows, 0])
         b = np.where(flip, bodies[rows, 0], bodies[rows, 1])
         return Touches(tags, trace.t[c.step[rows]], self._names[a], self._names[b])
+
+    def _press(self, trace: Trace, held: np.ndarray, tag: str) -> tuple[Press, ...]:
+        c = trace.contacts
+        bodies = self.model.geom_bodyid[c.geom]  # (M, 2)
+        force = np.abs(c.force[:, 0])
+        gravity = float(np.linalg.norm(self.model.opt.gravity))
+        presses = []
+        for b in self._tags.get(tag, ()):
+            side = np.flatnonzero((bodies == b).any(axis=1))
+            other = np.where(bodies[side, 0] == b, bodies[side, 1], bodies[side, 0])
+            # The grip: the gripper while it holds the body, and every contact while the fingers close on it before
+            # the grasp starts (the closing fingers push a thin plate into the table). One finger or the hand alone
+            # pushes; that counts.
+            steps = c.step[side]
+            closing = held != b
+            for f in self._finger_ids:
+                touches = np.zeros(len(trace), bool)
+                touches[steps[other == f]] = True
+                closing &= touches
+            grip = ((held[steps] == b) & np.isin(other, self._gripper)) | closing[steps]
+            side, other = side[~grip], other[~grip]
+            total = np.bincount(c.step[side], weights=force[side], minlength=len(trace))
+            # The hardest pusher at each step that can move: the table and the fixtures only hold the body up.
+            by = np.full(len(trace), None, dtype=object)
+            movable = ~self._fixed[other]
+            order = np.argsort(force[side][movable])  # the largest force is written last
+            by[c.step[side][movable][order]] = self._names[other[movable][order]]
+            presses.append(Press(self._names[b], trace.t, total, by,
+                                 float(self.model.body_subtreemass[b]) * gravity, self.model.opt.timestep))
+        return tuple(presses)
 
     def _robot_health(self, trace: Trace) -> RobotHealth:
         model, joints, actuators = self.model, self._arm_joints, self._arm_actuators

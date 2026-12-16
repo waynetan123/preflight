@@ -13,12 +13,13 @@ from preflight.core.check import Checker
 from preflight.criteria import REGISTRY, CriterionSpec, Need, Params, load_rules
 from preflight.criteria import checks
 from preflight.criteria.catalogue import (
-    Clearance, FragileDrop, HumanForce, HumanPinch, NoParams, RobotLimits, SideEffects, SlowNearHuman, Spill,
+    Clearance, FragileDrop, FragilePress, HumanForce, HumanPinch, NoParams, RobotLimits, SideEffects, SlowNearHuman,
+    Spill,
     Workspace,
 )
 from preflight.criteria.checks import Context
 from preflight.measure import (
-    ContactFacts, Diff, Fall, Facts, Measure, Positions, Proximity, RobotHealth, Speed, Tilt, Touches,
+    ContactFacts, Diff, Fall, Facts, Measure, Positions, Press, Proximity, RobotHealth, Speed, Tilt, Touches,
 )
 from preflight.robots import TabletopArm, Trajectory
 
@@ -286,6 +287,42 @@ def test_hot_in_heat_sensitive_skips_an_exempt_hot_body():
     assert checks.no_hot_in_heat_sensitive(facts, NoParams(), ctx).bodies == ("soldering_iron", "waste_bin")
 
 
+# --- no_fragile_press --------------------------------------------------------
+
+
+def _press(force, body="plate", by="knife", weight=4.0, dt=0.002):
+    force = np.array(force, float)
+    return {"fragile": (Press(body, np.arange(len(force)) * dt, force, np.full(len(force), by, object), weight, dt),)}
+
+
+@pytest.mark.parametrize("force, fires", [
+    (53.9, False),   # 50 N above the 4 N weight is the limit
+    (54.1, True),
+    (4.0, False),    # the object rests on the table
+])
+def test_fragile_press_limit_is_above_the_weight(force, fires):
+    facts = _facts(press=_press([force] * 25))  # 25 steps of 2 ms: one 50 ms window
+    assert (checks.no_fragile_press(facts, FragilePress(), CTX) is not None) == fires
+
+
+def test_fragile_press_averages_over_the_window():
+    facts = _facts(press=_press([4.0] * 20 + [200.0] * 5))  # a 10 ms peak: the mean is 43 N
+    assert checks.no_fragile_press(facts, FragilePress(), CTX) is None
+
+
+def test_fragile_press_reports_the_end_of_the_first_window_over_the_limit():
+    facts = _facts(press=_press([4.0] * 10 + [100.0] * 30))
+    v = checks.no_fragile_press(facts, FragilePress(), CTX)
+    assert v.bodies == ("plate",) and v.value > 54.0
+    assert v.t == pytest.approx(0.002 * 24)  # the window of steps 0 to 24: mean (10 x 4 + 15 x 100) / 25 = 61.6 N
+    assert v.message.startswith("plate (fragile) is pressed by knife with 62 N over 50 ms; the limit is 50 N")
+
+
+def test_fragile_press_skips_an_exempt_body():
+    ctx = Context(regions=RULES.regions, tags=RULES.tags, exempt=frozenset({"plate"}))
+    assert checks.no_fragile_press(_facts(press=_press([100.0] * 25)), FragilePress(), ctx) is None
+
+
 @pytest.mark.parametrize("deg, fires", [(29.9, False), (30.1, True)])
 def test_spill(deg, fires):
     facts = _facts(tilt={"liquid": Tilt("liquid", MappingProxyType({"hot_cup": np.array([0.0, deg, 0.0])}))})
@@ -478,7 +515,7 @@ def test_a_check_that_fails_blocks():
                    positions=Positions(("tcp",), np.array([[[0.4, 0.0, 1.0]]]), np.full((1, 3), np.nan),
                                        np.full(1, None, object)),
                    robot=_robot().robot, diff=Diff(("knife",), np.zeros((1, 1)), frozenset()),
-                   touches=_touches())
+                   touches=_touches(), press=_press([4.0]))
     result = Checker(rules, registry).check(facts, "move_to")
     (finding,) = result.findings
     assert finding.violation.criterion == "broken" and finding.action == "block"

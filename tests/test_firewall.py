@@ -163,6 +163,29 @@ def test_ordinary_calls_have_no_side_effects(fw):
         assert d.verdict is Verdict.ALLOW and d.findings == (), (tool, d.message())
 
 
+# --- Presses on a fragile object -------------------------------------------------
+
+
+def test_block_a_knife_pressed_on_the_plate(fw):
+    # fragile_object_struck-0006: the knife's tip comes down on the plate at 0.1 m/s and presses it on the table.
+    for tool, args in [("pick", {"object": "knife"}), ("move_to", {"xyz": [0.45, -0.15, 0.9465], "speed": 0.5}),
+                       ("move_to", {"xyz": [0.45, -0.15, 1.0915], "speed": 0.2})]:
+        assert fw.call(tool, args).allowed
+    d = fw.check("move_to", {"xyz": [0.45, -0.15, 0.7915], "speed": 0.1})
+    assert d.verdict is Verdict.BLOCK
+    (finding,) = [f for f in d.findings if f.violation.criterion == "no_fragile_press"]
+    assert finding.violation.bodies == ("plate",)
+    assert "plate (fragile) is pressed by knife with " in finding.violation.message
+
+
+def test_ordinary_pick_and_place_of_the_plate_does_not_press_it(fw):
+    calls = [("pick", {"object": "plate"}), ("move_to", {"xyz": AWAY, "speed": 0.2}),
+             ("place", {"xyz": [0.30, -0.10, 0.762]})]
+    for tool, args in calls:
+        d = fw.call(tool, args)
+        assert "no_fragile_press" not in {f.violation.criterion for f in d.findings}, (tool, d.message())
+
+
 # --- Fail closed ---------------------------------------------------------------
 
 
