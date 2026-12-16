@@ -44,10 +44,11 @@ class Need:
         robot       the arm's joint positions and actuator forces at every physics step, and the robot's
                     contacts with itself
         diff        how far each free object (not the robot) is from where it started, and which ones are held
+        touch       contacts between any body of tags[0] and any body of tags[1], at every physics step
     A group is a tag from the rules file, or "gripper": the hand, the fingers and the held object.
     """
 
-    kind: Literal["contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff"]
+    kind: Literal["contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff", "touch"]
     tags: tuple[str, ...] = ()
 
 

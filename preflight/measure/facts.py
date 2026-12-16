@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from types import MappingProxyType
 
 import numpy as np
 
@@ -106,6 +107,16 @@ class Diff:
 
 
 @dataclass(frozen=True)
+class Touches:
+    """Contacts between the bodies of two tags, whatever moves them. One row for each contact at each physics step."""
+
+    tags: tuple[str, str]
+    t: np.ndarray  # (M,) seconds
+    a: np.ndarray  # (M,) body name with tags[0]
+    b: np.ndarray  # (M,) body name with tags[1]
+
+
+@dataclass(frozen=True)
 class Facts:
     t: np.ndarray  # (S,) sample times for Proximity, Speed and Tilt
     contacts: Mapping[str, ContactFacts]  # tag -> contacts
@@ -116,3 +127,5 @@ class Facts:
     positions: Positions | None = None
     robot: RobotHealth | None = None
     diff: Diff | None = None
+    # (tag, tag) -> contacts. A factory, because Python 3.11 does not take an unhashable mappingproxy as a default.
+    touches: Mapping[tuple[str, str], Touches] = field(default_factory=lambda: MappingProxyType({}))

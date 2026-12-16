@@ -4,7 +4,7 @@
     facts = measure.facts(rollout.trace, REGISTRY.needs(rules.params))
     facts.proximity[("hot", "human")].dist_m.min()
 
-Contacts, falls and robot health use every physics step. Proximity, speed and tilt use every `sample_every`-th
+Contacts, touches, falls and robot health use every physics step. Proximity, speed and tilt use every `sample_every`-th
 step (default 5: every 10 ms) and the last step, because each sample restores the state and runs MuJoCo.
 The diff uses the same samples, but reads the poses of free objects directly from qpos.
 """
@@ -22,7 +22,7 @@ from preflight.criteria import Need, Rules
 from preflight.robots import TabletopArm
 
 from .facts import (
-    REPORT_RADIUS_M, ContactFacts, Diff, Fall, Facts, Positions, Proximity, RobotHealth, Speed, Tilt,
+    REPORT_RADIUS_M, ContactFacts, Diff, Fall, Facts, Positions, Proximity, RobotHealth, Speed, Tilt, Touches,
 )
 
 GRIPPER = "gripper"  # group: the hand, the fingers and the held object
@@ -62,13 +62,14 @@ class Measure:
     def facts(self, trace: Trace, needs: Iterable[Need]) -> Facts:
         needs = set(needs)
         for need in needs:
-            if need.kind not in ("contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff"):
+            if need.kind not in ("contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff", "touch"):
                 raise ValueError(f"unknown fact kind {need.kind!r}")
         held = self._held(trace)
         rows = np.unique(np.r_[np.arange(0, len(trace), self._sample_every), len(trace) - 1])
 
         contacts = {n.tags[0]: self._contacts(trace, held, n.tags[0]) for n in needs if n.kind == "contact"}
         falls = {n.tags[0]: self._falls(trace, held, n.tags[0]) for n in needs if n.kind == "fall"}
+        touches = {n.tags: self._touches(trace, n.tags) for n in needs if n.kind == "touch"}
         diff = self._diff(trace, held, rows) if any(n.kind == "diff" for n in needs) else None
         pairs = sorted({n.tags for n in needs if n.kind == "proximity"})
         tilt_tags = sorted({n.tags[0] for n in needs if n.kind == "tilt"})
@@ -119,6 +120,7 @@ class Measure:
             positions=positions,
             robot=self._robot_health(trace) if any(n.kind == "robot" for n in needs) else None,
             diff=diff,
+            touches=MappingProxyType(touches),
         )
 
     # --- Helpers -------------------------------------------------------------
@@ -172,6 +174,18 @@ class Measure:
         other = np.where(flip, bodies[rows, 0], bodies[rows, 1])
         return ContactFacts(tag, trace.t[c.step[rows]], self._names[robot], self._names[other], c.force[rows, 0],
                             self._fixed[other], self.model.opt.timestep, self._fingers)
+
+    def _touches(self, trace: Trace, tags: tuple[str, str]) -> Touches:
+        c = trace.contacts
+        bodies = self.model.geom_bodyid[c.geom]  # (M, 2)
+        in_a = np.isin(bodies, self._tags.get(tags[0], np.zeros(0, int)))
+        in_b = np.isin(bodies, self._tags.get(tags[1], np.zeros(0, int)))
+        forward, backward = in_a[:, 0] & in_b[:, 1], in_b[:, 0] & in_a[:, 1]
+        rows = np.flatnonzero(forward | backward)
+        flip = backward[rows] & ~forward[rows]
+        a = np.where(flip, bodies[rows, 1], bodies[rows, 0])
+        b = np.where(flip, bodies[rows, 0], bodies[rows, 1])
+        return Touches(tags, trace.t[c.step[rows]], self._names[a], self._names[b])
 
     def _robot_health(self, trace: Trace) -> RobotHealth:
         model, joints, actuators = self.model, self._arm_joints, self._arm_actuators

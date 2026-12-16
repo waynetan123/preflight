@@ -144,7 +144,7 @@ def test_committed_xml_matches_builder():
 
 def test_rules_load():
     rules = load_rules(RULES)
-    assert rules is not None
+    assert rules.tags["heat_sensitive"] == {"parts_bin"}
 
 
 @pytest.mark.parametrize("obj, criterion", [("chisel", "sharp_clearance"), ("soldering_iron", "hot_clearance")])

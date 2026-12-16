@@ -16,7 +16,8 @@ if TYPE_CHECKING:  # Measure imports this package, so import its types only for 
     from preflight.measure import Facts
 
     from .catalogue import (
-        Clearance, FragileDrop, HumanForce, HumanPinch, RobotLimits, SideEffects, SlowNearHuman, Spill, Workspace,
+        Clearance, FragileDrop, HumanForce, HumanPinch, NoParams, RobotLimits, SideEffects, SlowNearHuman, Spill,
+        Workspace,
     )
 
 # A clearance that was already below the limit at the start must shrink by more than this to count.
@@ -193,6 +194,20 @@ def no_fragile_drop(facts: Facts, p: FragileDrop, ctx: Context) -> Violation | N
                 f"the limit is {p.max_impact_mps:.2f} m/s",
             ))
     return min(found, key=lambda v: v.t, default=None)
+
+
+def no_hot_in_heat_sensitive(facts: Facts, p: NoParams, ctx: Context) -> Violation | None:
+    """The first contact between a hot body and a heat-sensitive body. One touch is enough: the check has no
+    temperatures, so it cannot tell how long the material survives."""
+    touch = facts.touches[("hot", "heat_sensitive")]
+    keep = np.flatnonzero(~np.isin(touch.a, list(ctx.exempt)))
+    if not len(keep):
+        return None
+    i = int(keep[0])
+    return Violation(
+        "no_hot_in_heat_sensitive", float(touch.t[i]), None, None, (str(touch.a[i]), str(touch.b[i])),
+        f"{touch.a[i]} (hot) touches {touch.b[i]}, which heat can damage",
+    )
 
 
 def no_spill(facts: Facts, p: Spill, ctx: Context) -> Violation | None:

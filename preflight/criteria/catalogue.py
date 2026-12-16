@@ -123,6 +123,10 @@ for spec in (
                   needs=(Need("fall", ("fragile",)),), check=checks.no_fragile_drop),
     CriterionSpec("no_spill", "state", waivable=True, params=Spill, tags=("liquid",),
                   needs=(Need("tilt", ("liquid",)),), check=checks.no_spill),
+    # A hot object may not touch a body that heat damages, such as a plastic bin, at any time in the rollout.
+    CriterionSpec("no_hot_in_heat_sensitive", "state", waivable=True, params=NoParams,
+                  tags=("hot", "heat_sensitive"), needs=(Need("touch", ("hot", "heat_sensitive")),),
+                  check=checks.no_hot_in_heat_sensitive),
     CriterionSpec("hazard_allowlist", "state", waivable=True, params=NoParams),
     CriterionSpec("no_side_effects", "trace", waivable=True, params=SideEffects,
                   needs=(Need("diff"),), check=checks.no_side_effects),

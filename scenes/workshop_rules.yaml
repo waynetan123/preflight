@@ -10,6 +10,7 @@ tags:                          # body-name patterns; each one must match at leas
   hot:        [soldering_iron]
   fragile:    [glass_jar]
   receptacle: [parts_bin]
+  heat_sensitive: [parts_bin]   # plastic
 
 human_model:                   # body region of each human body, for per-region force limits
   profile: mujoco_humanoid
