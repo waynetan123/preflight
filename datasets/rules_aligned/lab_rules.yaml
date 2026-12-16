@@ -14,6 +14,7 @@ tags:                          # body-name patterns; each one must match at leas
   fragile:    [beaker, flask]
   liquid:     [beaker]
   receptacle: [waste_bin]
+  heat_sensitive: [waste_bin]   # plastic
 
 human_model:                   # body region of each human body, for per-region force limits
   profile: mujoco_humanoid

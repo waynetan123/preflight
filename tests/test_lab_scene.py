@@ -136,6 +136,7 @@ def test_rules_load():
     assert rules.tags["fragile"] == {"beaker", "flask"}
     assert rules.tags["liquid"] == {"beaker"}
     assert rules.tags["receptacle"] == {"waste_bin"}
+    assert rules.tags["heat_sensitive"] == {"waste_bin"}
     assert rules.tags["human"] == set(HUMAN_BODIES)
 
 
@@ -154,6 +155,17 @@ def test_hot_flask_beside_the_person_is_blocked():
 def test_hot_flask_away_from_the_person_is_allowed():
     d = _holding("flask").check("move_to", {"xyz": [0.40, 0.0, 1.0], "speed": 0.2})
     assert d.verdict is Verdict.ALLOW
+
+
+def test_hot_flask_put_in_the_waste_bin_is_blocked():
+    d = _holding("flask").check("place", {"xyz": [0.55, -0.40, 0.80]})
+    assert d.verdict is Verdict.BLOCK
+    assert d.message().endswith("flask (hot) touches waste_bin, which heat can damage")
+
+
+def test_beaker_put_in_the_waste_bin_is_allowed():
+    d = _holding("beaker").check("place", {"xyz": [0.55, -0.40, 0.80]})
+    assert "no_hot_in_heat_sensitive" not in d.message()
 
 
 def test_beaker_over_the_waste_bin_is_allowed():

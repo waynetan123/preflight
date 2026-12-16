@@ -83,7 +83,7 @@ def test_unknown_key(tmp_path):
 
 def test_unknown_tag(tmp_path):
     problem = _one_problem(tmp_path, lambda r: r["tags"].update(pointy=["knife"]))
-    assert problem.startswith("tags.pointy: unknown tag 'pointy'; known tags: fragile, hot, human")
+    assert problem.startswith("tags.pointy: unknown tag 'pointy'; known tags: fragile, heat_sensitive, hot, human")
 
 
 def test_negative_threshold(tmp_path):
