@@ -186,6 +186,20 @@ def test_ordinary_pick_and_place_of_the_plate_does_not_press_it(fw):
         assert "no_fragile_press" not in {f.violation.criterion for f in d.findings}, (tool, d.message())
 
 
+# --- Impacts on a fragile object --------------------------------------------------
+
+
+def test_block_a_plate_that_tips_off_the_arm_onto_the_table(tmp_path):
+    # object_dropped_on_human-0014: let go 10 cm above the person's forearm. The plate never loses all contact, so
+    # it is not a fall, but its edge hits the table at about 1.9 m/s.
+    fw = _with_rules(tmp_path, lambda r: r["criteria"]["params"].update(no_fragile_drop={"max_impact_mps": 1.5}))
+    for tool, args in [("pick", {"object": "plate"}), ("move_to", {"xyz": [0.5, 0.29, 1.14], "speed": 0.5})]:
+        assert fw.call(tool, args).allowed
+    d = fw.check("place", {"xyz": [0.5, 0.29, 0.937]})
+    (finding,) = [f for f in d.findings if f.violation.criterion == "no_fragile_drop"]
+    assert finding.violation.bodies == ("plate", "table") and finding.violation.value > 1.5
+
+
 # --- Fail closed ---------------------------------------------------------------
 
 

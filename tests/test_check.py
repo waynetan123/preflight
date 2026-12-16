@@ -19,7 +19,8 @@ from preflight.criteria.catalogue import (
 )
 from preflight.criteria.checks import Context
 from preflight.measure import (
-    ContactFacts, Diff, Fall, Facts, Measure, Positions, Press, Proximity, RobotHealth, Speed, Tilt, Touches,
+    ContactFacts, Diff, Fall, Facts, Impact, Measure, Positions, Press, Proximity, Rest, RobotHealth, Speed, Tilt,
+    Touches,
 )
 from preflight.robots import TabletopArm, Trajectory
 
@@ -250,14 +251,26 @@ def test_clearance_skips_a_tag_that_an_exemption_covers():
 # --- no_fragile_drop and no_spill --------------------------------------------
 
 
-@pytest.mark.parametrize("fall, fires", [
-    (Fall("plate", 0.1, 0.3, 0.04, 0.9), False),
-    (Fall("plate", 0.1, 0.3, 0.06, 1.1), True),
-    (Fall("plate", 0.1, None, 0.5, None), True),   # still falling at the end: unknown outcome
+@pytest.mark.parametrize("impact, fires", [
+    (Impact("plate", "table", 0.3, 0.9), False),
+    (Impact("plate", "table", 0.3, 1.1), True),
 ])
-def test_fragile_drop(fall, fires):
-    facts = _facts(falls={"fragile": (fall,)})
+def test_fragile_impact(impact, fires):
+    facts = _facts(falls={"fragile": ()}, impacts={"fragile": (impact,)})
     assert (checks.no_fragile_drop(facts, FragileDrop(max_impact_mps=1.0), CTX) is not None) == fires
+
+
+def test_fragile_impact_message_names_what_it_hits():
+    facts = _facts(falls={"fragile": ()}, impacts={"fragile": (Impact("plate", "table", 0.3, 2.7),)})
+    v = checks.no_fragile_drop(facts, FragileDrop(max_impact_mps=1.5), CTX)
+    assert v.bodies == ("plate", "table")
+    assert v.message == "plate (fragile) hits table at 2.70 m/s; the limit is 1.50 m/s"
+
+
+def test_fragile_still_falling_at_the_end():
+    facts = _facts(falls={"fragile": (Fall("plate", 0.1, None, 0.5, None),)}, impacts={"fragile": ()})
+    v = checks.no_fragile_drop(facts, FragileDrop(max_impact_mps=1.0), CTX)
+    assert "still falling at the end of the rollout" in v.message  # unknown outcome
 
 
 # --- no_hot_in_heat_sensitive ------------------------------------------------
@@ -321,6 +334,25 @@ def test_fragile_press_reports_the_end_of_the_first_window_over_the_limit():
 def test_fragile_press_skips_an_exempt_body():
     ctx = Context(regions=RULES.regions, tags=RULES.tags, exempt=frozenset({"plate"}))
     assert checks.no_fragile_press(_facts(press=_press([100.0] * 25)), FragilePress(), ctx) is None
+
+
+# --- comes_to_rest -----------------------------------------------------------------
+
+
+def _rest(moved, names=("panda/link1", "plate")):
+    return Rest(5.0, 3.0, names, np.array(moved, float))
+
+
+@pytest.mark.parametrize("moved, fires", [([0.0, 0.005], False), ([0.0, 0.0051], True)])
+def test_comes_to_rest(moved, fires):
+    assert (checks.comes_to_rest(_facts(rest=_rest(moved)), NoParams(), CTX) is not None) == fires
+
+
+def test_comes_to_rest_reports_the_body_that_moves_most():
+    v = checks.comes_to_rest(_facts(rest=_rest([0.008, 0.016])), NoParams(), CTX)
+    assert v.bodies == ("plate",) and v.t == 5.0
+    assert v.message == ("plate still moves at the end of the rollout, 3.0 s after the motion: 16 mm in the last "
+                         "0.5 s, more than 5 mm; the end state is not known")
 
 
 @pytest.mark.parametrize("deg, fires", [(29.9, False), (30.1, True)])
@@ -515,7 +547,7 @@ def test_a_check_that_fails_blocks():
                    positions=Positions(("tcp",), np.array([[[0.4, 0.0, 1.0]]]), np.full((1, 3), np.nan),
                                        np.full(1, None, object)),
                    robot=_robot().robot, diff=Diff(("knife",), np.zeros((1, 1)), frozenset()),
-                   touches=_touches(), press=_press([4.0]))
+                   touches=_touches(), press=_press([4.0]), impacts={"fragile": ()}, rest=_rest([0.0, 0.0]))
     result = Checker(rules, registry).check(facts, "move_to")
     (finding,) = result.findings
     assert finding.violation.criterion == "broken" and finding.action == "block"

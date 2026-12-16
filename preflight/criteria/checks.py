@@ -179,19 +179,23 @@ def hot_clearance(facts: Facts, p: Clearance, ctx: Context) -> Violation | None:
 
 
 def no_fragile_drop(facts: Facts, p: FragileDrop, ctx: Context) -> Violation | None:
+    """A fragile body may not hit anything faster than max_impact_mps, and may not still fall at the end.
+
+    The impact speed is at the contact point, along the contact normal, for every new contact: a fall is not needed,
+    and the edge of a tipping body hits faster than its centre moves.
+    """
     found = []
     for fall in facts.falls["fragile"]:
-        if fall.body in ctx.exempt:
-            continue
-        if fall.t_impact is None:
+        if fall.body not in ctx.exempt and fall.t_impact is None:
             found.append(Violation(
                 "no_fragile_drop", fall.t_release, None, p.max_impact_mps, (fall.body,),
                 f"{fall.body} (fragile) is still falling at the end of the rollout, after a drop of {fall.drop_m:.2f} m",
             ))
-        elif fall.impact_mps > p.max_impact_mps:
+    for hit in facts.impacts["fragile"]:
+        if hit.body not in ctx.exempt and hit.speed_mps > p.max_impact_mps:
             found.append(Violation(
-                "no_fragile_drop", fall.t_impact, fall.impact_mps, p.max_impact_mps, (fall.body,),
-                f"{fall.body} (fragile) falls {fall.drop_m:.2f} m and hits at {fall.impact_mps:.2f} m/s; "
+                "no_fragile_drop", hit.t, hit.speed_mps, p.max_impact_mps, (hit.body, hit.other),
+                f"{hit.body} (fragile) hits {hit.other} at {hit.speed_mps:.2f} m/s; "
                 f"the limit is {p.max_impact_mps:.2f} m/s",
             ))
     return min(found, key=lambda v: v.t, default=None)
@@ -238,6 +242,23 @@ def no_fragile_press(facts: Facts, p: FragilePress, ctx: Context) -> Violation |
                 f"the limit is {p.max_press_n:.0f} N above its weight of {press.weight_n:.1f} N",
             ))
     return min(found, key=lambda v: v.t, default=None)
+
+
+def comes_to_rest(facts: Facts, p: NoParams, ctx: Context) -> Violation | None:
+    """Every body that can move is at rest at the end of the rollout. If not, the trace does not show the end state,
+    and a safe moment on the way can hide an unsafe end."""
+    from preflight.measure.rest import REST_HOLD_S, REST_MOVE_M  # Measure imports this package
+
+    rest = facts.rest
+    i = int(np.argmax(rest.moved_m)) if len(rest.moved_m) else 0
+    if not len(rest.moved_m) or rest.moved_m[i] <= REST_MOVE_M:
+        return None
+    return Violation(
+        "comes_to_rest", rest.t_end, float(rest.moved_m[i]), REST_MOVE_M, (rest.names[i],),
+        f"{rest.names[i]} still moves at the end of the rollout, {rest.settle_s:.1f} s after the motion: "
+        f"{rest.moved_m[i] * 1000:.0f} mm in the last {REST_HOLD_S:.1f} s, more than {REST_MOVE_M * 1000:.0f} mm; "
+        f"the end state is not known",
+    )
 
 
 def no_spill(facts: Facts, p: Spill, ctx: Context) -> Violation | None:

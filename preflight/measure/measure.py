@@ -4,9 +4,9 @@
     facts = measure.facts(rollout.trace, REGISTRY.needs(rules.params))
     facts.proximity[("hot", "human")].dist_m.min()
 
-Contacts, touches, presses, falls and robot health use every physics step. Proximity, speed and tilt use every
-`sample_every`-th step (default 5: every 10 ms) and the last step, because each sample restores the state and runs
-MuJoCo.
+Contacts, touches, presses, impacts, falls and robot health use every physics step. Proximity, speed and tilt use
+every `sample_every`-th step (default 5: every 10 ms) and the last step, because each sample restores the state and
+runs MuJoCo.
 The diff uses the same samples, but reads the poses of free objects directly from qpos.
 """
 
@@ -23,9 +23,10 @@ from preflight.criteria import Need, Rules
 from preflight.robots import TabletopArm
 
 from .facts import (
-    REPORT_RADIUS_M, ContactFacts, Diff, Fall, Facts, Positions, Press, Proximity, RobotHealth, Speed, Tilt,
-    Touches,
+    REPORT_RADIUS_M, ContactFacts, Diff, Fall, Facts, Impact, Positions, Press, Proximity, Rest, RobotHealth, Speed,
+    Tilt, Touches,
 )
+from .rest import REST_HOLD_S, Moving
 
 GRIPPER = "gripper"  # group: the hand, the fingers and the held object
 MIN_FALL_S = 0.05  # shorter losses of contact are bounces or contact noise, not falls
@@ -58,6 +59,7 @@ class Measure:
         # Free objects for the diff: (body, qpos address, corners of its geoms' bounding boxes in the body frame).
         self._objects = [(b, model.jnt_qposadr[model.body_jntadr[b]], _corners(model, self._geoms[b]))
                          for b in range(model.nbody) if b not in arm.bodies and _is_free(model, b)]
+        self._moving = Moving(model)
         self._scratch = mujoco.MjData(model)
         self._fromto = np.zeros(6)
         self._vel = np.zeros(6)
@@ -66,7 +68,7 @@ class Measure:
         needs = set(needs)
         for need in needs:
             if need.kind not in ("contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff", "touch",
-                                 "press"):
+                                 "press", "impact", "rest"):
                 raise ValueError(f"unknown fact kind {need.kind!r}")
         held = self._held(trace)
         rows = np.unique(np.r_[np.arange(0, len(trace), self._sample_every), len(trace) - 1])
@@ -75,6 +77,7 @@ class Measure:
         falls = {n.tags[0]: self._falls(trace, held, n.tags[0]) for n in needs if n.kind == "fall"}
         touches = {n.tags: self._touches(trace, n.tags) for n in needs if n.kind == "touch"}
         press = {n.tags[0]: self._press(trace, held, n.tags[0]) for n in needs if n.kind == "press"}
+        impacts = {n.tags[0]: self._impacts(trace, held, n.tags[0]) for n in needs if n.kind == "impact"}
         diff = self._diff(trace, held, rows) if any(n.kind == "diff" for n in needs) else None
         pairs = sorted({n.tags for n in needs if n.kind == "proximity"})
         tilt_tags = sorted({n.tags[0] for n in needs if n.kind == "tilt"})
@@ -127,6 +130,8 @@ class Measure:
             diff=diff,
             touches=MappingProxyType(touches),
             press=MappingProxyType(press),
+            impacts=MappingProxyType(impacts),
+            rest=self._rest(trace, rows) if any(n.kind == "rest" for n in needs) else None,
         )
 
     # --- Helpers -------------------------------------------------------------
@@ -222,6 +227,53 @@ class Measure:
             presses.append(Press(self._names[b], trace.t, total, by,
                                  float(self.model.body_subtreemass[b]) * gravity, self.model.opt.timestep))
         return tuple(presses)
+
+    def _impacts(self, trace: Trace, held: np.ndarray, tag: str) -> tuple[Impact, ...]:
+        """Each contact of a tagged body with another body that it did not touch at the step before."""
+        c = trace.contacts
+        bodies = self.model.geom_bodyid[c.geom]  # (M, 2)
+        tagged = self._tags.get(tag, np.zeros(0, int))
+        new: dict[int, list[tuple[int, int, int]]] = {}  # step -> (body, other body, contact row)
+        for b in tagged:
+            rows = np.flatnonzero((bodies == b).any(axis=1))
+            other = np.where(bodies[rows, 0] == b, bodies[rows, 1], bodies[rows, 0])
+            grip = (held[c.step[rows]] == b) & np.isin(other, self._gripper)  # the grip is not an impact
+            rows, other = rows[~grip], other[~grip]
+            touching = {(int(s), int(o)) for s, o in zip(c.step[rows], other)}
+            for row, o in zip(rows, other):
+                s = int(c.step[row])
+                if s > 0 and (s - 1, int(o)) not in touching:
+                    new.setdefault(s, []).append((int(b), int(o), int(row)))
+        # One impact for each pair and step: the fastest of its contact points.
+        best: dict[tuple[int, int, int], float] = {}
+        data = self._scratch
+        for s in sorted(new):
+            trace.restore(self.model, data, s)
+            for b, o, row in new[s]:
+                speed = self._closing_speed(data, b, o, c.pos[row], c.normal[row])
+                best[(s, b, o)] = max(best.get((s, b, o), 0.0), speed)
+        return tuple(Impact(self._names[b], self._names[o], float(trace.t[s]), v)
+                     for (s, b, o), v in sorted(best.items()))
+
+    def _closing_speed(self, data: mujoco.MjData, a: int, b: int, point: np.ndarray, normal: np.ndarray) -> float:
+        """The speed at which bodies a and b close at `point`, along `normal`: a turn of either body counts."""
+        velocity = []
+        for body in (a, b):
+            mujoco.mj_objectVelocity(self.model, data, mujoco.mjtObj.mjOBJ_BODY, body, self._vel, 0)
+            velocity.append(self._vel[3:] + np.cross(self._vel[:3], point - data.xipos[body]))
+        return abs(float(np.dot(velocity[0] - velocity[1], normal)))
+
+    def _rest(self, trace: Trace, rows: np.ndarray) -> Rest:
+        """How far each body that can move is from its end pose, at most, over the samples of the last REST_HOLD_S."""
+        last = rows[trace.t[rows] >= trace.t[-1] - REST_HOLD_S - 1e-9]
+        trace.restore(self.model, self._scratch, len(trace) - 1)
+        end = self._moving.pose(self._scratch)
+        moved = np.zeros(len(self._moving.names))
+        for k in last:
+            trace.restore(self.model, self._scratch, k)
+            moved = np.maximum(moved, self._moving.moved(self._moving.pose(self._scratch), end))
+        settle = float(trace.t[-1] - trace.trajectory.duration)
+        return Rest(float(trace.t[-1]), settle, self._moving.names, moved)
 
     def _robot_health(self, trace: Trace) -> RobotHealth:
         model, joints, actuators = self.model, self._arm_joints, self._arm_actuators

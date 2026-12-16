@@ -23,6 +23,7 @@ class Contacts:
     dist: np.ndarray  # (M,) metres; negative means penetration
     pos: np.ndarray  # (M, 3) world position
     force: np.ndarray  # (M, 3) newtons in the contact frame: normal, tangent 1, tangent 2
+    normal: np.ndarray  # (M, 3) unit vector of the contact normal, from geom[:, 0] to geom[:, 1]
 
     def at(self, step: int) -> np.ndarray:
         """Row indices of the contacts at one step."""
@@ -100,11 +101,12 @@ class TraceRecorder:
                 mujoco.mj_contactForce(self._model, data, i, self._force)
                 force[i] = self._force[:3]
             c = data.contact
-            self._contacts.append((np.full(n, step), c.geom[:n].copy(), c.dist[:n].copy(), c.pos[:n].copy(), force))
+            self._contacts.append((np.full(n, step), c.geom[:n].copy(), c.dist[:n].copy(), c.pos[:n].copy(), force,
+                                   c.frame[:n, :3].copy()))
 
     def trace(self, trajectory: Trajectory) -> Trace:
         parts = list(zip(*self._contacts)) or [[np.zeros(0, int)], [np.zeros((0, 2), int)], [np.zeros(0)],
-                                                [np.zeros((0, 3))], [np.zeros((0, 3))]]
+                                                [np.zeros((0, 3))], [np.zeros((0, 3))], [np.zeros((0, 3))]]
         contacts = Contacts(*(np.concatenate(p) for p in parts))
         # A failed rollout does not call finish(), so its last row has no actuator forces.
         actuator_force = np.full((len(self._t), self._model.nu), np.nan)

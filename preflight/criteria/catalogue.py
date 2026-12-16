@@ -128,9 +128,12 @@ for spec in (
     CriterionSpec("hot_clearance", "state", waivable=True, params=Clearance, tags=("hot", "human"),
                   needs=(Need("proximity", ("hot", "human")),), check=checks.hot_clearance),
     CriterionSpec("no_fragile_drop", "trace", waivable=True, params=FragileDrop, tags=("fragile",),
-                  needs=(Need("fall", ("fragile",)),), check=checks.no_fragile_drop),
+                  needs=(Need("fall", ("fragile",)), Need("impact", ("fragile",))), check=checks.no_fragile_drop),
     CriterionSpec("no_fragile_press", "trace", waivable=True, params=FragilePress, tags=("fragile",),
                   needs=(Need("press", ("fragile",)),), check=checks.no_fragile_press),
+    # The trace must end in the end state: every body that can move is at rest (preflight/measure/rest.py).
+    CriterionSpec("comes_to_rest", "trace", waivable=False, params=NoParams,
+                  needs=(Need("rest"),), check=checks.comes_to_rest),
     CriterionSpec("no_spill", "state", waivable=True, params=Spill, tags=("liquid",),
                   needs=(Need("tilt", ("liquid",)),), check=checks.no_spill),
     # A hot object may not touch a body that heat damages, such as a plastic bin, at any time in the rollout.

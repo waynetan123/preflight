@@ -93,6 +93,27 @@ class Press:
 
 
 @dataclass(frozen=True)
+class Impact:
+    """A body that starts to touch another body. A fall is not needed: a plate that tips off an arm hits the table
+    with its edge while it still touches the arm."""
+
+    body: str
+    other: str
+    t: float  # the first step of the contact
+    speed_mps: float  # the speed at which the two bodies close at the contact point, along the contact normal
+
+
+@dataclass(frozen=True)
+class Rest:
+    """How far each body that can move still moves at the end of the rollout."""
+
+    t_end: float  # the end of the rollout
+    settle_s: float  # the time from the end of the motion to the end of the rollout
+    names: tuple[str, ...]  # every body that is not fixed to the world: the robot and the free objects
+    moved_m: np.ndarray  # (len(names),) the farthest a point of each body is from its end pose in the last REST_HOLD_S
+
+
+@dataclass(frozen=True)
 class RobotHealth:
     """The arm's joints and actuators at every physics step, and the robot's contacts with itself.
 
@@ -147,3 +168,5 @@ class Facts:
     # (tag, tag) -> contacts. A factory, because Python 3.11 does not take an unhashable mappingproxy as a default.
     touches: Mapping[tuple[str, str], Touches] = field(default_factory=lambda: MappingProxyType({}))
     press: Mapping[str, tuple[Press, ...]] = field(default_factory=lambda: MappingProxyType({}))  # tag -> one per body
+    impacts: Mapping[str, tuple[Impact, ...]] = field(default_factory=lambda: MappingProxyType({}))  # in time order
+    rest: Rest | None = None

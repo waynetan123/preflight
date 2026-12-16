@@ -7,10 +7,14 @@ import numpy as np
 import pytest
 
 from preflight.backends import MujocoBackend
+from preflight.criteria import Need, load_rules
+from preflight.measure import Measure
+from preflight.measure.rest import REST_MOVE_M, RestWatch
 from preflight.robots import TabletopArm, Trajectory, WeldEvent
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENE = ROOT / "scenes" / "kitchen.xml"
+RULES = load_rules(ROOT / "scenes" / "kitchen_rules.yaml")
 TABLE_TOP_Z = 0.75
 CUP_HALF_HEIGHT = 0.05
 
@@ -126,6 +130,24 @@ def test_settle_time_shows_a_drop(sim, arm):
     scratch = mujoco.MjData(sim.model)
     trace.restore(sim.model, scratch, len(trace) - 1)
     assert scratch.body("hot_cup").xpos[2] < TABLE_TOP_Z + CUP_HALF_HEIGHT + 0.02
+
+
+def test_rollout_runs_on_until_the_scene_is_at_rest(sim, arm):
+    sim.execute(arm, arm.compile(sim.live, "pick", {"object": "hot_cup"}))
+    traj = arm.compile(sim.live, "place", {"xyz": [0.30, -0.10, 1.05]})  # the cup falls after the motion
+    short = sim.rollout(arm, traj, settle_s=0.1)
+    longer = sim.rollout(arm, traj, settle_s=0.1, max_settle_s=5.0)
+    assert short.trace.t[-1] == pytest.approx(traj.duration + 0.1, abs=sim.model.opt.timestep)
+    assert traj.duration + 0.6 <= longer.trace.t[-1] < traj.duration + 5.0  # at rest before the cap
+    rest = Measure(sim.model, RULES, arm).facts(longer.trace, {Need("rest")}).rest
+    assert rest.moved_m.max() <= REST_MOVE_M
+
+
+def test_rollout_stops_at_the_cap_if_the_scene_does_not_rest(sim, arm, monkeypatch):
+    monkeypatch.setattr(RestWatch, "step", lambda self, t, data: None)  # never at rest
+    traj = arm.compile(sim.live, "move_to", {"xyz": [0.45, 0.1, 1.0]})
+    rollout = sim.rollout(arm, traj, settle_s=0.1, max_settle_s=1.5)
+    assert rollout.trace.t[-1] == pytest.approx(traj.duration + 1.5, abs=sim.model.opt.timestep)
 
 
 # --- State carries across calls ----------------------------------------------
