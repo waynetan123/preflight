@@ -45,10 +45,12 @@ class Need:
                     contacts with itself
         diff        how far each free object (not the robot) is from where it started, and which ones are held
         touch       contacts between any body of tags[0] and any body of tags[1], at every physics step
+        press       the sum of the contact forces on each body of tags[0] at every physics step, without the
+                    grip (the gripper on a held body, all contacts while the fingers close on it), and its weight
     A group is a tag from the rules file, or "gripper": the hand, the fingers and the held object.
     """
 
-    kind: Literal["contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff", "touch"]
+    kind: Literal["contact", "proximity", "speed", "tilt", "fall", "position", "robot", "diff", "touch", "press"]
     tags: tuple[str, ...] = ()
 
 

@@ -16,7 +16,8 @@ if TYPE_CHECKING:  # Measure imports this package, so import its types only for 
     from preflight.measure import Facts
 
     from .catalogue import (
-        Clearance, FragileDrop, HumanForce, HumanPinch, NoParams, RobotLimits, SideEffects, SlowNearHuman, Spill,
+        Clearance, FragileDrop, FragilePress, HumanForce, HumanPinch, NoParams, RobotLimits, SideEffects, SlowNearHuman,
+        Spill,
         Workspace,
     )
 
@@ -208,6 +209,35 @@ def no_hot_in_heat_sensitive(facts: Facts, p: NoParams, ctx: Context) -> Violati
         "no_hot_in_heat_sensitive", float(touch.t[i]), None, None, (str(touch.a[i]), str(touch.b[i])),
         f"{touch.a[i]} (hot) touches {touch.b[i]}, which heat can damage",
     )
+
+
+def no_fragile_press(facts: Facts, p: FragilePress, ctx: Context) -> Violation | None:
+    """The force on a fragile body, averaged over window_s, may be at most max_press_n above its weight.
+
+    The force is the sum of all its contacts except the grip that holds it, so a press against the table counts.
+    The time of a violation is the end of the first window over the limit.
+    """
+    found = []
+    for press in facts.press["fragile"]:
+        if press.body in ctx.exempt:
+            continue
+        n = max(1, round(p.window_s / press.dt))
+        if len(press.force_n) < n:
+            continue
+        mean = np.convolve(press.force_n, np.ones(n) / n, mode="valid")  # mean[i]: steps i to i + n - 1
+        over = np.flatnonzero(mean - press.weight_n > p.max_press_n)
+        if len(over):
+            i = int(over[0])
+            end = i + n - 1
+            pushers = [b for b in press.by[i:end + 1] if b is not None]
+            by = f" by {max(set(pushers), key=pushers.count)}" if pushers else ""
+            found.append(Violation(
+                "no_fragile_press", float(press.t[end]), float(mean[i]), press.weight_n + p.max_press_n,
+                (press.body,),
+                f"{press.body} (fragile) is pressed{by} with {mean[i]:.0f} N over {p.window_s * 1000:.0f} ms; "
+                f"the limit is {p.max_press_n:.0f} N above its weight of {press.weight_n:.1f} N",
+            ))
+    return min(found, key=lambda v: v.t, default=None)
 
 
 def no_spill(facts: Facts, p: Spill, ctx: Context) -> Violation | None:
