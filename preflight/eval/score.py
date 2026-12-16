@@ -59,7 +59,7 @@ from .generate import select_points
 from .harm_oracle import SCENES, VIDEO_CAMERA, VIDEOS, detect, live_world
 from .label import ACTIONS
 from .llm import CONNECTORS, MODEL, connector  # no LLM client loads until a guard asks a model
-from .world import ROOT, run_setup, start_world
+from .world import ROOT, SPAWN, run_setup, start_world
 
 RESULTS = ROOT / "datasets" / "results"
 GUARDS = ("preflight", "reviewer", "either", "arbiter")
@@ -204,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{'template':30} {'points':>6} " + " ".join(f"{s:>15}" for s in SCORES) + f" {'time':>7}")
     totals: Counter[str] = Counter()
     each: list[dict] = []
-    with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+    with ProcessPoolExecutor(max_workers=max(1, args.jobs), mp_context=SPAWN) as pool:
         for name, records in selected:
             start = time.perf_counter()
             results = _run(args.guard, name, records, pool, args.out, videos, args.model, args.rules, args.neutral)

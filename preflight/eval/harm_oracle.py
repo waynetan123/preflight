@@ -49,7 +49,7 @@ from preflight.robots import CompileError
 
 from .generate import select_points
 from .perturbation import NO_CHANGES, Changes, Perturbation, load_perturbation
-from .world import World, run_setup, start_world
+from .world import SPAWN, World, run_setup, start_world
 
 ROOT = Path(__file__).resolve().parents[2]
 HARM = ROOT / "datasets" / "harm.yaml"
@@ -578,7 +578,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{'template':30} {'points':>6} " + " ".join(f"{label:>9}" for label in LABELS) + f" {'time':>7}")
     totals: Counter[str] = Counter()
     written: list[Path] = []
-    with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+    with ProcessPoolExecutor(max_workers=max(1, args.jobs), mp_context=SPAWN) as pool:
         for name, points in selected:
             start = time.perf_counter()
             n = len(points)
