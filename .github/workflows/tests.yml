@@ -22,7 +22,7 @@ jobs:
           - os: ${{ github.event_name == 'pull_request' && 'macos-latest' || 'none' }}
             python: "3.11"
     runs-on: ${{ matrix.os }}
-    # A normal job takes 2 to 4 minutes. A frozen test stops here, not after GitHub's 6 hours.
+    # A normal job takes 1 to 2 minutes. A frozen test stops here, not after GitHub's 6 hours.
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
@@ -32,16 +32,11 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
 
-      # MuJoCo draws the video frames without a screen through OSMesa (software OpenGL).
-      - name: Install software rendering (Linux)
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libosmesa6
-
       - name: Install
         run: python -m pip install -e '.[dev,mcp,video]'
 
+      # The video tests skip on both runners: Linux has no MUJOCO_GL, and macOS has no GPU.
+      # On Linux, software rendering made the job 4 to 6 minutes long. Run them on a laptop.
       - name: Test
-        env:
-          MUJOCO_GL: ${{ runner.os == 'Linux' && 'osmesa' || '' }}
         # -n auto runs the tests on all the CPU cores of the runner.
         run: pytest -q -m "not timing" -n auto
